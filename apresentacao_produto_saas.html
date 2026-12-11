@@ -1,0 +1,1910 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estratégia de Produto, Arquitetura e Go-to-Market — Plataforma GovOps Municipal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #070D19;
+      --bg-surface: #0F172A;
+      --bg-card: #16213A;
+      --bg-card-hover: #1D2B4A;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.30);
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --accent-blue: #3B82F6;
+      --accent-blue-glow: rgba(59, 130, 246, 0.22);
+      --accent-cyan: #06B6D4;
+      --accent-emerald: #10B981;
+      --accent-amber: #F59E0B;
+      --accent-rose: #F43F5E;
+      --accent-violet: #8B5CF6;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background: var(--bg-dark);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Deck Viewport */
+    .deck {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 40px 56px 76px 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(36px);
+      transition: opacity 0.38s ease, transform 0.38s ease, visibility 0.38s;
+      overflow-y: auto;
+      background:
+        radial-gradient(circle at 88% 12%, rgba(59, 130, 246, 0.12), transparent 36%),
+        radial-gradient(circle at 10% 90%, rgba(16, 185, 129, 0.08), transparent 34%),
+        var(--bg-dark);
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0);
+      z-index: 2;
+    }
+
+    .slide.prev {
+      transform: translateX(-36px);
+    }
+
+    /* Slide Header */
+    .slide-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent-cyan);
+      margin-bottom: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 2px;
+      background: var(--accent-cyan);
+      border-radius: 2px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 3.6vw, 48px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+    }
+
+    h2 {
+      font-size: clamp(22px, 2.4vw, 32px);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 6px;
+      max-width: 820px;
+      line-height: 1.5;
+    }
+
+    .slide-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Layout Helpers */
+    .content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-height: 0;
+    }
+
+    .grid { display: grid; gap: 16px; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .grid-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .span-4 { grid-column: span 4; }
+    .span-5 { grid-column: span 5; }
+    .span-6 { grid-column: span 6; }
+    .span-7 { grid-column: span 7; }
+    .span-8 { grid-column: span 8; }
+    .span-12 { grid-column: span 12; }
+
+    /* Cards */
+    .card {
+      background: linear-gradient(180deg, rgba(22, 33, 58, 0.92), rgba(15, 23, 42, 0.95));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .card-highlight {
+      border-color: rgba(59, 130, 246, 0.55);
+      background: linear-gradient(180deg, rgba(30, 58, 138, 0.30), rgba(15, 23, 42, 0.96));
+      box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.18), 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-emerald {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: linear-gradient(180deg, rgba(6, 78, 59, 0.28), rgba(15, 23, 42, 0.96));
+    }
+
+    .card-amber {
+      border-color: rgba(245, 158, 11, 0.40);
+      background: linear-gradient(180deg, rgba(120, 53, 15, 0.22), rgba(15, 23, 42, 0.96));
+    }
+
+    .card-rose {
+      border-color: rgba(244, 63, 94, 0.40);
+      background: linear-gradient(180deg, rgba(136, 19, 55, 0.22), rgba(15, 23, 42, 0.96));
+    }
+
+    .card-violet {
+      border-color: rgba(139, 92, 246, 0.45);
+      background: linear-gradient(180deg, rgba(76, 29, 149, 0.24), rgba(15, 23, 42, 0.96));
+    }
+
+    .card p, .card li {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.48;
+    }
+
+    .card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .card ul li {
+      position: relative;
+      padding-left: 16px;
+    }
+
+    .card ul li::before {
+      content: "•";
+      position: absolute;
+      left: 2px;
+      color: var(--accent-cyan);
+      font-weight: 700;
+    }
+
+    /* Badges & Pills */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+      width: fit-content;
+    }
+
+    .badge-blue { background: rgba(59, 130, 246, 0.18); color: #93C5FD; border: 1px solid rgba(59, 130, 246, 0.35); }
+    .badge-cyan { background: rgba(6, 182, 212, 0.16); color: #67E8F9; border: 1px solid rgba(6, 182, 212, 0.35); }
+    .badge-emerald { background: rgba(16, 185, 129, 0.16); color: #6EE7B7; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .badge-amber { background: rgba(245, 158, 11, 0.16); color: #FCD34D; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .badge-rose { background: rgba(244, 63, 94, 0.16); color: #FDA4AF; border: 1px solid rgba(244, 63, 94, 0.35); }
+    .badge-violet { background: rgba(139, 92, 246, 0.18); color: #C4B5FD; border: 1px solid rgba(139, 92, 246, 0.35); }
+
+    /* Callout Banner */
+    .callout {
+      padding: 14px 18px;
+      border-radius: var(--radius-sm);
+      border-left: 4px solid var(--accent-blue);
+      background: rgba(59, 130, 246, 0.10);
+      font-size: 13.5px;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    .callout-emerald {
+      border-left-color: var(--accent-emerald);
+      background: rgba(16, 185, 129, 0.10);
+    }
+
+    .callout-amber {
+      border-left-color: var(--accent-amber);
+      background: rgba(245, 158, 11, 0.10);
+    }
+
+    /* Tables */
+    .table-wrap {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: rgba(15, 23, 42, 0.85);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    th {
+      text-align: left;
+      padding: 11px 14px;
+      background: rgba(30, 41, 59, 0.88);
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 10px 14px;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.42;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+
+    td strong { color: var(--text-primary); }
+
+    /* Cover Slide Specific */
+    .cover-slide {
+      justify-content: center;
+      background:
+        radial-gradient(circle at 80% 25%, rgba(59, 130, 246, 0.22), transparent 42%),
+        radial-gradient(circle at 20% 80%, rgba(6, 182, 212, 0.14), transparent 40%),
+        linear-gradient(135deg, #050914 0%, #0B1528 55%, #070D19 100%);
+    }
+
+    .cover-inner {
+      max-width: 1080px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .cover-title {
+      font-size: clamp(34px, 4.5vw, 58px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #60A5FA 0%, #22D3EE 52%, #34D399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .cover-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .metric-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+    }
+
+    .metric-val {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.1;
+    }
+
+    .metric-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 5px;
+      line-height: 1.35;
+    }
+
+    /* Architecture Diagram Styling */
+    .arch-layer {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      background: rgba(15, 23, 42, 0.8);
+    }
+
+    .arch-layer-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .arch-nodes {
+      display: grid;
+      gap: 10px;
+    }
+
+    .arch-node {
+      background: rgba(30, 41, 59, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+
+    .arch-node strong {
+      display: block;
+      color: var(--text-primary);
+      font-size: 12.5px;
+      margin-bottom: 3px;
+    }
+
+    .arch-node span {
+      color: var(--text-muted);
+      font-size: 11px;
+      line-height: 1.3;
+      display: block;
+    }
+
+    /* Flow Pipeline */
+    .flow-row {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .flow-step {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .flow-step.gate {
+      border-color: rgba(245, 158, 11, 0.65);
+      background: linear-gradient(180deg, rgba(180, 83, 9, 0.28), rgba(15, 23, 42, 0.95));
+    }
+
+    .flow-num {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--accent-cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .flow-step h4 {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .flow-step p {
+      font-size: 11px;
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+
+    /* Plan Cards */
+    .plan-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .plan-badge-top {
+      position: absolute;
+      top: -11px;
+      right: 16px;
+    }
+
+    .plan-modules {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 4px 0;
+    }
+
+    .chip {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+    }
+
+    /* Roadmap */
+    .wave-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 4px;
+    }
+
+    /* Bottom Navigation Bar */
+    .nav-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 54px;
+      background: rgba(7, 13, 25, 0.92);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      z-index: 50;
+    }
+
+    .progress-track {
+      position: fixed;
+      bottom: 54px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.06);
+      z-index: 51;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan), var(--accent-emerald));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      box-shadow: 0 0 10px var(--accent-emerald);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      font-family: inherit;
+    }
+
+    .nav-btn:hover {
+      background: rgba(59, 130, 246, 0.18);
+      border-color: rgba(59, 130, 246, 0.45);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .slide-counter {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      min-width: 58px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Slide Overview Modal */
+    .overview-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 9, 20, 0.94);
+      backdrop-filter: blur(14px);
+      z-index: 100;
+      display: none;
+      flex-direction: column;
+      padding: 36px 48px;
+      overflow-y: auto;
+    }
+
+    .overview-modal.open { display: flex; }
+
+    .overview-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .overview-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+
+    .overview-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-blue);
+    }
+
+    .overview-item.current {
+      border-color: var(--accent-emerald);
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    .overview-num {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent-cyan);
+      margin-bottom: 4px;
+    }
+
+    .overview-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .slide { padding: 26px 24px 72px 24px; }
+      .grid-4, .grid-5, .cover-metrics, .overview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+      .flow-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    /* Print / PDF Export */
+    @media print {
+      html, body { height: auto; overflow: visible; background: #070D19; }
+      .deck { height: auto; overflow: visible; }
+      .slide {
+        position: relative;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+        page-break-after: always;
+        min-height: 100vh;
+        padding: 32px 40px;
+      }
+      .nav-bar, .progress-track, .overview-modal { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- SLIDE 1: CAPA -->
+  <section class="slide cover-slide active" data-title="Capa Executiva">
+    <div class="cover-inner">
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <span class="badge badge-cyan">ESTRUTURAÇÃO DE PRODUTO SAAS • GOVTECH B2G</span>
+        <span class="badge badge-emerald">LEI Nº 14.133/2021 • COMPLIANCE BY DESIGN</span>
+      </div>
+
+      <h1 class="cover-title">
+        Plataforma Integrada de <span class="gradient-text">Governança e Gestão das Contratações Públicas</span>
+      </h1>
+
+      <p class="subtitle" style="font-size:17px; max-width:860px; color:#CBD5E1;">
+        Arquitetura funcional, portfólio modular, estratégia de comercialização, posicionamento competitivo e roadmap de 18 meses para construir uma plataforma SaaS defensável para municípios brasileiros.
+      </p>
+
+      <div class="cover-metrics">
+        <div class="metric-box">
+          <div class="metric-val" style="color:#60A5FA;">~88%</div>
+          <div class="metric-label">dos 5.570 municípios brasileiros têm menos de 50 mil habitantes (mercado-alvo subatendido)</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val" style="color:#22D3EE;">9 Módulos</div>
+          <div class="metric-label">de negócio (incluindo Engenharia/Obras) sobre um Núcleo Transversal Único</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val" style="color:#34D399;">664 Regras</div>
+          <div class="metric-label">de auditoria preventiva (Motor MMAC) embarcadas no fluxo diário</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val" style="color:#FBBF24;">3 Suítes</div>
+          <div class="metric-label">comerciais progressivas + 4 add-ons para estratégia Land &amp; Expand</div>
+        </div>
+      </div>
+
+      <div style="margin-top: 8px; font-size: 12.5px; color: var(--text-muted); display:flex; gap:20px; flex-wrap:wrap;">
+        <span>Use as setas <strong>← →</strong> ou <strong>Espaço</strong> para navegar</span>
+        <span>•</span>
+        <span>Tecla <strong>O</strong> para visão geral dos slides</span>
+        <span>•</span>
+        <span>Tecla <strong>F</strong> para tela cheia</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: DIAGNÓSTICO DO PROBLEMA -->
+  <section class="slide" data-title="1. O Problema Real nos Municípios">
+    <div class="slide-header">
+      <div>
+        <div class="eyebrow">01 • Diagnóstico Estratégico</div>
+        <h2>O Colapso Real das Contratações Municipais</h2>
+        <p class="subtitle">Prefeituras não sofrem por falta de um "cadastro de licitações" — sofrem pelo caos operacional do Word solto, planilhas desconectadas e exposição jurídica pessoal.</p>
+      </div>
+      <span class="slide-tag">Dor de Mercado</span>
+    </div>
+
+    <div class="content">
+      <div class="grid grid-3">
+        <div class="card card-rose">
+          <span class="badge badge-rose">FALHA 01 • ERRO DOCUMENTAL</span>
+          <h3>Epidemia do "Copia e Cola"</h3>
+          <p>Editais publicados com campos <code>xxxx</code> e <code>NÃO OU SIM</code>, minutas de contrato herdando dotação de outra secretaria e pareceres jurídicos citando objetos de outros certames.</p>
+        </div>
+        <div class="card card-rose">
+          <span class="badge badge-rose">FALHA 02 • GOVERNANÇA</span>
+          <h3>Quebra Involuntária da Lei 14.133</h3>
+          <p>Pregoeiro assinando Termo de Referência, fiscal fazendo cotação de preços, ausência de portarias vigentes, inversão cronológica nos autos e descumprimento da LC 123/2006 (ME/EPP).</p>
+        </div>
+        <div class="card card-amber">
+          <span class="badge badge-amber">FALHA 03 • PREÇOS SEM LASTRO</span>
+          <h3>Pesquisa de Preços Vulnerável</h3>
+          <p>Valores estimados sem cotações anexas, ausência de consulta prévia ao PNCP/Painel de Preços, falta de tratamento estatístico de <em>outliers</em> e quantitativos sem memória de cálculo.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card card-amber">
+          <span class="badge badge-amber">FALHA 04 • PÓS-LICITAÇÃO</span>
+          <h3>Cegueira na Execução Contratual e Liquidação</h3>
+          <p>Após homologar, o município perde controle de saldos de contratos e atas (SRP), prazos de vigência, entregas parciais, recebimento formal e ordem cronológica de pagamentos. Notas fiscais chegam em papel ou WhatsApp.</p>
+        </div>
+        <div class="card card-highlight">
+          <span class="badge badge-blue">FALHA 05 • IMPACTO POLÍTICO E JURÍDICO</span>
+          <h3>Exposição Direta do CPF dos Gestores</h3>
+          <p>Prefeitos, secretários, pregoeiros e procuradores respondem pessoalmente no TCE, TCU, CGU e MP — com risco de glosa e perda de convênios federais (Fonte 700 / Transferegov). <strong>A compra do software é uma compra de segurança jurídica.</strong></p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Insight de Produto:</strong> O problema central não é armazenar PDFs de processos — é <strong>impedir que erros críticos nasçam no momento da elaboração</strong>. Quem resolve isso sai da guerra de preços dos sistemas legados.
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: POTENCIAL COMERCIAL E NECESSIDADES LATENTES -->
+  <section class="slide" data-title="2. Potencial Comercial & Necessidades Latentes">
+    <div class="slide-header">
+      <div>
+        <div class="eyebrow">01 • Diagnóstico Estratégico</div>
+        <h2>Onde o Município Paga Mais Rápido + Oportunidades Ocultas</h2>
+        <p class="subtitle">Mapeamento de urgência comercial e necessidades latentes que a maioria dos concorrentes ignora.</p>
+      </div>
+      <span class="slide-tag">Demanda &amp; Diferenciação</span>
+    </div>
+
+    <div class="content">
+      <div class="grid grid-12">
+        <div class="span-7 table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Necessidade Municipal</th>
+                <th>Urgência</th>
+                <th>Potencial</th>
+                <th>Gatilho de Compra</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Planejamento Guiado com IA (DFD, ETP, Riscos, TR)</strong></td>
+                <td><span class="badge badge-rose">Altíssima</span></td>
+                <td><strong>Muito Alto</strong></td>
+                <td>Lei 14.133 travou compras; secretarias não dominam ETP/TR.</td>
+              </tr>
+              <tr>
+                <td><strong>Pesquisa de Preços Auditável (PNCP + Cotações)</strong></td>
+                <td><span class="badge badge-rose">Altíssima</span></td>
+                <td><strong>Alto</strong></td>
+                <td>Principal alvo de apontamento dos TCEs e gargalo de prazo.</td>
+              </tr>
+              <tr>
+                <td><strong>Controle Preventivo / Conformidade Automática</strong></td>
+                <td><span class="badge badge-amber">Alta</span></td>
+                <td><strong>Muito Alto</strong></td>
+                <td>Vende "blindagem de CPF" para Prefeito, Procurador e Controlador.</td>
+              </tr>
+              <tr>
+                <td><strong>Gestão de Contratos, Saldos e Recebimento</strong></td>
+                <td><span class="badge badge-amber">Alta</span></td>
+                <td><strong>Alto</strong></td>
+                <td>Evita desabastecimento (saúde/merenda) e estouro de saldo.</td>
+              </tr>
+              <tr>
+                <td><strong>Diário Oficial Municipal (DOM) + PNCP</strong></td>
+                <td><span class="badge badge-blue">Média-Alta</span></td>
+                <td><strong>Alto</strong></td>
+                <td>Substitui custo imediato com diários terceirizados (ROI direto).</td>
+              </tr>
+              <tr>
+                <td><strong>Protocolo e Tramitação Eletrônica Geral</strong></td>
+                <td><span class="badge badge-cyan">Média</span></td>
+                <td><strong>Médio-Alto</strong></td>
+                <td>Expande o software para toda a prefeitura após o 1º contrato.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="span-5 card card-emerald">
+          <span class="badge badge-emerald">5 NECESSIDADES LATENTES (OURO ESCONDIDO)</span>
+          <h3>Funcionalidades que Geram "Efeito Uau" na Demo</h3>
+          <ul>
+            <li><strong>Gestão de Portarias &amp; Segregação Nativa:</strong> Cadastra portarias com vigência e <em>bloqueia</em> o Pregoeiro de assinar TR ou o Fiscal de fazer cotação.</li>
+            <li><strong>Radar de Fracionamento em Tempo Real:</strong> Alerta automático quando dispensas de secretarias diferentes se aproximam do limite anual (art. 75, §1º).</li>
+            <li><strong>Modo Convênio (Fonte 700):</strong> Ativa automaticamente exigências federais (Plano de Trabalho, cláusula CGU/TCU, DOU e IN 65/2021).</li>
+            <li><strong>"Botão TCE/TCU":</strong> Exporta em 1 clique o dossiê completo em PDF/A paginado, com índice clicável, hashes SHA-256 e relatório MMAC.</li>
+            <li><strong>Tarjamento LGPD Automático:</strong> Mascara CPF, RG e dados pessoais antes de publicar anexos no PNCP e Portal da Transparência.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: MAPA COMPETITIVO -->
+  <section class="slide" data-title="3. Mapa Competitivo & Oceano Azul">
+    <div class="slide-header">
+      <div>
+        <div class="eyebrow">01 • Análise Competitiva</div>
+        <h2>Mapa de Concorrentes e a Lacuna Não Atendida</h2>
+        <p class="subtitle">Hoje, uma prefeitura precisa colar 4 ou 5 ferramentas desconectadas + Microsoft Word + WhatsApp para realizar uma compra pública.</p>
+      </div>
+      <span class="slide-tag">Posicionamento de Mercado</span>
+    </div>
+
+    <div class="content">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:20%;">Categoria</th>
+              <th style="width:22%;">Players no Brasil</th>
+              <th style="width:26%;">O que fazem bem</th>
+              <th style="width:32%;">Lacuna Crítica (Nossa Oportunidade)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>ERPs Contábeis Legados</strong></td>
+              <td>Betha, Fiorilli, IPM, Elotech, GovBR, Sonner</td>
+              <td>Contabilidade, empenho, folha, arrecadação e remessas ao TCE.</td>
+              <td>UX obsoleta; módulo de licitação é cadastro pós-fato; <strong>não previne erros</strong>, não gera fase interna coerente e não tem portal ágil de execução.</td>
+            </tr>
+            <tr>
+              <td><strong>Portais de Disputa Eletrônica</strong></td>
+              <td>Compras.gov, BLL, BNC, Portal de Compras Públicas, Licitar Digital</td>
+              <td>Sala de lances, sessão pública, propostas e envio básico ao PNCP.</td>
+              <td>Focam apenas na <strong>fase externa</strong>. Ignoram planejamento prévio, tramitação interna, fiscalização contratual e liquidação.</td>
+            </tr>
+            <tr>
+              <td><strong>Protocolo / Processo Eletrônico</strong></td>
+              <td>1Doc, SEI, Aprova Digital</td>
+              <td>Tramitação entre secretarias, assinaturas digitais e atendimento.</td>
+              <td>São genéricos (pastas e PDFs). <strong>Não entendem Lei 14.133</strong>, não controlam saldo de itens nem cruzam dados entre ETP, TR e Contrato.</td>
+            </tr>
+            <tr>
+              <td><strong>Bancos de Preços</strong></td>
+              <td>Banco de Preços (NP), Fonte de Preços, Painel de Preços</td>
+              <td>Busca de preços públicos e relatórios de cotação.</td>
+              <td>Ferramentas isoladas: o servidor baixa PDF e redigita tudo no Word, mantendo risco de erro e divergência.</td>
+            </tr>
+            <tr>
+              <td><strong>Geradores de ETP/TR com IA</strong></td>
+              <td>Startups emergentes de IA pública</td>
+              <td>Redação rápida de rascunhos de ETP e TR via prompts.</td>
+              <td>Geram <strong>texto solto desestruturado</strong>. Não validam segregação, não tramitam o processo e não alimentam o contrato.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-emerald">
+        <strong>Nosso "Oceano Azul":</strong> Unir <strong>Dados Estruturados (Single Source of Truth)</strong> + <strong>IA Generativa Vinculada</strong> + <strong>Motor Preventivo MMAC (664 regras)</strong> do planejamento à liquidação — convivendo pacificamente com o ERP contábil atual da prefeitura.
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: ARQUITETURA FUNCIONAL (DIAGRAMA) -->
+  <section class="slide" data-title="4. Arquitetura Funcional da Plataforma">
+    <div class="slide-header">
+      <div>
+        <div class="eyebrow">02 • Arquitetura de Produto</div>
+        <h2>Arquitetura Funcional em 3 Camadas + Ecossistema Externo</h2>
+        <p class="subtitle">Separação clara entre Núcleo Transversal (infraestrutura compartilhada), 8 Módulos de Negócio e Motor Preventivo Contínuo.</p>
+      </div>
+      <span class="slide-tag">Diagrama Estrutural</span>
+    </div>
+
+    <div class="content" style="gap:11px;">
+      <!-- Camada Externa -->
+      <div class="arch-layer" style="border-color: rgba(6, 182, 212, 0.35);">
+        <div class="arch-layer-title" style="color:#67E8F9;">
+          <span>CAMADA EXTERNA — HUB DE INTEGRAÇÕES GOVERNAMENTAIS</span>
+          <span>APIs Oficiais &amp; Conectores Padronizados</span>
+        </div>
+        <div class="arch-nodes grid-5">
+          <div class="arch-node"><strong>PNCP (API Oficial)</strong><span>PCA, Editais, ARPs e Contratos</span></div>
+          <div class="arch-node"><strong>Portais de Disputa</strong><span>Compras.gov, BLL, BNC, PCP</span></div>
+          <div class="arch-node"><strong>ERP Contábil Municipal</strong><span>Dotação, Empenho, Pagamento</span></div>
+          <div class="arch-node"><strong>TCEs / DOU / Transferegov</strong><span>Remessas &amp; Convênios Fonte 700</span></div>
+          <div class="arch-node"><strong>Bases Públicas</strong><span>Receita, Certidões, CEIS/CNEP</span></div>
+        </div>
+      </div>
+
+      <!-- Camada 1: Módulos de Negócio -->
+      <div class="arch-layer" style="border-color: rgba(59, 130, 246, 0.45);">
+        <div class="arch-layer-title" style="color:#93C5FD;">
+          <span>CAMADA 1 — MÓDULOS DE NEGÓCIO (EXPERIÊNCIA OPERACIONAL)</span>
+          <span>8 Módulos Transacionais/Verticais + 1 Módulo de Governança Contínua</span>
+        </div>
+        <div class="arch-nodes" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+          <div class="arch-node" style="border-left:3px solid #3B82F6;"><strong>M1 • GovFlow</strong><span>Protocolo, Processos Internos &amp; Tramitação</span></div>
+          <div class="arch-node" style="border-left:3px solid #3B82F6;"><strong>M2 • GovPlan</strong><span>PCA, DFD, ETP, Riscos, TR &amp; IA Documental</span></div>
+          <div class="arch-node" style="border-left:3px solid #3B82F6;"><strong>M3 • GovPrice</strong><span>Pesquisa PNCP, Cotações &amp; Estatística</span></div>
+          <div class="arch-node" style="border-left:3px solid #3B82F6;"><strong>M4 • GovLicita</strong><span>Minutas, Jurídico, Diretas, Disputa &amp; SRP</span></div>
+          <div class="arch-node" style="border-left:3px solid #10B981;"><strong>M5 • GovContratos</strong><span>Saldos, OF/OS, Recebimento, Aditivos &amp; Fiscal</span></div>
+          <div class="arch-node" style="border-left:3px solid #10B981;"><strong>M6 • GovFornecedor</strong><span>Portal Externo, NF-e, Certidões &amp; Liquidação</span></div>
+          <div class="arch-node" style="border-left:3px solid #F59E0B; background: rgba(180, 83, 9, 0.18);"><strong>M7 • GovGuard (MMAC)</strong><span>664 Regras, Compliance Gates &amp; IA Cruzada</span></div>
+          <div class="arch-node" style="border-left:3px solid #8B5CF6;"><strong>M8 • GovPub</strong><span>PNCP, Portal Transparência &amp; Diário Oficial</span></div>
+          <div class="arch-node" style="border-left:3px solid #06B6D4; background: rgba(6, 182, 212, 0.12);"><strong>M9 • GovObras (Engenharia)</strong><span>SINAPI/BDI, Diário, Vistoria GPS, Medições &amp; Mapa</span></div>
+        </div>
+      </div>
+
+      <!-- Camada 0: Platform Core -->
+      <div class="arch-layer" style="border-color: rgba(16, 185, 129, 0.40); background: rgba(6, 78, 59, 0.14);">
+        <div class="arch-layer-title" style="color:#6EE7B7;">
+          <span>CAMADA 0 — PLATFORM CORE (SERVIÇOS TRANSVERSAIS — NÃO VENDIDOS SEPARADAMENTE)</span>
+          <span>Infraestrutura Única Compartilhada</span>
+        </div>
+        <div class="arch-nodes" style="grid-template-columns: repeat(6, minmax(0, 1fr));">
+          <div class="arch-node"><strong>RBAC &amp; Portarias</strong><span>Segregação nativa</span></div>
+          <div class="arch-node"><strong>GED &amp; Assinatura</strong><span>Gov.br / ICP / PDF-A</span></div>
+          <div class="arch-node"><strong>Dados Mestres</strong><span>SSOT &amp; Extenso auto</span></div>
+          <div class="arch-node"><strong>IA Institucional</strong><span>RAG Lei 14.133/AGU</span></div>
+          <div class="arch-node"><strong>Motor de Fluxos</strong><span>SLAs &amp; Alertas</span></div>
+          <div class="arch-node"><strong>Auditoria &amp; LGPD</strong><span>Hash SHA-256 &amp; Logs</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: CAMADA 0 PLATFORM CORE -->
+  <section class="slide" data-title="5. Núcleo Transversal (Platform Core)">
+    <div class="slide-header">
+      <div>
+        <div class="eyebrow">02 • Arquitetura de Produto</div>
+        <h2>Platform Core: Serviços Transversais da Plataforma</h2>
+        <p class="subtitle">Recursos estruturantes presentes em 100% dos planos — nunca comercializados como módulos isolados para evitar fragmentação.</p>
+      </div>
+      <span class="slide-tag">Camada 0</span>
+    </div>
+
+    <div class="content">
+      <div class="grid grid-3">
+        <div class="card">
+          <span class="badge badge-blue">PILAR 01</span>
+          <h3>Identidade, Portarias &amp; Segregação</h3>
+          <p>Controle de acesso por secretaria e papel, cadastro de <strong>Portarias de Designação</strong> com alerta de validade e travas automáticas que impedem conflito de função (art. 7º, §1º).</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-cyan">PILAR 02</span>
+          <h3>GED, PDF/A &amp; Assinatura Nativa</h3>
+          <p>Repositório imutável com numeração sequencial de folhas, carimbo de tempo, hash criptográfico SHA-256 e assinatura eletrônica integrada (Gov.br, ICP-Brasil e avançada).</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-emerald">PILAR 03</span>
+          <h3>Núcleo de Dados Mestres (SSOT)</h3>
+          <p>Cadastro único de itens (CATMAT/CATSER), unidades orçamentárias, dotações, convênios e fornecedores. Motor matemático que calcula somas e <strong>valor por extenso automaticamente</strong>.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-violet">PILAR 04</span>
+          <h3>Motor de IA Estruturada</h3>
+          <p>RAG atualizado com Lei 14.133/21, minutas AGU e decretos locais. A IA gera textos técnicos sempre <strong>vinculados às variáveis estruturadas</strong> do processo — nunca texto solto.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-amber">PILAR 05</span>
+          <h3>Orquestrador de Fluxos &amp; SLAs</h3>
+          <p>Engine de tramitação leve, controle de cronologia estrita de atos (impede datas invertidas) e régua de alertas por e-mail institucional, portal e WhatsApp.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-rose">PILAR 06</span>
+          <h3>Trilha Imutável &amp; LGPD</h3>
+          <p>Log forense de quem criou, editou ou assinou cada campo (fim das anomalias de metadados de arquivos Word) + tarjamento automático de dados pessoais antes da publicação.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: DETALHAMENTO M1 A M4 -->
+  <section class="slide" data-title="6. Módulos M1 a M4 (Pré-Contratação)">
+    <div class="slide-header">
+      <div>
+        <div class="eyebrow">03 • Detalhamento Funcional</div>
+        <h2>Módulos M1 a M4: Da Demanda à Homologação</h2>
+        <p class="subtitle">Operações concretas, automações e IA aplicada na fase interna e de seleção do fornecedor.</p>
+      </div>
+      <span class="slide-tag">Pré-Contratação</span>
+    </div>
+
+    <div class="content">
+      <div class="grid grid-2">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3>M1 • GovFlow (Protocolo &amp; Tramitação)</h3>
+            <span class="badge badge-blue">Independente</span>
+          </div>
+          <p><strong>Público:</strong> Todas as secretarias, Protocolo, Gabinete e Finanças.</p>
+          <ul>
+            <li>Protocolo único sequencial, mesa de tramitação e despachos assinados digitalmente.</li>
+            <li>Ordenação cronológica travada e geração automática de autos em PDF/A com QR Code.</li>
+            <li><strong>IA:</strong> Resumo executivo de processos longos para decisão rápida do Prefeito + OCR.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3>M2 • GovPlan (Planejamento &amp; IA)</h3>
+            <span class="badge badge-cyan">Core Compras</span>
+          </div>
+          <p><strong>Público:</strong> Secretarias requisitantes, Equipe de Planejamento, Convênios.</p>
+          <ul>
+            <li>PCA, DFD, ETP, Mapa de Riscos (com responsáveis obrigatórios) e TR/PB guiados.</li>
+            <li>Memória de cálculo de quantitativos, radar de fracionamento e Modo Convênio (Fonte 700).</li>
+            <li><strong>IA:</strong> Redação assistida de ETP/TR + detector automático de marca/direcionamento.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3>M3 • GovPrice (Pesquisa de Preços)</h3>
+            <span class="badge badge-emerald">Alta Autonomia</span>
+          </div>
+          <p><strong>Público:</strong> Setor de Compras/Cotações e Equipe de Planejamento.</p>
+          <ul>
+            <li>Busca integrada no PNCP, Painel de Preços e contratos similares com <em>snapshot</em> probatório.</li>
+            <li>Disparo rastreado a fornecedores com data/hora, CNPJ e justificativa da IN 65/2021.</li>
+            <li><strong>IA &amp; Estatística:</strong> Matching semântico de itens, expurgo de <em>outliers</em> e mapa comparativo.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3>M4 • GovLicita (Licitações, Diretas &amp; SRP)</h3>
+            <span class="badge badge-blue">Core Compras</span>
+          </div>
+          <p><strong>Público:</strong> Agente de Contratação, Pregoeiro, Procuradoria e Prefeito.</p>
+          <ul>
+            <li>Gerador dinâmico de Edital/Contrato (bloqueia PDF se houver campo vazio ou <code>xxxx</code>).</li>
+            <li>Motor automático ME/EPP (LC 123/2006), Dispensas/Inexigibilidades e Gestão de ARPs/Caronas.</li>
+            <li><strong>IA &amp; Integração:</strong> Parecer jurídico assistido sem "copia e cola" + conectores de portais de disputa.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: DETALHAMENTO M5 A M8 -->
+  <section class="slide" data-title="7. Módulos M5 a M8 (Execução, Controle & Publicidade)">
+    <div class="slide-header">
+      <div>
+        <div class="eyebrow">03 • Detalhamento Funcional</div>
+        <h2>Módulos M5 a M8: Execução, Fornecedores, Controle &amp; Publicidade</h2>
+        <p class="subtitle">Fechamento do ciclo Procurement-to-Pay público com auditoria preventiva embarcada e transparência oficial.</p>
+      </div>
+      <span class="slide-tag">Execução &amp; Governança</span>
+    </div>
+
+    <div class="content">
+      <div class="grid grid-2">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3>M5 • GovContratos (Execução &amp; Fiscalização)</h3>
+            <span class="badge badge-emerald">Alta Autonomia</span>
+          </div>
+          <p><strong>Público:</strong> Gestores e Fiscais de Contrato, Almoxarifado e Secretarias.</p>
+          <ul>
+            <li>Saldos quantitativos/financeiros por item, secretaria e dotação + alertas de vigência (120/90/60/30d).</li>
+            <li>Emissão de OF/OS, Termos de Recebimento (Provisório/Definitivo), medições e livro de ocorrências.</li>
+            <li><strong>Automação/IA:</strong> Limites legais de aditivos (25%/50%), reajuste IPCA e previsão de esgotamento de saldo.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3>M6 • GovFornecedor (Portal &amp; Liquidação)</h3>
+            <span class="badge badge-cyan">Add-on de M3/M5</span>
+          </div>
+          <p><strong>Público:</strong> Empresas fornecedoras (acesso gratuito) + Compras/Financeiro.</p>
+          <ul>
+            <li>Resposta estruturada a cotações, aceite formal de OF/OS e comunicação oficial rastreada.</li>
+            <li>Upload de XML/PDF da NF-e + certidões negativas para solicitação digital de liquidação.</li>
+            <li><strong>Automação:</strong> Conferência automática XML × OF, validação de certidões e fila cronológica (art. 141).</li>
+          </ul>
+        </div>
+
+        <div class="card card-amber">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3>M7 • GovGuard (Motor Preventivo MMAC)</h3>
+            <span class="badge badge-amber">Diferencial Moat</span>
+          </div>
+          <p><strong>Público:</strong> Controladoria Interna, Procuradoria Jurídica e Prefeito.</p>
+          <ul>
+            <li><strong>664 regras parametrizáveis</strong> (48 grupos MMAC) rodando como <em>Compliance Gates</em> pré-publicação.</li>
+            <li>Auditoria cruzada por IA (DFD × ETP × Riscos × TR × Edital × Contrato) + análise de vínculos/conluio.</li>
+            <li><strong>Entrega:</strong> Painel de Score de Risco, plano saneador automático e dossiê "Botão TCE/TCU".</li>
+          </ul>
+        </div>
+
+        <div class="card card-violet">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3>M8 • GovPub (PNCP, Transparência &amp; DOM)</h3>
+            <span class="badge badge-violet">DOM Independente</span>
+          </div>
+          <p><strong>Público:</strong> Licitações, Gabinete, Comunicação e Ouvidoria.</p>
+          <ul>
+            <li>Publicação em 1 clique no PNCP (art. 94) com retorno automático de protocolo e link nos autos.</li>
+            <li><strong>Diário Oficial Municipal (DOM)</strong> próprio com diagramação automática e assinatura ICP-Brasil.</li>
+            <li><strong>Automação:</strong> Remessas TCE, extratos para DOU e Portal da Transparência com tarjamento LGPD.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 8B: MÓDULO M9 GOVOBRAS -->
+  <section class="slide" data-title="8. Módulo M9 • GovObras (Engenharia & Fiscalização)">
+    <div class="slide-header">
+      <div>
+        <div class="eyebrow">03 • Vertical Estratégica de Engenharia</div>
+        <h2>M9 • GovObras: Engenharia, Medições &amp; Fiscalização de Obras</h2>
+        <p class="subtitle">Resolve a dor crônica de engenheiros fiscais e secretarias de infraestrutura: documentação dispersa, medições em Excel, fotos no WhatsApp e glosas em convênios.</p>
+      </div>
+      <span class="slide-tag">Vertical de Alto Ticket</span>
+    </div>
+
+    <div class="content">
+      <div class="grid grid-3">
+        <div class="card card-highlight">
+          <span class="badge badge-cyan">PRÉ-OBRA &amp; PASTA TÉCNICA</span>
+          <h3>Orçamento &amp; Documentação</h3>
+          <ul>
+            <li>Repositório único por obra: Projeto Básico/Executivo, Memorial, <strong>ART/RRT</strong>, Licenças Ambientais e Titularidade.</li>
+            <li>Planilha orçamentária estruturada em <strong>SINAPI / SICRO / ORSE</strong>, cálculo de <strong>BDI</strong> e Curva ABC.</li>
+            <li>Ordem de Serviço (OS) condicionada à entrega de ART de execução e garantia.</li>
+          </ul>
+        </div>
+
+        <div class="card card-emerald">
+          <span class="badge badge-emerald">CAMPO &amp; MEDIÇÕES</span>
+          <h3>Fiscalização &amp; Boletim de Medição</h3>
+          <ul>
+            <li><strong>Diário de Obras Digital:</strong> clima, efetivo, equipamentos, frentes e ocorrências.</li>
+            <li><strong>Vistoria Mobile (Offline):</strong> relatório fotográfico com <strong>GPS + carimbo de data/hora imutável</strong>.</li>
+            <li><strong>Boletim de Medição (BM):</strong> construtora envia pré-medição via M6 e fiscal valida item a item contra a Curva S.</li>
+          </ul>
+        </div>
+
+        <div class="card card-amber">
+          <span class="badge badge-amber">CONTROLE, CONVÊNIOS &amp; MAPA</span>
+          <h3>Blindagem &amp; Transparência</h3>
+          <ul>
+            <li><strong>Aditivos (25%/50%):</strong> trava contra <em>Jogo de Planilha</em> preservando o desconto global (Grupo 35 MMAC).</li>
+            <li><strong>Prestação de Contas:</strong> dossiê no padrão Caixa/FNDE/Transferegov/TCE + alerta de obra paralisada (art. 115, §5º).</li>
+            <li><strong>As-Built, Garantia 5 anos &amp; Mapa Público:</strong> vitrine georreferenciada de obras no site da prefeitura.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout callout-emerald">
+        <strong>Impacto Comercial &amp; Político:</strong> Obra parada ou glosada pela Caixa/TCE é o maior pesadelo de qualquer Prefeito. O <strong>GovObras</strong> organiza a rotina do engenheiro, acelera a liberação de recursos de convênios e entrega um <strong>Mapa Público de Obras</strong> de altíssimo valor político — podendo ser vendido acoplado ou como <em>Add-on</em> autônomo na Secretaria de Obras.
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 9: FLUXO PONTA A PONTA E EVENTOS -->
+  <section class="slide" data-title="9. Fluxo Ponta a Ponta & Eventos">
+    <div class="slide-header">
+      <div>
+        <div class="eyebrow">04 • Comunicação entre Módulos</div>
+        <h2>Fluxo Operacional Integrado e Arquitetura por Eventos</h2>
+        <p class="subtitle">Regra de ouro: cada dado é inserido uma única vez no SSOT e propagado por eventos — eliminando redigitação e divergências.</p>
+      </div>
+      <span class="slide-tag">Integração Nativa</span>
+    </div>
+
+    <div class="content">
+      <!-- Pipeline Row 1 -->
+      <div class="flow-row">
+        <div class="flow-step">
+          <div class="flow-num">Etapa 01 • M1+M2</div>
+          <h4>Demanda (DFD)</h4>
+          <p>Secretaria seleciona itens e abre processo único.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">Etapa 02 • M2</div>
+          <h4>ETP &amp; Riscos</h4>
+          <p>Memória de cálculo, sustentabilidade e responsáveis.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">Etapa 03 • M3+M6</div>
+          <h4>Cotação Lastreada</h4>
+          <p>PNCP + fornecedores + expurgo de outliers.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">Etapa 04 • M1/ERP</div>
+          <h4>Dotação &amp; TR</h4>
+          <p>Finanças informa dotação/convênio e aprova TR.</p>
+        </div>
+        <div class="flow-step gate">
+          <div class="flow-num" style="color:#FCD34D;">GATE • M7 MMAC</div>
+          <h4>Auditoria Preventiva</h4>
+          <p>Checa segregação, prazos, ME/EPP e cruzamento.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">Etapa 05 • M4+M8</div>
+          <h4>Edital, Jurídico &amp; PNCP</h4>
+          <p>Minuta sem lacunas, parecer, publicação e disputa.</p>
+        </div>
+      </div>
+
+      <!-- Pipeline Row 2 -->
+      <div class="grid grid-12">
+        <div class="span-12 table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Evento de Domínio</th>
+                <th>Origem → Destino</th>
+                <th>Automação Disparada (Sem Retrabalho)</th>
+                <th>Erro Clássico Eliminado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>cotacao.concluida</code></td>
+                <td><strong>M3 → M2 / M1</strong></td>
+                <td>Atualiza valor estimado no ETP/TR, gera grafia por extenso automática e pede dotação a Finanças.</td>
+                <td>Valor por extenso errado e preço sem evidência.</td>
+              </tr>
+              <tr>
+                <td><code>dotacao.informada</code></td>
+                <td><strong>M1/ERP → M2 / M4</strong></td>
+                <td>Preenche cláusula orçamentária no TR, Edital e Minuta de Contrato; ativa Modo Convênio se Fonte 700.</td>
+                <td>Contrato com dotação de outra secretaria.</td>
+              </tr>
+              <tr>
+                <td><code>tr.aprovado</code></td>
+                <td><strong>M2 → M7 → M4</strong></td>
+                <td>Executa Compliance Gate MMAC; se aprovado, monta Minuta de Edital herdando prazos, amostras e ME/EPP.</td>
+                <td>Divergência de prazo (30d vs 5d) e campos <code>xxxx</code>.</td>
+              </tr>
+              <tr>
+                <td><code>certame.homologado</code></td>
+                <td><strong>M4 → M5 / M8</strong></td>
+                <td>Cria Contrato/ARP com saldos por item/secretaria e dispara publicação obrigatória no PNCP/DOM.</td>
+                <td>Eficácia atrasada e controle manual de saldos.</td>
+              </tr>
+              <tr>
+                <td><code>nf.protocolada</code></td>
+                <td><strong>M6 → M5 → ERP</strong></td>
+                <td>Confere XML × OF, valida certidões, aciona atesto do Fiscal e registra posição na ordem cronológica.</td>
+                <td>Pagamento sem atesto ou fora da fila cronológica.</td>
+              </tr>
+              <tr>
+                <td><code>medicao.aprovada</code></td>
+                <td><strong>M9 → M6 / M8 / ERP</strong></td>
+                <td>Atualiza Curva S e saldo da obra, libera faturamento no M6, publica avanço + fotos GPS no Mapa (M8) e envia atesto ao ERP.</td>
+                <td>Medição sem lastro, jogo de planilha e glosa de convênio.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 10: BAIXO ACOPLAMENTO E RASTREABILIDADE -->
+  <section class="slide" data-title="10. Baixo Acoplamento & Rastreabilidade">
+    <div class="slide-header">
+      <div>
+        <div class="eyebrow">04 • Engenharia de Ecossistema</div>
+        <h2>Integração Forte Sem Dependência Excessiva</h2>
+        <p class="subtitle">Como garantir que o cliente que começa pequeno tenha experiência impecável — e evolua sem migração dolorosa.</p>
+      </div>
+      <span class="slide-tag">Design Modular</span>
+    </div>
+
+    <div class="content">
+      <div class="grid grid-3">
+        <div class="card card-highlight">
+          <span class="badge badge-blue">MODO INTEGRADO (NATIVO)</span>
+          <h3>Fluxo Contínuo via SSOT</h3>
+          <p>Quando o município opera a suíte completa, os módulos trocam eventos nativamente sobre a mesma base de dados mestres. Zero exportação manual, zero duplicação de cadastro.</p>
+        </div>
+        <div class="card card-emerald">
+          <span class="badge badge-emerald">MODO AUTÔNOMO (STAND-ALONE)</span>
+          <h3>Portas de Entrada Externas</h3>
+          <ul>
+            <li><strong>GovContratos:</strong> importa contratos vigentes via planilha ou sincronização direta do PNCP.</li>
+            <li><strong>GovPrice:</strong> aceita lista de itens via Excel e exporta dossiê completo para ERPs legados.</li>
+            <li><strong>GovPub (DOM):</strong> publica matérias de qualquer secretaria sem depender do módulo de licitações.</li>
+          </ul>
+        </div>
+        <div class="card card-violet">
+          <span class="badge badge-violet">RASTREABILIDADE FORENSE</span>
+          <h3>Integridade Probatória Total</h3>
+          <ul>
+            <li>Cada documento (gerado ou importado) recebe <strong>ID Imutável + Hash SHA-256 + Carimbo de Tempo</strong>.</li>
+            <li>Linha do tempo cronológica impede retroagir datas sem despacho formal registrado.</li>
+            <li>Permite auditar processos completos mesmo em arquiteturas híbridas com ERP legado.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Benefício Comercial Direto:</strong> O baixo acoplamento elimina o principal argumento de bloqueio dos ERPs legados (<em>"você precisa trocar tudo de uma vez"</em>), viabilizando a entrada gradual da plataforma em qualquer prefeitura.
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 11: COMPARAÇÃO DE MODELOS COMERCIAIS -->
+  <section class="slide" data-title="11. Estratégia Comercial: Modelos A, B e C">
+    <div class="slide-header">
+      <div>
+        <div class="eyebrow">05 • Estratégia Comercial</div>
+        <h2>Venda Integral vs. Modular Avulso vs. Híbrido Progressivo</h2>
+        <p class="subtitle">Análise crítica dos 3 modelos frente à realidade orçamentária, operacional e licitatória dos municípios brasileiros.</p>
+      </div>
+      <span class="slide-tag">Decisão de Monetização</span>
+    </div>
+
+    <div class="content">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:22%;">Critério de Negócio</th>
+              <th style="width:26%;">Modelo A — Pacote Único</th>
+              <th style="width:26%;">Modelo B — Módulos Avulsos</th>
+              <th style="width:26%; color:#6EE7B7;">Modelo C — Híbrido (Recomendado)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Facilidade de Venda</strong></td>
+              <td>Pitch simples, mas assusta municípios pequenos pelo escopo.</td>
+              <td>Paralisia de escolha; secretário não sabe combinar 8 módulos.</td>
+              <td><strong>Muito Alta:</strong> 3 suítes claras por maturidade + add-ons óbvios.</td>
+            </tr>
+            <tr>
+              <td><strong>Valor Percebido</strong></td>
+              <td>Alto na demo, mas risco de pagar por módulos ociosos.</td>
+              <td>Fragmentado; vender Licitação sem Planejamento mantém os erros.</td>
+              <td><strong>Coerente desde o Dia 1:</strong> módulos inseparáveis sempre juntos.</td>
+            </tr>
+            <tr>
+              <td><strong>Ticket &amp; Expansão (NRR)</strong></td>
+              <td>Ticket alto, mas sem espaço para expansão posterior.</td>
+              <td>Ticket inicial baixo (não paga CAC consultivo B2G).</td>
+              <td><strong>Equilibrado + NRR &gt; 120%</strong> via upsell de plano e add-ons.</td>
+            </tr>
+            <tr>
+              <td><strong>Implantação &amp; Churn</strong></td>
+              <td>Altíssima complexidade (mobiliza toda a prefeitura de uma vez).</td>
+              <td>Suporte fragmentado e baixo <em>switching cost</em> (churn alto).</td>
+              <td><strong>Implantação por ondas (15–30d)</strong> com retenção crescente.</td>
+            </tr>
+            <tr>
+              <td><strong>Contratação Pública</strong></td>
+              <td>Difícil caber em Dispensa (art. 75, II); risco de questionamento.</td>
+              <td>Múltiplos processos administrativos pequenos e burocráticos.</td>
+              <td><strong>Flexível:</strong> Dispensa/ARP para pequenos; Pregão para maiores.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-emerald">
+        <strong>Regra de Ouro Comercial:</strong> <em>Separar a arquitetura interna (9 módulos técnicos) do portfólio vendido (3 suítes + 4 add-ons).</em> Nunca vender <strong>GovLicita</strong> isolado de <strong>GovPlan/GovPrice</strong> — isso destruiria o diferencial de consistência cruzada.
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 12: PORTFÓLIO COMERCIAL -->
+  <section class="slide" data-title="12. Portfólio Comercial & Planos">
+    <div class="slide-header">
+      <div>
+        <div class="eyebrow">05 • Portfólio Comercial</div>
+        <h2>Suítes Progressivas + Add-ons Estratégicos</h2>
+        <p class="subtitle">Precificação escalonada por <strong>Faixa Populacional IBGE</strong> (padrão transparente e aceito em pesquisas de preço públicas).</p>
+      </div>
+      <span class="slide-tag">Land &amp; Expand</span>
+    </div>
+
+    <div class="content">
+      <div class="grid grid-3">
+        <!-- Plano 1 -->
+        <div class="card plan-card">
+          <div>
+            <span class="badge badge-cyan">PLANO 1 • PORTA DE ENTRADA (LAND)</span>
+            <h3 style="font-size:18px; margin-top:8px;">Essencial Compras</h3>
+            <p style="font-size:12px; color:var(--text-muted);">Planejamento &amp; Contratação Segura</p>
+            <div class="plan-modules">
+              <span class="chip">Core</span><span class="chip">M2 GovPlan</span><span class="chip">M3 GovPrice</span><span class="chip">M4 GovLicita</span><span class="chip">M7 Lite</span><span class="chip">PNCP</span>
+            </div>
+            <ul style="margin-top:8px;">
+              <li>DFD, ETP, Mapa de Riscos e TR com IA estruturada.</li>
+              <li>Pesquisa de preços PNCP + fornecedores.</li>
+              <li>Minutas sem <code>xxxx</code>, ME/EPP, Dispensas, SRP e PNCP.</li>
+              <li>Travamento básico de campos e segregação.</li>
+            </ul>
+          </div>
+          <div style="padding-top:10px; border-top:1px solid var(--border); font-size:12px; color:#67E8F9;">
+            <strong>Perfil:</strong> Municípios &lt; 25 mil hab. • Implantação em 15 dias • Cabe em Dispensa (art. 75, II).
+          </div>
+        </div>
+
+        <!-- Plano 2 -->
+        <div class="card card-highlight plan-card">
+          <span class="badge badge-emerald plan-badge-top">CARRO-CHEFE • MAIOR LTV</span>
+          <div>
+            <span class="badge badge-blue">PLANO 2 • CICLO INTEGRAL (P2P)</span>
+            <h3 style="font-size:18px; margin-top:8px;">Gestão Completa</h3>
+            <p style="font-size:12px; color:var(--text-muted);">Do Planejamento à Liquidação Digital</p>
+            <div class="plan-modules">
+              <span class="chip">Tudo do Essencial</span><span class="chip">M5 GovContratos</span><span class="chip">M6 GovFornecedor</span><span class="chip">M7 Core</span>
+            </div>
+            <ul style="margin-top:8px;">
+              <li>Controle de saldos por item, secretaria e dotação.</li>
+              <li>OF/OS, recebimento formal, medições e aditivos.</li>
+              <li>Portal do Fornecedor (NF-e, certidões e fila cronológica).</li>
+              <li>Auditoria cruzada IA + Painel da Procuradoria.</li>
+            </ul>
+          </div>
+          <div style="padding-top:10px; border-top:1px solid var(--border); font-size:12px; color:#93C5FD;">
+            <strong>Perfil:</strong> Municípios de 20 mil a 150 mil hab. • Altíssimo <em>stickiness</em> operacional.
+          </div>
+        </div>
+
+        <!-- Plano 3 -->
+        <div class="card card-violet plan-card">
+          <div>
+            <span class="badge badge-violet">PLANO 3 • ENTERPRISE GOVTECH</span>
+            <h3 style="font-size:18px; margin-top:8px;">Governança Total</h3>
+            <p style="font-size:12px; color:var(--text-muted);">Prefeitura Digital &amp; Controle Contínuo</p>
+            <div class="plan-modules">
+              <span class="chip">Tudo do Completo</span><span class="chip">M1 GovFlow Full</span><span class="chip">M7 Enterprise</span><span class="chip">ERP Sync</span>
+            </div>
+            <ul style="margin-top:8px;">
+              <li>Protocolo e tramitação para 100% da prefeitura.</li>
+              <li>Motor MMAC completo (664 regras) + grafo de vínculos.</li>
+              <li>Dossiê "Botão TCE/TCU" para Controladoria Interna.</li>
+              <li>Integração bidirecional dedicada com ERP contábil.</li>
+            </ul>
+          </div>
+          <div style="padding-top:10px; border-top:1px solid var(--border); font-size:12px; color:#C4B5FD;">
+            <strong>Perfil:</strong> Municípios &gt; 80 mil hab., Consórcios Intermunicipais e Câmaras.
+          </div>
+        </div>
+      </div>
+
+      <!-- Add-ons -->
+      <div class="grid grid-4">
+        <div class="card card-emerald" style="padding:12px 14px;">
+          <h3 style="font-size:13px; color:#67E8F9;">+ Add-on 1: GovObras (M9)</h3>
+          <p style="font-size:11.5px;">Vertical de engenharia, medições, diário mobile GPS e dossiê Caixa/TCE. Vende acoplado ou isolado na Sec. de Obras.</p>
+        </div>
+        <div class="card" style="padding:12px 14px;">
+          <h3 style="font-size:13px; color:#FCD34D;">+ Add-on 2: Diário Oficial (DOM)</h3>
+          <p style="font-size:11.5px;">Venda acoplada ou <strong>porta de entrada isolada</strong> (substitui custo mensal de diário terceirizado com ROI no mês 1).</p>
+        </div>
+        <div class="card" style="padding:12px 14px;">
+          <h3 style="font-size:13px; color:#6EE7B7;">+ Add-on 3: Contratos Legados</h3>
+          <p style="font-size:11.5px;">Para prefeituras presas ao ERP na licitação, mas que precisam controlar saldos, entregas e liquidações agora.</p>
+        </div>
+        <div class="card" style="padding:12px 14px;">
+          <h3 style="font-size:13px; color:#93C5FD;">+ Add-on 4: Auditoria MMAC</h3>
+          <p style="font-size:11.5px;">Patrocinado por Procuradoria/Controladoria; inclui auditoria sob demanda de processos antigos via upload.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 13: POSICIONAMENTO E MOATS -->
+  <section class="slide" data-title="13. Posicionamento Competitivo & Moats">
+    <div class="slide-header">
+      <div>
+        <div class="eyebrow">06 • Posicionamento &amp; Diferenciação</div>
+        <h2>Não Venda "Mais um Sistema de Licitações"</h2>
+        <p class="subtitle">O território de "software de licitação" é comoditizado. Posicione a marca como infraestrutura de governança e blindagem jurídica.</p>
+      </div>
+      <span class="slide-tag">Vantagem Defensável</span>
+    </div>
+
+    <div class="content">
+      <div class="callout callout-emerald" style="font-size:15px; padding:18px 22px;">
+        <strong>Proposta de Valor Central:</strong> "A primeira <strong>Plataforma Inteligente de Governança e Gestão das Contratações Públicas (GovOps)</strong> com Conformidade Preventiva Embarcada — do planejamento ao pagamento, com blindagem jurídica automática na Lei nº 14.133/2021."
+      </div>
+
+      <div class="grid grid-4">
+        <div class="card card-amber">
+          <span class="badge badge-amber">MOAT 01</span>
+          <h3>Compliance by Design (MMAC)</h3>
+          <p>Enquanto concorrentes armazenam PDFs errados, nossa plataforma <strong>impede estruturalmente</strong> quebra de segregação, dotação errada, inversão cronológica e campos vazios.</p>
+        </div>
+        <div class="card card-highlight">
+          <span class="badge badge-blue">MOAT 02</span>
+          <h3>IA Estruturada em Dados</h3>
+          <p>Não é "ChatGPT colado no Word". A IA redige com base legal, mas números, prazos, itens e dotações vêm de campos únicos — garantindo coerência matemática total.</p>
+        </div>
+        <div class="card card-emerald">
+          <span class="badge badge-emerald">MOAT 03</span>
+          <h3>Efeito Rede Local (Fornecedores)</h3>
+          <p>Quanto mais fornecedores locais cotam e protocolam NF-e pelo portal, maior o custo de troca (<em>switching cost</em>) e menor o <em>churn</em> da prefeitura.</p>
+        </div>
+        <div class="card card-violet">
+          <span class="badge badge-violet">MOAT 04</span>
+          <h3>Arquitetura ERP-Agnóstica</h3>
+          <p>O município moderniza 100% das contratações em 15 dias <strong>sem enfrentar o trauma político e técnico</strong> de trocar o sistema de contabilidade pública.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 14: PITCH POR PERSONA -->
+  <section class="slide" data-title="14. Narrativa Comercial por Persona">
+    <div class="slide-header">
+      <div>
+        <div class="eyebrow">06 • Estratégia de Vendas B2G</div>
+        <h2>Como Apresentar o Produto para Cada Decisor da Prefeitura</h2>
+        <p class="subtitle">Na venda pública municipal, o Prefeito assina, o Procurador veta e o Pregoeiro opera. Cada um compra um benefício distinto.</p>
+      </div>
+      <span class="slide-tag">Value Messaging</span>
+    </div>
+
+    <div class="content">
+      <div class="grid grid-2">
+        <div class="card card-highlight">
+          <span class="badge badge-blue">PREFEITO(A) • DECISOR POLÍTICO</span>
+          <h3>"Proteja seu CPF e entregue mais rápido"</h3>
+          <p><strong>Dor:</strong> Medo de contas rejeitadas no TCE/TCU, perda de convênios federais e atraso em entregas (remédios, merenda, obras).</p>
+          <p><strong>Prova na Demo:</strong> Painel executivo de compras prioritárias + Semáforo de Risco + Dossiê pronto para TCE/TCU em 1 clique.</p>
+        </div>
+
+        <div class="card card-emerald">
+          <span class="badge badge-emerald">SEC. ADMINISTRAÇÃO / FAZENDA • PATROCINADOR</span>
+          <h3>"Controle real de cada centavo contratado"</h3>
+          <p><strong>Dor:</strong> Descontrole de saldos de contratos/ATAs, pedidos sem dotação e caos nas entregas e liquidações.</p>
+          <p><strong>Prova na Demo:</strong> Painel de saldos por secretaria/dotação + Radar de Fracionamento + Fila Cronológica Digital.</p>
+        </div>
+
+        <div class="card card-amber">
+          <span class="badge badge-amber">PROCURADOR / CONTROLADOR • GUARDIÃO (VETO)</span>
+          <h3>"Fim do 'copia e cola' e do risco no art. 53"</h3>
+          <p><strong>Dor:</strong> Receber processos incompletos às pressas e assumir responsabilidade jurídica por vícios ocultos.</p>
+          <p><strong>Prova na Demo:</strong> Compliance Gate MMAC (664 regras) + Comparador automático ETP × TR × Edital × Contrato + Parecer assistido.</p>
+        </div>
+
+        <div class="card card-violet">
+          <span class="badge badge-violet">PREGOEIRO / AGENTE DE CONTRATAÇÃO • CAMPEÃO</span>
+          <h3>"Reduza em 70% o tempo manual de cada processo"</h3>
+          <p><strong>Dor:</strong> Sobrecarga no Word, secretarias que não entregam ETP/TR e risco de apontamento por segregação de funções.</p>
+          <p><strong>Prova na Demo:</strong> Wizard de ETP/TR com IA + Pesquisa PNCP em cliques + Edital gerado automaticamente sem lacunas.</p>
+        </div>
+      </div>
+
+      <div class="card" style="border-color: rgba(6, 182, 212, 0.45); background: linear-gradient(90deg, rgba(6, 182, 212, 0.14), rgba(15, 23, 42, 0.95)); padding:14px 18px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span class="badge badge-cyan">ENGENHEIRO FISCAL / SEC. DE OBRAS • VERTICAL DE INFRAESTRUTURA</span>
+          <strong style="font-size:13.5px; color:#67E8F9;">"Organize 100% da obra do canteiro à prestação de contas"</strong>
+        </div>
+        <p style="margin-top:4px;"><strong>Dor:</strong> Projetos/ARTs espalhados, medições em Excel, fotos perdidas no WhatsApp e glosas da Caixa/TCE. &nbsp;|&nbsp; <strong>Prova na Demo:</strong> Vistoria Mobile com foto GPS + Diário Digital + Boletim de Medição na Curva S + Dossiê Caixa/TCE em 1 clique.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 15: ROADMAP DE 18 MESES -->
+  <section class="slide" data-title="15. Roadmap de Desenvolvimento (18 Meses)">
+    <div class="slide-header">
+      <div>
+        <div class="eyebrow">07 • Priorização &amp; Evolução</div>
+        <h2>Roadmap de Produto em 3 Ondas (18 Meses)</h2>
+        <p class="subtitle">Sequenciamento orientado a velocidade de primeiro faturamento, diferenciação imediata e construção progressiva de barreiras.</p>
+      </div>
+      <span class="slide-tag">Execução de Engenharia</span>
+    </div>
+
+    <div class="content">
+      <div class="grid grid-3">
+        <!-- Onda 1 -->
+        <div class="card card-highlight">
+          <div class="wave-header">
+            <span class="badge badge-cyan">ONDA 1 • MESES 1 A 5</span>
+            <strong style="font-size:12px; color:#67E8F9;">MVP "LAND"</strong>
+          </div>
+          <h3>Lançar Plano Essencial Compras</h3>
+          <p><strong>Meta:</strong> Fechar os primeiros 10–20 municípios pagantes com valor imediato na Lei 14.133.</p>
+          <ul>
+            <li><strong>Platform Core:</strong> RBAC, Portarias/Segregação, Assinatura Gov.br, SSOT, PDF/A e Trilha.</li>
+            <li><strong>M2 (GovPlan):</strong> DFD, ETP, Riscos, TR com IA estruturada e Memória de Cálculo.</li>
+            <li><strong>M3 (GovPrice):</strong> Busca PNCP + Cotação por link + Mapa de Outliers.</li>
+            <li><strong>M4 (GovLicita Core):</strong> Minutas dinâmicas, ME/EPP, Fluxo Jurídico e Dispensas.</li>
+            <li><strong>M7 Lite (~80 regras P0/P1)</strong> + <strong>M8 (PNCP)</strong>.</li>
+          </ul>
+        </div>
+
+        <!-- Onda 2 -->
+        <div class="card card-emerald">
+          <div class="wave-header">
+            <span class="badge badge-emerald">ONDA 2 • MESES 6 A 11</span>
+            <strong style="font-size:12px; color:#6EE7B7;">"EXPAND"</strong>
+          </div>
+          <h3>Gestão Completa + GovObras MVP</h3>
+          <p><strong>Meta:</strong> Dobrar ticket médio, abrir a vertical de obras e gerar efeito rede.</p>
+          <ul>
+            <li><strong>M5 (GovContratos):</strong> Saldos por secretaria/dotação, OF/OS, Recebimento, Aditivos e Alertas.</li>
+            <li><strong>M6 (GovFornecedor):</strong> Portal externo de cotações, OF/OS, NF-e/certidões e Fila Cronológica.</li>
+            <li><strong>M9 (GovObras MVP):</strong> Pasta Técnica (Projetos/ARTs), Diário Digital, Vistoria Mobile GPS e Boletim de Medição (BM).</li>
+            <li><strong>M4 Avançado &amp; M8:</strong> ARPs/Caronas, conectores de disputa, DOM e Transparência LGPD.</li>
+          </ul>
+        </div>
+
+        <!-- Onda 3 -->
+        <div class="card card-violet">
+          <div class="wave-header">
+            <span class="badge badge-violet">ONDA 3 • MESES 12 A 18</span>
+            <strong style="font-size:12px; color:#C4B5FD;">"DOMINATE"</strong>
+          </div>
+          <h3>Governança Total &amp; Escala</h3>
+          <p><strong>Meta:</strong> Atacar municípios médios/grandes, consórcios e Controladorias.</p>
+          <ul>
+            <li><strong>M1 (GovFlow Full):</strong> Protocolo e tramitação para 100% das secretarias.</li>
+            <li><strong>M7 Enterprise (664 regras MMAC):</strong> IA cruzada profunda, grafo societário/conluio e Botão TCE/TCU.</li>
+            <li><strong>M9 (GovObras Enterprise):</strong> SINAPI/SICRO/BDI, detector de Jogo de Planilha, Dossiê Caixa/Transferegov e Mapa Público de Obras.</li>
+            <li><strong>Conectores ERP &amp; TCEs</strong> + Mão de Obra Exclusiva e Modo Convênio completo.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 16: IMPLANTAÇÃO E ESCALA -->
+  <section class="slide" data-title="16. Implantação 15–30 Dias & Escala">
+    <div class="slide-header">
+      <div>
+        <div class="eyebrow">07 • Go-to-Market &amp; Customer Success</div>
+        <h2>Playbook de Implantação (15–30 Dias) e Alavancas de Escala</h2>
+        <p class="subtitle">Como escalar SaaS em prefeituras pequenas sem virar uma consultoria pesada — e multiplicar receita na base instalada.</p>
+      </div>
+      <span class="slide-tag">Crescimento Sustentável</span>
+    </div>
+
+    <div class="content">
+      <div class="grid grid-4">
+        <div class="card">
+          <span class="badge badge-cyan">DIAS 1–3</span>
+          <h3>Setup Expresso</h3>
+          <p>Importação do organograma, cadastro das portarias vigentes e ativação das minutas-padrão AGU com brasão e decreto local.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-blue">DIAS 4–7</span>
+          <h3>Treinamento por Papel</h3>
+          <p>Trilhas curtas de 2h por persona: Secretarias (DFD/ETP), Compras/Pregoeiro (Cotação/Edital) e Jurídico/Controle.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-emerald">DIAS 8–15</span>
+          <h3>1º Processo Assistido</h3>
+          <p>Acompanhamento de 1 compra real do DFD ao PNCP para gerar o <em>Aha! Moment</em> e provar ganho de velocidade ao Prefeito.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-violet">DIAS 16–30</span>
+          <h3>Go-Live &amp; Painel</h3>
+          <p>Abertura para demais secretarias e ativação do dashboard de governança no Gabinete e na Controladoria.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card card-highlight">
+          <h3>Alavanca 1 • Upsell Natural</h3>
+          <p>Quando as primeiras licitações do <em>Essencial Compras</em> viram contratos ativos, surge o gatilho imediato de migração para <em>Gestão Completa</em> (M5+M6).</p>
+        </div>
+        <div class="card card-amber">
+          <h3>Alavanca 2 • Cross-sell de ROI</h3>
+          <p>Oferta do <strong>Diário Oficial (DOM)</strong> e do <strong>GovGuard Enterprise</strong> na renovação anual ou via aditivo — aumentando o ARPU com baixo esforço de venda.</p>
+        </div>
+        <div class="card card-emerald">
+          <h3>Alavanca 3 • Cluster Regional</h3>
+          <p>Municípios vizinhos compartilham o mesmo TCE e as mesmas assessorias jurídicas/contábeis. <strong>Consórcios Intermunicipais e assessorias regionais</strong> são o canal de menor CAC no Brasil.</p>
+        </div>
+      </div>
+
+      <div class="callout callout-emerald" style="text-align:center; font-weight:600;">
+        Resumo Executivo: Construir <strong>Compliance by Design (MMAC)</strong> + <strong>IA Estruturada (SSOT)</strong> + <strong>Suítes Progressivas (Land &amp; Expand)</strong> transforma uma plataforma municipal em um negócio SaaS de alta margem, baixa rotatividade e forte efeito de rede regional.
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- Progress Bar -->
+<div class="progress-track">
+  <div class="progress-fill" id="progressFill"></div>
+</div>
+
+<!-- Bottom Navigation Bar -->
+<nav class="nav-bar">
+  <div class="nav-left">
+    <span class="brand-dot"></span>
+    <strong style="color:var(--text-primary);">GovOps Municipal</strong>
+    <span id="currentSlideTitle">Capa Executiva</span>
+  </div>
+  <div class="nav-controls">
+    <button class="nav-btn" id="btnOverview" title="Visão Geral (O)">Slides (O)</button>
+    <button class="nav-btn" id="btnFullscreen" title="Tela Cheia (F)">Tela Cheia</button>
+    <button class="nav-btn" id="btnPrint" title="Imprimir / Salvar PDF">PDF</button>
+    <button class="nav-btn" id="btnPrev" aria-label="Slide Anterior">← Anterior</button>
+    <span class="slide-counter" id="slideCounter">1 / 17</span>
+    <button class="nav-btn" id="btnNext" aria-label="Próximo Slide">Próximo →</button>
+  </div>
+</nav>
+
+<!-- Slide Overview Modal -->
+<div class="overview-modal" id="overviewModal">
+  <div class="overview-head">
+    <div>
+      <div class="eyebrow">Navegação Rápida</div>
+      <h2>Visão Geral da Apresentação</h2>
+    </div>
+    <button class="nav-btn" id="btnCloseOverview">Fechar (Esc)</button>
+  </div>
+  <div class="overview-grid" id="overviewGrid"></div>
+</div>
+
+<script>
+  (function () {
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const total = slides.length;
+    let current = 0;
+
+    const progressFill = document.getElementById('progressFill');
+    const slideCounter = document.getElementById('slideCounter');
+    const currentSlideTitle = document.getElementById('currentSlideTitle');
+    const btnPrev = document.getElementById('btnPrev');
+    const btnNext = document.getElementById('btnNext');
+    const btnOverview = document.getElementById('btnOverview');
+    const btnCloseOverview = document.getElementById('btnCloseOverview');
+    const btnFullscreen = document.getElementById('btnFullscreen');
+    const btnPrint = document.getElementById('btnPrint');
+    const overviewModal = document.getElementById('overviewModal');
+    const overviewGrid = document.getElementById('overviewGrid');
+
+    function buildOverview() {
+      overviewGrid.innerHTML = '';
+      slides.forEach((slide, idx) => {
+        const item = document.createElement('div');
+        item.className = 'overview-item' + (idx === current ? ' current' : '');
+        item.innerHTML = `
+          <div class="overview-num">SLIDE ${String(idx + 1).padStart(2, '0')}</div>
+          <div class="overview-title">${slide.dataset.title || 'Slide ' + (idx + 1)}</div>
+        `;
+        item.addEventListener('click', () => {
+          goTo(idx);
+          overviewModal.classList.remove('open');
+        });
+        overviewGrid.appendChild(item);
+      });
+    }
+
+    function goTo(index) {
+      if (index < 0 || index >= total) return;
+      slides.forEach((s, i) => {
+        s.classList.remove('active', 'prev');
+        if (i < index) s.classList.add('prev');
+      });
+      current = index;
+      slides[current].classList.add('active');
+      slides[current].scrollTop = 0;
+
+      const pct = ((current + 1) / total) * 100;
+      progressFill.style.width = pct + '%';
+      slideCounter.textContent = `${current + 1} / ${total}`;
+      currentSlideTitle.textContent = slides[current].dataset.title || '';
+      btnPrev.disabled = current === 0;
+      btnNext.disabled = current === total - 1;
+      history.replaceState(null, '', '#slide-' + (current + 1));
+    }
+
+    function next() { if (current < total - 1) goTo(current + 1); }
+    function prev() { if (current > 0) goTo(current - 1); }
+
+    btnNext.addEventListener('click', next);
+    btnPrev.addEventListener('click', prev);
+
+    btnOverview.addEventListener('click', () => {
+      buildOverview();
+      overviewModal.classList.toggle('open');
+    });
+
+    btnCloseOverview.addEventListener('click', () => {
+      overviewModal.classList.remove('open');
+    });
+
+    btnFullscreen.addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    });
+
+    btnPrint.addEventListener('click', () => window.print());
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && overviewModal.classList.contains('open')) {
+        overviewModal.classList.remove('open');
+        return;
+      }
+      if (overviewModal.classList.contains('open')) return;
+
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault();
+        next();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        prev();
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        goTo(0);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        goTo(total - 1);
+      } else if (e.key.toLowerCase() === 'o') {
+        buildOverview();
+        overviewModal.classList.toggle('open');
+      } else if (e.key.toLowerCase() === 'f') {
+        btnFullscreen.click();
+      }
+    });
+
+    // Touch swipe support
+    let touchStartX = 0;
+    document.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    document.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(dx) > 50) {
+        if (dx < 0) next(); else prev();
+      }
+    }, { passive: true });
+
+    // Initial slide from URL hash if present
+    const match = window.location.hash.match(/^#slide-(\d+)$/);
+    if (match) {
+      const idx = parseInt(match[1], 10) - 1;
+      if (idx >= 0 && idx < total) current = idx;
+    }
+    goTo(current);
+  })();
+</script>
+</body>
+</html>

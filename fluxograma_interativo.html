@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fluxograma Interativo — Arquitetura GovOps Municipal (9 Módulos + Platform Core)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070C18;
+      --bg-panel: #0C1426;
+      --bg-card: #121E36;
+      --border: rgba(148, 163, 184, 0.18);
+      --border-strong: rgba(59, 130, 246, 0.5);
+      --text: #F8FAFC;
+      --text-soft: #CBD5E1;
+      --text-muted: #94A3B8;
+
+      --blue: #3B82F6;
+      --cyan: #06B6D4;
+      --emerald: #10B981;
+      --amber: #F59E0B;
+      --violet: #8B5CF6;
+      --rose: #F43F5E;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      display: grid;
+      grid-template-rows: 64px 44px 1fr 40px;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    /* Topbar */
+    .topbar {
+      background: rgba(12, 20, 38, 0.96);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      gap: 14px;
+      z-index: 25;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+
+    .brand-logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+      color: #fff;
+      box-shadow: 0 0 18px rgba(59, 130, 246, 0.4);
+    }
+
+    .brand h1 { font-size: 14.5px; font-weight: 800; letter-spacing: -0.015em; }
+    .brand span { font-size: 11px; color: var(--text-muted); display: block; }
+
+    .tabs-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+    }
+
+    .pill-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s;
+      font-family: inherit;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: rgba(59, 130, 246, 0.14);
+    }
+
+    .pill-btn.active {
+      background: var(--blue);
+      border-color: #60A5FA;
+      color: #fff;
+      box-shadow: 0 0 16px rgba(59, 130, 246, 0.4);
+    }
+
+    .zoom-controls { display: flex; align-items: center; gap: 6px; }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text);
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+
+    .icon-btn:hover {
+      background: rgba(59, 130, 246, 0.2);
+      border-color: var(--border-strong);
+    }
+
+    /* Subbar: Commercial Package Filter */
+    .subbar {
+      background: rgba(9, 15, 30, 0.96);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      gap: 12px;
+      font-size: 11.5px;
+      overflow-x: auto;
+    }
+
+    .subbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .subbar-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .pkg-btn {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+
+    .pkg-btn:hover { border-color: rgba(16, 185, 129, 0.5); color: #fff; }
+    .pkg-btn.active {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: #34D399;
+      color: #6EE7B7;
+    }
+
+    /* Main Workspace */
+    .workspace {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 400px;
+      min-width: 0;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .workspace.panel-hidden {
+      grid-template-columns: minmax(0, 1fr) 0px;
+    }
+
+    .sidebar-shell {
+      position: relative;
+      width: 400px;
+      min-width: 0;
+      height: 100%;
+      overflow: hidden;
+      z-index: 25;
+    }
+
+    .workspace.panel-hidden .sidebar-shell {
+      width: 0;
+      pointer-events: none;
+    }
+
+    .sidebar-handle {
+      position: absolute;
+      right: 400px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 68px;
+      background: var(--bg-panel);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-right: none;
+      border-radius: 10px 0 0 10px;
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: -6px 0 18px rgba(0, 0, 0, 0.45);
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+      z-index: 40;
+    }
+
+    .workspace.panel-hidden .sidebar-handle {
+      right: 0;
+      border-color: rgba(59, 130, 246, 0.6);
+      background: #132240;
+    }
+
+    .sidebar-handle:hover {
+      background: #1B2E54;
+      color: #fff;
+      border-color: #60A5FA;
+    }
+
+    .sidebar-handle svg {
+      width: 15px;
+      height: 15px;
+      transition: transform 0.2s ease;
+    }
+
+    .workspace.panel-hidden .sidebar-handle svg {
+      transform: rotate(180deg);
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      min-height: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 25% 25%, rgba(59, 130, 246, 0.10), transparent 38%),
+        radial-gradient(circle at 75% 75%, rgba(16, 185, 129, 0.08), transparent 40%),
+        var(--bg);
+      cursor: grab;
+      user-select: none;
+    }
+
+    .canvas-wrap:active { cursor: grabbing; }
+
+    #diagramSvg { width: 100%; height: 100%; display: block; }
+
+    /* Stepper */
+    .flow-stepper {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(12, 20, 38, 0.95);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(59, 130, 246, 0.55);
+      border-radius: 12px;
+      padding: 11px 16px;
+      display: none;
+      align-items: center;
+      gap: 14px;
+      max-width: 760px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.6);
+      z-index: 20;
+    }
+
+    .flow-stepper.visible { display: flex; }
+
+    .stepper-info { display: flex; flex-direction: column; gap: 3px; min-width: 300px; }
+    .stepper-badge { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #60A5FA; }
+    .stepper-text { font-size: 12.5px; color: var(--text); line-height: 1.38; }
+    .stepper-btns { display: flex; gap: 6px; flex-shrink: 0; }
+
+    /* SVG Styling */
+    .zone-box {
+      fill: rgba(15, 23, 42, 0.45);
+      stroke: rgba(148, 163, 184, 0.14);
+      stroke-width: 1;
+      rx: 14;
+    }
+
+    .zone-title {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      fill: #64748B;
+      pointer-events: none;
+    }
+
+    .node-group { cursor: pointer; transition: opacity 0.25s ease, filter 0.25s ease; }
+    .node-group:hover .node-rect { filter: brightness(1.16); }
+    .node-group.dimmed { opacity: 0.2; }
+
+    .node-group.selected .node-rect {
+      stroke: #60A5FA !important;
+      stroke-width: 3 !important;
+      filter: drop-shadow(0 0 14px rgba(59, 130, 246, 0.6));
+    }
+
+    .node-group.step-active .node-rect {
+      stroke: #F59E0B !important;
+      stroke-width: 3.2 !important;
+      filter: drop-shadow(0 0 16px rgba(245, 158, 11, 0.65));
+    }
+
+    .node-group.pkg-active .node-rect {
+      stroke: #34D399 !important;
+      stroke-width: 2.8 !important;
+      filter: drop-shadow(0 0 14px rgba(16, 185, 129, 0.5));
+    }
+
+    .node-code {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      pointer-events: none;
+    }
+
+    .node-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      fill: #F8FAFC;
+      pointer-events: none;
+    }
+
+    .node-sub {
+      font-size: 10.5px;
+      fill: #94A3B8;
+      pointer-events: none;
+    }
+
+    /* Edges */
+    .edge-group { cursor: pointer; transition: opacity 0.25s ease; }
+    .edge-path { fill: none; stroke: #475569; stroke-width: 1.6; transition: stroke 0.2s, stroke-width 0.2s; }
+    .edge-hit { fill: none; stroke: transparent; stroke-width: 14; }
+    .edge-label-bg { fill: #070C18; stroke: rgba(148, 163, 184, 0.22); stroke-width: 0.8; rx: 5; }
+    .edge-label { fill: #CBD5E1; font-size: 10px; font-weight: 600; text-anchor: middle; pointer-events: none; }
+
+    .edge-group:hover .edge-path { stroke: #60A5FA; stroke-width: 2.6; }
+    .edge-group:hover .edge-label { fill: #fff; }
+    .edge-group.dimmed { opacity: 0.12; }
+
+    .edge-group.highlight-in .edge-path { stroke: #22D3EE; stroke-width: 2.6; }
+    .edge-group.highlight-in .edge-label { fill: #67E8F9; }
+
+    .edge-group.highlight-out .edge-path { stroke: #34D399; stroke-width: 2.6; }
+    .edge-group.highlight-out .edge-label { fill: #6EE7B7; }
+
+    .edge-group.selected .edge-path,
+    .edge-group.step-active .edge-path {
+      stroke: #F59E0B;
+      stroke-width: 3.2;
+      stroke-dasharray: 8 5;
+      animation: dashFlow 0.7s linear infinite;
+    }
+
+    .edge-group.selected .edge-label,
+    .edge-group.step-active .edge-label { fill: #FDE68A; font-weight: 700; }
+
+    @keyframes dashFlow {
+      from { stroke-dashoffset: 26; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Side Inspector */
+    .inspector {
+      width: 100%;
+      height: 100%;
+      background: var(--bg-panel);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 20px;
+      gap: 15px;
+      transition: opacity 0.2s ease;
+    }
+
+    .insp-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .b-blue { background: rgba(59, 130, 246, 0.2); color: #93C5FD; border: 1px solid rgba(59, 130, 246, 0.4); }
+    .b-cyan { background: rgba(6, 182, 212, 0.18); color: #67E8F9; border: 1px solid rgba(6, 182, 212, 0.4); }
+    .b-emerald { background: rgba(16, 185, 129, 0.18); color: #6EE7B7; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .b-amber { background: rgba(245, 158, 11, 0.18); color: #FCD34D; border: 1px solid rgba(245, 158, 11, 0.45); }
+    .b-violet { background: rgba(139, 92, 246, 0.2); color: #C4B5FD; border: 1px solid rgba(139, 92, 246, 0.4); }
+    .b-slate { background: rgba(148, 163, 184, 0.15); color: #E2E8F0; border: 1px solid rgba(148, 163, 184, 0.35); }
+
+    .insp-title { font-size: 19px; font-weight: 800; line-height: 1.2; }
+    .insp-sub { font-size: 12.5px; color: var(--text-muted); line-height: 1.45; }
+
+    .insp-section { display: flex; flex-direction: column; gap: 7px; }
+    .insp-section-title { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
+
+    .insp-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: var(--text-soft);
+      line-height: 1.5;
+    }
+
+    .insp-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .insp-list li { position: relative; padding-left: 14px; font-size: 12.5px; color: var(--text-soft); line-height: 1.42; }
+    .insp-list li::before { content: "•"; position: absolute; left: 1px; color: #38BDF8; font-weight: 800; }
+
+    .conn-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-align: left;
+      width: 100%;
+      font-family: inherit;
+    }
+
+    .conn-chip:hover { background: rgba(59, 130, 246, 0.14); border-color: var(--border-strong); }
+    .conn-name { font-size: 12px; font-weight: 700; color: var(--text); display: block; }
+    .conn-label { font-size: 11px; color: var(--text-muted); }
+    .conn-dir { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
+    .dir-in { background: rgba(6, 182, 212, 0.16); color: #67E8F9; }
+    .dir-out { background: rgba(16, 185, 129, 0.16); color: #6EE7B7; }
+
+    /* Footer */
+    .footer {
+      background: rgba(12, 20, 38, 0.96);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      font-size: 11px;
+      color: var(--text-muted);
+      gap: 12px;
+      overflow-x: auto;
+    }
+
+    .legend { display: flex; align-items: center; gap: 14px; white-space: nowrap; }
+    .leg-item { display: inline-flex; align-items: center; gap: 6px; }
+    .leg-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+    @media (max-width: 1080px) {
+      .workspace { grid-template-columns: 1fr; grid-template-rows: 1fr 310px; }
+      .inspector { border-left: none; border-top: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app">
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">GO</div>
+      <div>
+        <h1>GovOps Municipal — Fluxograma Interativo de Produto</h1>
+        <span>Arquitetura autoral: 9 Módulos de Negócio + Platform Core + Motor MMAC</span>
+      </div>
+    </div>
+
+    <div class="tabs-group" id="flowTabs">
+      <button class="pill-btn active" data-flow="all">Visão Completa</button>
+      <button class="pill-btn" data-flow="compras">1. Ciclo de Compras</button>
+      <button class="pill-btn" data-flow="execucao">2. Execução &amp; Liquidação</button>
+      <button class="pill-btn" data-flow="obras">3. Jornada de Obras</button>
+      <button class="pill-btn" data-flow="compliance">4. Blindagem MMAC</button>
+    </div>
+
+    <div class="zoom-controls">
+      <button class="icon-btn" id="btnZoomOut">−</button>
+      <button class="icon-btn" id="btnResetView">Reset</button>
+      <button class="icon-btn" id="btnZoomIn">+</button>
+    </div>
+  </header>
+
+  <!-- SUBBAR: COMMERCIAL PACKAGES -->
+  <div class="subbar">
+    <div class="subbar-left" id="pkgTabs">
+      <span class="subbar-label">Visualizar Pacote Comercial:</span>
+      <button class="pkg-btn active" data-pkg="none">Todos os Módulos</button>
+      <button class="pkg-btn" data-pkg="essencial">Plano 1: Essencial Compras</button>
+      <button class="pkg-btn" data-pkg="completo">Plano 2: Gestão Completa</button>
+      <button class="pkg-btn" data-pkg="total">Plano 3: Governança Total</button>
+      <button class="pkg-btn" data-pkg="obras">+ Add-on GovObras</button>
+      <button class="pkg-btn" data-pkg="dom">+ Add-on DOM</button>
+    </div>
+    <div style="color:var(--text-muted); white-space:nowrap;">Clique em módulos, eventos ou serviços do Core</div>
+  </div>
+
+  <!-- WORKSPACE -->
+  <main class="workspace" id="workspace">
+    <div class="canvas-wrap" id="canvasWrap">
+      <svg id="diagramSvg" viewBox="0 0 1600 920" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <marker id="arr-def" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569" />
+          </marker>
+          <marker id="arr-in" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#22D3EE" />
+          </marker>
+          <marker id="arr-out" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34D399" />
+          </marker>
+          <marker id="arr-act" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#F59E0B" />
+          </marker>
+        </defs>
+
+        <g id="viewport">
+          <!-- Architectural Swimlanes / Zones -->
+          <rect class="zone-box" x="24" y="18" width="1210" height="92" />
+          <text class="zone-title" x="42" y="38">ZONA 1 — ATORES E CANAIS DE ENTRADA</text>
+
+          <rect class="zone-box" x="24" y="128" width="1210" height="104" style="fill:rgba(120,53,15,0.12); stroke:rgba(245,158,11,0.28);" />
+          <text class="zone-title" x="42" y="148" style="fill:#FBBF24;">ZONA 2 — CAMADA DE GOVERNANÇA CONTÍNUA (COMPLIANCE BY DESIGN)</text>
+
+          <rect class="zone-box" x="24" y="250" width="1210" height="444" style="fill:rgba(15,23,42,0.52);" />
+          <text class="zone-title" x="42" y="270" style="fill:#60A5FA;">ZONA 3 — CICLO OPERACIONAL DE CONTRATAÇÕES (PRÉ-CONTRATAÇÃO → EXECUÇÃO → OBRAS → LIQUIDAÇÃO)</text>
+
+          <rect class="zone-box" x="1256" y="18" width="320" height="676" style="fill:rgba(76,29,149,0.10); stroke:rgba(139,92,246,0.25);" />
+          <text class="zone-title" x="1274" y="38" style="fill:#C4B5FD;">ZONA 4 — PUBLICIDADE &amp; ECOSSISTEMA EXTERNO</text>
+
+          <rect class="zone-box" x="24" y="714" width="1552" height="184" style="fill:rgba(6,78,59,0.14); stroke:rgba(16,185,129,0.32);" />
+          <text class="zone-title" x="42" y="736" style="fill:#34D399;">CAMADA 0 — PLATFORM CORE (SERVIÇOS TRANSVERSAIS COMPARTILHADOS — NÃO VENDIDOS SEPARADAMENTE)</text>
+
+          <g id="edgesLayer"></g>
+          <g id="nodesLayer"></g>
+        </g>
+      </svg>
+
+      <!-- Floating Stepper -->
+      <div class="flow-stepper" id="flowStepper">
+        <div class="stepper-info">
+          <span class="stepper-badge" id="stepperBadge">PASSO 1</span>
+          <span class="stepper-text" id="stepperText">Descrição</span>
+        </div>
+        <div class="stepper-btns">
+          <button class="icon-btn" id="btnStepPrev">← Anterior</button>
+          <button class="icon-btn" id="btnStepNext" style="background:var(--blue); border-color:#60A5FA;">Próximo →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIDEBAR HANDLE (ALWAYS VISIBLE ON PANEL/RIGHT EDGE) -->
+    <button class="sidebar-handle" id="btnSidebarHandle" title="Recolher / Expandir painel (P)" aria-label="Recolher ou expandir painel lateral">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+
+    <!-- SIDE INSPECTOR (COLLAPSIBLE SIDEBAR) -->
+    <div class="sidebar-shell">
+      <aside class="inspector" id="inspector"></aside>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="legend">
+      <span class="leg-item"><i class="leg-dot" style="background:#3B82F6;"></i> Pré-Contratação (M1–M4)</span>
+      <span class="leg-item"><i class="leg-dot" style="background:#10B981;"></i> Execução &amp; Fornecedor (M5–M6)</span>
+      <span class="leg-item"><i class="leg-dot" style="background:#06B6D4;"></i> Vertical Engenharia (M9)</span>
+      <span class="leg-item"><i class="leg-dot" style="background:#F59E0B;"></i> Motor MMAC (M7)</span>
+      <span class="leg-item"><i class="leg-dot" style="background:#8B5CF6;"></i> Publicidade &amp; Externos (M8)</span>
+      <span class="leg-item"><i class="leg-dot" style="background:#0F766E;"></i> Platform Core (Camada 0)</span>
+    </div>
+    <div>Arraste para mover • Scroll para zoom • Clique nas setas para ver o evento de domínio</div>
+  </footer>
+</div>
+
+<script>
+  // =========================================================================
+  // 1. NODES — 100% OUR ARCHITECTURE (9 MODULES + PLATFORM CORE + ACTORS/EXT)
+  // =========================================================================
+  const NODES = [
+    // ZONE 1: ACTORS
+    {
+      id: 'act-prefeitura', x: 56, y: 48, w: 260, h: 50, kind: 'actor', color: '#64748B',
+      code: 'ATOR INTERNO', title: 'Secretarias, Compras & Prefeito', sub: 'Demandas, planejamento, aprovações e fiscalização',
+      badge: 'b-slate', pkg: ['essencial', 'completo', 'total', 'obras', 'dom'],
+      desc: 'Unidades requisitantes, equipes de planejamento, agentes de contratação, fiscais e Gabinete do Prefeito operando em interface guiada.',
+      ops: ['Abertura de demandas (DFD) e planejamento guiado', 'Aprovações com assinatura digital Gov.br/ICP', 'Acompanhamento executivo de prazos e entregas'],
+      value: 'Elimina o Word solto e orienta servidores mesmo com alta rotatividade.'
+    },
+    {
+      id: 'act-controle', x: 468, y: 48, w: 300, h: 50, kind: 'actor', color: '#F59E0B',
+      code: 'GOVERNANÇA INTERNA', title: 'Procuradoria & Controladoria Interna', sub: 'Parecer art. 53, auditoria preventiva e risco',
+      badge: 'b-amber', pkg: ['essencial', 'completo', 'total', 'obras'],
+      desc: 'Guardiões jurídicos e de controle interno que recebem processos já pré-validados pela Matriz MMAC, eliminando revisões manuais de erros grosseiros.',
+      ops: ['Revisão assistida de legalidade com comparador cruzado', 'Monitoramento de score de risco por secretaria', 'Geração do Dossiê TCE/TCU em 1 clique'],
+      value: 'Blindagem real de CPF para procuradores, controladores e ordenador de despesas.'
+    },
+    {
+      id: 'act-empresas', x: 904, y: 48, w: 296, h: 50, kind: 'actor', color: '#10B981',
+      code: 'ATOR EXTERNO', title: 'Fornecedores & Construtoras', sub: 'Cotações, OF/OS, pré-medições e NF-e',
+      badge: 'b-emerald', pkg: ['essencial', 'completo', 'total', 'obras'],
+      desc: 'Empresas participantes de cotações, fornecedores contratados e construtoras de obras públicas interagindo por canal oficial rastreado.',
+      ops: ['Resposta rápida a cotações por link autenticado', 'Aceite formal de OF/OS e envio de XML da NF-e + certidões', 'Envio de pré-medições de obra e acompanhamento da fila cronológica'],
+      value: 'Substitui WhatsApp/Gmail e cria efeito rede local (altíssima retenção).'
+    },
+
+    // ZONE 2: M7 GOVGUARD (TRANSVERSAL COMPLIANCE ENGINE)
+    {
+      id: 'm7', x: 56, y: 158, w: 1144, h: 62, kind: 'guard', color: '#F59E0B',
+      code: 'M7 • GOVGUARD (MOTOR PREVENTIVO MMAC)',
+      title: 'Controle Preventivo, Compliance Gates & Auditoria Cruzada por IA (664 Regras • 48 Grupos)',
+      sub: 'Valida em tempo real: segregação de funções, cronologia, preços, ME/EPP, convênios, aditivos, obras (Grupo 35) e gera Dossiê TCE/TCU',
+      badge: 'b-amber', pkg: ['essencial', 'completo', 'total', 'obras'],
+      desc: 'Operacionaliza a Matriz Mestre de Auditoria (MMAC) diretamente dentro do fluxo diário. Em vez de auditar depois que o erro aconteceu, trava inconformidades críticas antes da publicação ou pagamento.',
+      ops: [
+        'Compliance Gates bloqueantes pré-publicação (impede campos vazios, quebra de segregação e inversão cronológica)',
+        'Auditoria cruzada por IA comparando DFD × ETP × Riscos × Cotação × Dotação × TR × Edital × Contrato',
+        'Análise de concentração de fornecedores, vínculos societários e risco de jogo de planilha em obras',
+        'Exportação "Botão TCE/TCU": dossiê PDF/A paginado, hashes SHA-256 e matriz saneadora'
+      ],
+      value: 'Principal fosso defensável (Moat): transforma a plataforma no "airbag jurídico" da prefeitura.'
+    },
+
+    // ZONE 3: MAIN LIFECYCLE MODULES
+    {
+      id: 'm1', x: 56, y: 296, w: 224, h: 120, kind: 'pre', color: '#3B82F6',
+      code: 'M1 • GOVFLOW', title: 'Protocolo & Tramitação', sub: 'Processos internos, despachos e SLAs',
+      badge: 'b-blue', pkg: ['total'],
+      desc: 'Espinha dorsal processual da prefeitura: protocolo único sequencial, tramitação entre secretarias, despachos assinados digitalmente e paginação cronológica travada.',
+      ops: ['Protocolo único e caixa de tramitação por setor', 'Ordenação cronológica imutável (fim das datas invertidas)', 'Resumo executivo por IA de processos extensos para o Prefeito'],
+      value: 'Autonomia comercial total: digitaliza 100% da prefeitura no plano Governança Total.'
+    },
+    {
+      id: 'm2', x: 356, y: 296, w: 244, h: 120, kind: 'pre', color: '#3B82F6',
+      code: 'M2 • GOVPLAN', title: 'Planejamento & IA', sub: 'PCA, DFD, ETP, Riscos, TR & Convênios',
+      badge: 'b-blue', pkg: ['essencial', 'completo', 'total'],
+      desc: 'Conduz a fase preparatória da Lei 14.133/2021 com wizard guiado e IA estruturada em dados, eliminando contradições entre ETP, Mapa de Riscos e Termo de Referência.',
+      ops: ['PCA, DFD, ETP, Mapa de Riscos (com responsáveis) e TR/PB', 'Memória de cálculo de quantitativos e Radar de Fracionamento', 'Detector de marca/direcionamento e Modo Convênio (Fonte 700)'],
+      value: 'Resolve a dor mais urgente da Lei 14.133 e reduz o planejamento de 3 semanas para 2 dias.'
+    },
+    {
+      id: 'm3', x: 356, y: 492, w: 244, h: 120, kind: 'pre', color: '#3B82F6',
+      code: 'M3 • GOVPRICE', title: 'Inteligência de Preços', sub: 'PNCP, Cotações, Outliers & IN 65/21',
+      badge: 'b-blue', pkg: ['essencial', 'completo', 'total'],
+      desc: 'Executa pesquisas de preços rápidas, estatisticamente sólidas e 100% lastreadas em evidências oficiais (PNCP/Painel) e cotações rastreadas com fornecedores.',
+      ops: ['Busca unificada PNCP/Painel/contratos similares com snapshot probatório', 'Disparo rastreado de pedidos a fornecedores com justificativa legal', 'Expurgo estatístico de outliers e geração automática do valor por extenso'],
+      value: 'Blinda o valor estimado contra sobrepreço e reduz em 70% o tempo de cotação.'
+    },
+    {
+      id: 'm4', x: 676, y: 296, w: 240, h: 120, kind: 'pre', color: '#3B82F6',
+      code: 'M4 • GOVLICITA', title: 'Licitações, Diretas & SRP', sub: 'Minutas dinâmicas, ME/EPP, Disputa & ARPs',
+      badge: 'b-blue', pkg: ['essencial', 'completo', 'total'],
+      desc: 'Gera minutas de Edital e Contrato 100% preenchidas por variáveis do processo (zero placeholders), aplica LC 123/2006 automaticamente e gerencia dispensas, disputa e Atas de RP.',
+      ops: ['Gerador dinâmico de Edital/Contrato que bloqueia campos vazios', 'Motor automático ME/EPP (exclusividade ≤ R$ 80 mil e cota 25%)', 'Fluxo de Parecer Jurídico assistido, conectores de disputa e Gestão de ARPs/Caronas'],
+      value: 'Elimina impugnações por erro de edital e organiza 100% das atas e adesões.'
+    },
+    {
+      id: 'm5', x: 966, y: 296, w: 234, h: 120, kind: 'exec', color: '#10B981',
+      code: 'M5 • GOVCONTRATOS', title: 'Execução & Fiscalização', sub: 'Saldos, OF/OS, Recebimento & Aditivos',
+      badge: 'b-emerald', pkg: ['completo', 'total'],
+      desc: 'Controla o contrato vivo pós-licitação: saldos quantitativos/financeiros por secretaria e dotação, emissão de OF/OS, recebimento provisório/definitivo, aditivos e alertas de vigência.',
+      ops: ['Saldo em tempo real por item/secretaria com bloqueio de estouro', 'Emissão digital de OF/OS e Termos de Recebimento com fotos', 'Régua de vencimento (120/90/60/30d), aditivos (art. 125) e reajuste IPCA'],
+      value: 'Evita desabastecimento de serviços essenciais e pagamento sem lastro.'
+    },
+    {
+      id: 'm9', x: 676, y: 492, w: 240, h: 120, kind: 'obras', color: '#06B6D4',
+      code: 'M9 • GOVOBRAS (VERTICAL)', title: 'Engenharia & Obras', sub: 'SINAPI/BDI, Diário, Vistoria GPS & Medições',
+      badge: 'b-cyan', pkg: ['total', 'obras'],
+      desc: 'Módulo dedicado para engenheiros fiscais organizarem a documentação técnica, fiscalizarem em campo com fotos georreferenciadas e aprovarem Boletins de Medição sem jogo de planilha.',
+      ops: ['Pasta Técnica (Projetos, ART/RRT, Licenças, SINAPI/SICRO e BDI)', 'Diário de Obras Digital + Vistoria Mobile Offline com foto GPS + timestamp', 'Boletim de Medição na Curva S, trava de jogo de planilha, As-Built e Dossiê Caixa/TCE'],
+      value: 'Vertical de alto ticket e altíssimo apelo político (evita obra parada/glosada).'
+    },
+    {
+      id: 'm6', x: 966, y: 492, w: 234, h: 120, kind: 'exec', color: '#10B981',
+      code: 'M6 • GOVFORNECEDOR', title: 'Portal & Liquidação', sub: 'NF-e XML, Certidões & Fila Cronológica',
+      badge: 'b-emerald', pkg: ['completo', 'total'],
+      desc: 'Portal de autoatendimento para empresas responderem cotações, aceitarem OF/OS, enviarem NF-e + certidões e acompanharem a ordem cronológica de pagamentos (art. 141).',
+      ops: ['Conferência automática XML da NF-e × OF/Medição', 'Validação automática de certidões negativas antes do protocolo', 'Painel transparente de Ordem Cronológica e notificações oficiais'],
+      value: 'Profissionaliza o relacionamento com fornecedores e reduz atrito no financeiro.'
+    },
+
+    // ZONE 4: PUBLICITY & EXTERNAL ECOSYSTEM
+    {
+      id: 'm8', x: 1280, y: 74, w: 272, h: 136, kind: 'pub', color: '#8B5CF6',
+      code: 'M8 • GOVPUB', title: 'Transparência, PNCP & DOM', sub: 'Publicação oficial, Portal LGPD, Mapa de Obras e Diário Municipal',
+      badge: 'b-violet', pkg: ['essencial', 'completo', 'total', 'obras', 'dom'],
+      desc: 'Garante eficácia jurídica dos atos (art. 94) via envio nativo ao PNCP, disponibiliza Diário Oficial Municipal próprio com ICP-Brasil e publica Portal da Transparência + Mapa de Obras.',
+      ops: ['Publicação em 1 clique no PNCP com protocolo e URL gravados nos autos', 'Diário Oficial Municipal (DOM) próprio substituindo diários terceirizados', 'Portal Público de Compras + Mapa Georreferenciado de Obras com tarjamento LGPD'],
+      value: 'DOM gera ROI imediato no mês 1 (porta de entrada "Trojan Horse" no Gabinete).'
+    },
+    {
+      id: 'ext-pncp', x: 1280, y: 256, w: 272, h: 86, kind: 'ext', color: '#64748B',
+      code: 'INTEGRAÇÃO OFICIAL', title: 'PNCP & Portais de Disputa', sub: 'Compras.gov, BLL, BNC, PCP, Licitar Digital',
+      badge: 'b-slate', pkg: ['essencial', 'completo', 'total'],
+      desc: 'Conectores padronizados para buscar preços públicos, exportar itens para a sessão de disputa e importar vencedores/atas sem redigitação.',
+      ops: ['API oficial PNCP (entrada de preços e saída de editais/contratos)', 'Exportação/importação com os principais portais de disputa do país', 'Consulta de certidões e sanções (Receita, CEIS/CNEP)'],
+      value: 'Mantém a prefeitura livre para usar qualquer portal de disputa sem retrabalho.'
+    },
+    {
+      id: 'ext-erp', x: 1280, y: 382, w: 272, h: 86, kind: 'ext', color: '#64748B',
+      code: 'ARQUITETURA ERP-AGNÓSTICA', title: 'ERP Contábil Municipal', sub: 'Dotação, Empenho, Liquidação e Pagamento',
+      badge: 'b-slate', pkg: ['completo', 'total'],
+      desc: 'Integração limpa via API/webhooks ou arquivos padronizados para sincronizar dotações, empenhos e enviar liquidações atestadas sem trocar a contabilidade.',
+      ops: ['Consumo de saldos orçamentários e fontes de recurso', 'Envio estruturado de liquidações atestadas (M5/M6/M9)', 'Convivência pacífica com Betha, Fiorilli, IPM, Elotech, GovBR etc.'],
+      value: 'Remove o maior entrave comercial do setor público: o lock-in do ERP contábil.'
+    },
+    {
+      id: 'ext-tce', x: 1280, y: 508, w: 272, h: 86, kind: 'ext', color: '#64748B',
+      code: 'CONTROLE EXTERNO & CONVÊNIOS', title: 'TCEs, TCU, Caixa & Transferegov', sub: 'Remessas, DOU e Prestação de Contas',
+      badge: 'b-slate', pkg: ['completo', 'total', 'obras'],
+      desc: 'Geração de remessas estaduais, extratos para o DOU e dossiês de prestação de contas prontos para fiscalização externa e convênios federais (Fonte 700).',
+      ops: ['Remessas estruturadas para sistemas dos TCEs estaduais', 'Dossiês técnicos de obras no padrão Caixa/FNDE/Transferegov', 'Botão TCE/TCU com autos integrais, índices e hashes'],
+      value: 'Protege repasses federais e reduz de semanas para minutos a resposta a ofícios.'
+    },
+    {
+      id: 'ext-cidadao', x: 1280, y: 616, w: 272, h: 62, kind: 'ext', color: '#8B5CF6',
+      code: 'CONTROLE SOCIAL', title: 'Cidadão & Portal Público', sub: 'Compras, DOM e Mapa de Obras em tempo real',
+      badge: 'b-violet', pkg: ['essencial', 'completo', 'total', 'obras', 'dom'],
+      desc: 'Acesso transparente e amigável para a população acompanhar contratos, edições do Diário Oficial e a evolução fotográfica das obras no município.',
+      ops: ['Pesquisa simplificada de contratos e despesas', 'Mapa interativo de obras com percentual executado', 'Edições pesquisáveis do Diário Oficial Municipal'],
+      value: 'Gera transparência ativa real e capital político positivo para a gestão.'
+    },
+
+    // CAMADA 0: PLATFORM CORE (6 TRANSVERSAL PILLARS)
+    {
+      id: 'core-ssot', x: 46, y: 758, w: 238, h: 118, kind: 'core', color: '#10B981',
+      code: 'CORE 01 • SSOT', title: 'Dados Mestres Únicos', sub: 'Itens, dotações, fornecedores e extenso auto',
+      badge: 'b-emerald', pkg: ['essencial', 'completo', 'total', 'obras', 'dom'],
+      desc: 'Núcleo Single Source of Truth: cada item, dotação, convênio e fornecedor é cadastrado uma única vez e herdado por todos os módulos. Motor matemático gera somas e valor por extenso automaticamente.',
+      ops: ['Catálogo CATMAT/CATSER e tabela de dotações/fontes', 'Herança automática entre DFD, ETP, TR, Edital e Contrato', 'Cálculo automático de somas e valor por extenso (zero erro aritmético)'],
+      value: 'Base técnica que elimina a epidemia do "copia e cola" e divergências cruzadas.'
+    },
+    {
+      id: 'core-rbac', x: 300, y: 758, w: 238, h: 118, kind: 'core', color: '#10B981',
+      code: 'CORE 02 • GOVERNANÇA', title: 'Portarias & Segregação', sub: 'RBAC com trava nativa (art. 7º, §1º)',
+      badge: 'b-emerald', pkg: ['essencial', 'completo', 'total', 'obras', 'dom'],
+      desc: 'Controla perfis, secretarias e Portarias de Designação com data de validade, bloqueando automaticamente ações incompatíveis no mesmo processo.',
+      ops: ['Cadastro centralizado de portarias com alerta de vencimento', 'Bloqueio automático: Pregoeiro não assina TR; Fiscal não faz cotação', 'Controle granular de permissões por secretaria'],
+      value: 'Garante conformidade estrutural com o princípio da segregação de funções.'
+    },
+    {
+      id: 'core-ged', x: 554, y: 758, w: 238, h: 118, kind: 'core', color: '#10B981',
+      code: 'CORE 03 • AUTENTICIDADE', title: 'GED, PDF/A & Assinatura', sub: 'Gov.br, ICP-Brasil, Carimbo e SHA-256',
+      badge: 'b-emerald', pkg: ['essencial', 'completo', 'total', 'obras', 'dom'],
+      desc: 'Repositório imutável que converte peças em PDF/A, numera folhas automaticamente e aplica assinatura digital com carimbo de tempo e hash criptográfico.',
+      ops: ['Assinatura eletrônica nativa (Gov.br, ICP-Brasil e avançada)', 'Geração automática de autos paginados em PDF/A', 'Validação pública de autenticidade via QR Code e hash SHA-256'],
+      value: 'Elimina arquivos Word editáveis sem assinatura e anomalias de metadados.'
+    },
+    {
+      id: 'core-ai', x: 808, y: 758, w: 238, h: 118, kind: 'core', color: '#10B981',
+      code: 'CORE 04 • COPILOTO', title: 'IA Estruturada (RAG)', sub: 'Lei 14.133, AGU e variáveis vinculadas',
+      badge: 'b-emerald', pkg: ['essencial', 'completo', 'total', 'obras'],
+      desc: 'Camada de IA treinada na Lei 14.133/21, minutas AGU e decretos municipais que redige textos técnicos sempre ancorados nos campos estruturados do processo.',
+      ops: ['Redação assistida de justificativas, ETP, TR e pareceres', 'Detecção semântica de marca/direcionamento e contradições', 'Governança de IA (Grupo 47 MMAC): separa fato, inferência e sugestão'],
+      value: 'Diferencia-se radicalmente de geradores de texto solto sem coerência.'
+    },
+    {
+      id: 'core-bpm', x: 1062, y: 758, w: 238, h: 118, kind: 'core', color: '#10B981',
+      code: 'CORE 05 • ORQUESTRAÇÃO', title: 'Fluxos, Eventos & SLAs', sub: 'Cronologia estrita e alertas multicanal',
+      badge: 'b-emerald', pkg: ['essencial', 'completo', 'total', 'obras', 'dom'],
+      desc: 'Barramento de eventos de domínio e motor de prazos que mantém a sequência cronológica correta dos atos e dispara notificações por e-mail institucional, portal e WhatsApp.',
+      ops: ['Comunicação orientada a eventos entre todos os módulos', 'Trava de sequência cronológica (DFD → ETP → Cotação → TR → Edital)', 'Alertas automáticos de SLA, vigência e prazos legais PNCP'],
+      value: 'Permite baixo acoplamento (módulos nativos ou autônomos sem dor).'
+    },
+    {
+      id: 'core-lgpd', x: 1316, y: 758, w: 238, h: 118, kind: 'core', color: '#10B981',
+      code: 'CORE 06 • SEGURANÇA', title: 'Trilha Forense & LGPD', sub: 'Logs imutáveis e tarjamento automático',
+      badge: 'b-emerald', pkg: ['essencial', 'completo', 'total', 'obras', 'dom'],
+      desc: 'Registra cada criação, alteração e assinatura de forma imutável e higieniza automaticamente dados pessoais sensíveis antes de qualquer exposição pública.',
+      ops: ['Log completo de auditoria (usuário, IP, timestamp, diff)', 'Tarjamento automático de CPF, RG, endereço e telefone pessoal', 'Conformidade contínua com LGPD (Grupo 38 MMAC)'],
+      value: 'Protege o município contra incidentes de privacidade no PNCP e Transparência.'
+    }
+  ];
+
+  // =========================================================================
+  // 2. EDGES — DOMAIN EVENTS & INTEGRATIONS (100% OUR ARCHITECTURE)
+  // =========================================================================
+  const EDGES = [
+    // Actors -> Modules
+    { id: 'e-pref-m1', from: 'act-prefeitura', to: 'm1', label: 'abertura de processo', path: 'M 140 98 L 140 296', lx: 140, ly: 248, desc: 'Secretarias e Gabinete abrem processos administrativos internos e tramitam despachos com assinatura digital no M1 GovFlow.' },
+    { id: 'e-pref-m2', from: 'act-prefeitura', to: 'm2', label: 'demanda (DFD)', path: 'M 260 98 L 260 116 L 440 116 L 440 296', lx: 380, ly: 112, desc: 'Unidade requisitante inicia o planejamento da contratação no M2 GovPlan (DFD, memória de cálculo, ETP e TR).' },
+    { id: 'e-ctrl-m7', from: 'act-controle', to: 'm7', label: 'regras & revisão', path: 'M 618 98 L 618 158', lx: 676, ly: 126, desc: 'Procuradoria e Controladoria parametrizam severidades da Matriz MMAC, revisam apontamentos e emitem parecer jurídico assistido.' },
+    { id: 'e-emp-m6', from: 'act-empresas', to: 'm6', label: 'acesso fornecedor', path: 'M 1160 98 L 1160 118 L 1222 118 L 1222 552 L 1200 552', lx: 1170, ly: 248, desc: 'Fornecedores e construtoras acessam o M6 GovFornecedor para responder cotações, aceitar OF/OS e protocolar NF-e/certidões.' },
+
+    // Core Lifecycle Flow (M1 -> M2 <-> M3 -> M4 -> M5 / M9 <-> M6)
+    { id: 'e-m1-m2', from: 'm1', to: 'm2', label: 'demanda.aprovada', path: 'M 280 356 L 356 356', lx: 318, ly: 344, desc: 'Evento demanda.aprovada vincula o número único do processo administrativo (M1) ao planejamento da contratação (M2).' },
+    { id: 'e-m2-m3', from: 'm2', to: 'm3', label: 'itens para cotação', path: 'M 444 416 L 444 492', lx: 396, ly: 454, desc: 'Planilha estruturada de itens e quantitativos do DFD/ETP segue para o M3 GovPrice sem redigitação.' },
+    { id: 'e-m3-m2', from: 'm3', to: 'm2', label: 'cotacao.concluida', path: 'M 512 492 L 512 416', lx: 568, ly: 454, desc: 'Evento cotacao.concluida devolve preços de referência, valor global + extenso automático e evidências da IN 65/2021 ao ETP/TR.' },
+    { id: 'e-m2-m4', from: 'm2', to: 'm4', label: 'tr.aprovado', path: 'M 600 356 L 676 356', lx: 638, ly: 344, desc: 'Evento tr.aprovado libera a autuação no M4 GovLicita, preenchendo automaticamente Edital, Contrato e regras ME/EPP sem campos vazios.' },
+    { id: 'e-m4-m5', from: 'm4', to: 'm5', label: 'certame.homologado', path: 'M 916 356 L 966 356', lx: 941, ly: 342, desc: 'Evento certame.homologado cria o Contrato ou Ata (SRP) no M5 GovContratos com saldos iniciais por item, secretaria e dotação.' },
+    { id: 'e-m4-m9', from: 'm4', to: 'm9', label: 'obra homologada', path: 'M 796 416 L 796 492', lx: 742, ly: 454, desc: 'Licitações de engenharia transferem planilha SINAPI/BDI, cronograma físico-financeiro e projetos diretamente para o M9 GovObras.' },
+    { id: 'e-m5-m9', from: 'm5', to: 'm9', label: 'contrato & aditivos', path: 'M 966 390 L 940 390 L 940 530 L 916 530', lx: 940, ly: 462, desc: 'Sincroniza vigência, saldos contratuais e limites legais de aditivos (25%/50%) entre o contrato geral (M5) e a engenharia (M9).' },
+    { id: 'e-m5-m6', from: 'm5', to: 'm6', label: 'of.emitida', path: 'M 1048 416 L 1048 492', lx: 1012, ly: 454, desc: 'Evento of.emitida reserva saldo, notifica a empresa no Portal (M6) e inicia a contagem automática do prazo de entrega.' },
+    { id: 'e-m6-m5', from: 'm6', to: 'm5', label: 'nf.protocolada', path: 'M 1118 492 L 1118 416', lx: 1164, ly: 454, desc: 'Evento nf.protocolada valida XML da NF-e contra a OF, checa certidões, aciona o atesto do fiscal no M5 e fixa posição na ordem cronológica.' },
+    { id: 'e-m6-m9', from: 'm6', to: 'm9', label: 'pré-medição', path: 'M 966 574 L 916 574', lx: 941, ly: 590, desc: 'Construtora submete a pré-medição e NF-e de obra pelo Portal (M6) para validação em campo e aprovação do engenheiro fiscal (M9).' },
+    { id: 'e-m3-m6', from: 'm3', to: 'm6', label: 'cotação portal', path: 'M 478 612 L 478 656 L 1083 656 L 1083 612', lx: 780, ly: 646, desc: 'M3 dispara pedidos formais de cotação para empresas cadastradas no M6, recebendo propostas assinadas com carimbo de tempo.' },
+
+    // Compliance Gates from M7 GovGuard
+    { id: 'e-m7-m2', from: 'm7', to: 'm2', label: 'gate planejamento', path: 'M 478 220 L 478 296', lx: 530, ly: 256, desc: 'M7 valida memória de cálculo, sustentabilidade, segregação de funções, direcionamento de marca e regras de convênio no M2.' },
+    { id: 'e-m7-m4', from: 'm7', to: 'm4', label: 'gate pré-edital', path: 'M 796 220 L 796 296', lx: 846, ly: 256, desc: 'Compliance Gate bloqueante antes da publicação: cruza ETP × TR × Dotação × Edital × Contrato e impede publicação com vícios P0.' },
+    { id: 'e-m7-m5', from: 'm7', to: 'm5', label: 'auditoria execução', path: 'M 1083 220 L 1083 296', lx: 1138, ly: 256, desc: 'Monitora saldos, prazos, recebimentos, limites de aditivos e regularidade fiscal durante toda a vigência contratual.' },
+
+    // Outputs to Zone 4 (Publicity & External Ecosystem)
+    { id: 'e-m4-m8', from: 'm4', to: 'm8', label: 'edital, ARP & atos', path: 'M 890 296 L 890 238 L 1244 238 L 1244 134 L 1280 134', lx: 1140, ly: 232, desc: 'Editais, avisos de dispensa, homologações e Atas de RP seguem ao M8 GovPub para divulgação automática no PNCP e no DOM.' },
+    { id: 'e-m8-pncp', from: 'm8', to: 'ext-pncp', label: 'publicação PNCP', path: 'M 1416 210 L 1416 256', lx: 1474, ly: 233, desc: 'Envio nativo via API do PNCP (condição de eficácia — art. 94), retornando número de controle e link oficial aos autos.' },
+    { id: 'e-m5-erp', from: 'm5', to: 'ext-erp', label: 'liquidação atestada', path: 'M 1200 356 L 1244 356 L 1244 425 L 1280 425', lx: 1244, ly: 390, desc: 'Atestos de recebimento (M5) e medições aprovadas (M9) ficam prontos para consumo do ERP Contábil via API/arquivo.' },
+    { id: 'e-m9-tce', from: 'm9', to: 'ext-tce', label: 'medicao.aprovada', path: 'M 796 612 L 796 676 L 1244 676 L 1244 550 L 1280 550', lx: 1090, ly: 670, desc: 'Boletins de Medição aprovados, fotos GPS e dossiês de engenharia alimentam prestações de contas (Caixa/FNDE/Transferegov/TCE).' },
+    { id: 'e-m8-cid', from: 'm8', to: 'ext-cidadao', label: 'DOM & Mapa Obras', path: 'M 1552 142 L 1568 142 L 1568 647 L 1552 647', lx: 1510, ly: 604, desc: 'Publica edições assinadas do Diário Oficial, Portal da Transparência LGPD e Mapa Georreferenciado de Obras ao cidadão.' }
+  ];
+
+  // =========================================================================
+  // 3. GUIDED FLOWS (4 END-TO-END JOURNEYS)
+  // =========================================================================
+  const FLOWS = {
+    compras: {
+      name: '1. Ciclo de Compras (Da Demanda à Homologação)',
+      steps: [
+        { nodes: ['act-prefeitura', 'm1', 'm2', 'core-ssot'], edges: ['e-pref-m1', 'e-pref-m2', 'e-m1-m2'], text: '1. A secretaria abre a demanda no M1/M2. O Platform Core (SSOT) padroniza itens, valida portarias e conduz DFD, ETP e Mapa de Riscos com IA.' },
+        { nodes: ['m2', 'm3', 'm6', 'ext-pncp'], edges: ['e-m2-m3', 'e-m3-m6', 'e-m3-m2'], text: '2. O M3 GovPrice busca preços no PNCP e dispara cotações rastreadas; remove outliers e devolve o valor estimado com extenso automático ao M2.' },
+        { nodes: ['m2', 'm7', 'act-controle', 'm4'], edges: ['e-m7-m2', 'e-m2-m4', 'e-m7-m4', 'e-ctrl-m7'], text: '3. O M7 GovGuard (MMAC) executa os Compliance Gates; o M4 GovLicita gera Edital/Contrato sem placeholders com ME/EPP automático e Parecer Jurídico.' },
+        { nodes: ['m4', 'm8', 'ext-pncp', 'm5'], edges: ['e-m4-m8', 'e-m8-pncp', 'e-m4-m5'], text: '4. O M8 GovPub publica no PNCP e DOM; após a disputa e homologação, o evento certame.homologado gera automaticamente o contrato vivo no M5.' }
+      ]
+    },
+    execucao: {
+      name: '2. Execução Contratual & Liquidação Digital',
+      steps: [
+        { nodes: ['m5', 'm6', 'act-empresas'], edges: ['e-m5-m6', 'e-emp-m6'], text: '1. O gestor/fiscal emite a Ordem de Fornecimento/Serviço (of.emitida) no M5; o saldo é reservado e a empresa recebe notificação formal no Portal (M6).' },
+        { nodes: ['act-empresas', 'm6', 'm5', 'm7'], edges: ['e-emp-m6', 'e-m6-m5', 'e-m7-m5'], text: '2. A empresa sobe XML da NF-e e certidões no M6 (nf.protocolada). O sistema valida XML × OF, aciona o atesto do fiscal no M5 e registra a fila cronológica.' },
+        { nodes: ['m5', 'ext-erp', 'core-ged'], edges: ['e-m5-erp'], text: '3. Com o Termo de Recebimento Definitivo assinado digitalmente, o atesto de liquidação é disponibilizado ao ERP Contábil sem redigitação.' }
+      ]
+    },
+    obras: {
+      name: '3. Jornada de Engenharia & Obras Públicas (M9)',
+      steps: [
+        { nodes: ['m4', 'm5', 'm9'], edges: ['e-m4-m9', 'e-m5-m9'], text: '1. Obra homologada entra no M9 GovObras com Pasta Técnica completa: Projetos, ARTs/RRTs, planilha SINAPI/SICRO, BDI e Cronograma Físico-Financeiro.' },
+        { nodes: ['act-empresas', 'm6', 'm9', 'm7'], edges: ['e-emp-m6', 'e-m6-m9'], text: '2. Construtora envia pré-medição pelo M6; engenheiro registra Diário de Obras, realiza Vistoria Mobile com foto GPS/timestamp e valida contra a Curva S e trava de jogo de planilha (M7).' },
+        { nodes: ['m9', 'ext-tce', 'm8', 'ext-cidadao'], edges: ['e-m9-tce', 'e-m8-cid'], text: '3. Evento medicao.aprovada libera faturamento, gera Dossiê de Prestação de Contas (Caixa/FNDE/Transferegov/TCE) e atualiza o Mapa Público de Obras.' }
+      ]
+    },
+    compliance: {
+      name: '4. Blindagem Preventiva MMAC (Compliance by Design)',
+      steps: [
+        { nodes: ['core-rbac', 'core-ssot', 'core-ged', 'core-lgpd'], edges: [], text: '1. Na Camada 0 (Platform Core), a segregação de funções (Portarias), os cálculos/extenso únicos, a assinatura Gov.br e o tarjamento LGPD impedem erros na origem.' },
+        { nodes: ['m7', 'm2', 'm4', 'm5', 'act-controle'], edges: ['e-ctrl-m7', 'e-m7-m2', 'e-m7-m4', 'e-m7-m5'], text: '2. O M7 GovGuard aplica 664 checagens (48 grupos MMAC) com auditoria cruzada por IA antes da publicação do edital e durante toda a execução.' },
+        { nodes: ['m7', 'ext-tce', 'm8', 'ext-cidadao'], edges: ['e-m8-cid'], text: '3. Qualquer ofício do TCE, TCU ou CGU é respondido em minutos via "Botão TCE/TCU", com autos PDF/A íntegros, hashes SHA-256 e trilha forense completa.' }
+      ]
+    }
+  };
+
+  const PACKAGES = {
+    none: { name: 'Todos os Módulos', desc: 'Arquitetura completa com 9 módulos de negócio + Platform Core.' },
+    essencial: { name: 'Plano 1 — Essencial Compras (Land)', desc: 'Porta de entrada rápida (15 dias): GovPlan + GovPrice + GovLicita + GovGuard Lite + PNCP. Ideal para municípios < 25 mil hab.' },
+    completo: { name: 'Plano 2 — Gestão Completa (Carro-Chefe)', desc: 'Ciclo P2P completo: tudo do Essencial + GovContratos + GovFornecedor + GovGuard Core + integração ERP.' },
+    total: { name: 'Plano 3 — Governança Total (Enterprise)', desc: 'Prefeitura Digital completa: inclui GovFlow (protocolo geral), GovGuard Enterprise (664 regras), GovObras e conectores dedicados.' },
+    obras: { name: 'Add-on Vertical — GovObras (M9)', desc: 'Pode ser acoplado a qualquer plano ou vendido isoladamente na Secretaria de Infraestrutura/Obras.' },
+    dom: { name: 'Add-on ROI Imediato — Diário Oficial (M8)', desc: 'Diário Oficial Municipal próprio com ICP-Brasil. Substitui mensalidades de diários terceirizados (ROI no mês 1).' }
+  };
+
+  // =========================================================================
+  // 4. SVG RENDERING
+  // =========================================================================
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const edgesLayer = document.getElementById('edgesLayer');
+  const nodesLayer = document.getElementById('nodesLayer');
+  const inspector = document.getElementById('inspector');
+
+  function el(tag, attrs = {}) {
+    const n = document.createElementNS(svgNS, tag);
+    Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v));
+    return n;
+  }
+
+  function styleForKind(kind, color) {
+    switch (kind) {
+      case 'pre':   return { fill: '#101D38', stroke: '#3B82F6', sw: 1.6, dash: '', codeFill: '#60A5FA' };
+      case 'exec':  return { fill: '#0C2522', stroke: '#10B981', sw: 1.6, dash: '', codeFill: '#34D399' };
+      case 'obras': return { fill: '#0B2430', stroke: '#06B6D4', sw: 1.8, dash: '', codeFill: '#22D3EE' };
+      case 'guard': return { fill: '#271A0A', stroke: '#F59E0B', sw: 1.8, dash: '', codeFill: '#FBBF24' };
+      case 'pub':   return { fill: '#1D1536', stroke: '#8B5CF6', sw: 1.6, dash: '', codeFill: '#C4B5FD' };
+      case 'core':  return { fill: '#0B1F1E', stroke: '#14B8A6', sw: 1.4, dash: '', codeFill: '#2DD4BF' };
+      case 'actor': return { fill: '#111A2E', stroke: color, sw: 1.3, dash: '5 4', codeFill: '#94A3B8' };
+      case 'ext':   return { fill: '#0E1629', stroke: '#64748B', sw: 1.3, dash: '5 4', codeFill: '#94A3B8' };
+      default:      return { fill: '#121E36', stroke: '#475569', sw: 1.4, dash: '', codeFill: '#94A3B8' };
+    }
+  }
+
+  // Render Edges
+  EDGES.forEach(edge => {
+    const g = el('g', { class: 'edge-group', 'data-id': edge.id });
+    const hit = el('path', { class: 'edge-hit', d: edge.path });
+    const path = el('path', { class: 'edge-path', d: edge.path, 'marker-end': 'url(#arr-def)' });
+
+    const lw = Math.max(edge.label.length * 6.1 + 14, 54);
+    const lbg = el('rect', { class: 'edge-label-bg', x: edge.lx - lw / 2, y: edge.ly - 10, width: lw, height: 18 });
+    const lbl = el('text', { class: 'edge-label', x: edge.lx, y: edge.ly + 2.5 });
+    lbl.textContent = edge.label;
+
+    g.append(hit, path, lbg, lbl);
+    g.addEventListener('click', (e) => { e.stopPropagation(); selectEdge(edge.id); });
+    edgesLayer.appendChild(g);
+  });
+
+  // Render Nodes
+  NODES.forEach(node => {
+    const st = styleForKind(node.kind, node.color);
+    const g = el('g', { class: 'node-group', 'data-id': node.id });
+    const rect = el('rect', {
+      class: 'node-rect', x: node.x, y: node.y, width: node.w, height: node.h, rx: 11,
+      fill: st.fill, stroke: st.stroke, 'stroke-width': st.sw,
+      ...(st.dash ? { 'stroke-dasharray': st.dash } : {})
+    });
+
+    g.appendChild(rect);
+
+    if (node.kind === 'guard') {
+      const c = el('text', { class: 'node-code', x: node.x + 18, y: node.y + 20, fill: st.codeFill });
+      c.textContent = node.code;
+      const t = el('text', { class: 'node-title', x: node.x + 18, y: node.y + 39 });
+      t.textContent = node.title;
+      const s = el('text', { class: 'node-sub', x: node.x + 18, y: node.y + 54 });
+      s.textContent = node.sub;
+      g.append(c, t, s);
+    } else if (node.h <= 64) {
+      const t = el('text', { class: 'node-title', x: node.x + 14, y: node.y + 24, style: 'font-size:12.5px;' });
+      t.textContent = node.title;
+      const s = el('text', { class: 'node-sub', x: node.x + 14, y: node.y + 41 });
+      s.textContent = node.sub;
+      g.append(t, s);
+    } else {
+      const c = el('text', { class: 'node-code', x: node.x + 14, y: node.y + 22, fill: st.codeFill });
+      c.textContent = node.code;
+      const t = el('text', { class: 'node-title', x: node.x + 14, y: node.y + 44 });
+      t.textContent = node.title;
+      // Wrap subtitle into 2 lines cleanly
+      const words = node.sub.split(' ');
+      let line1 = '', line2 = '';
+      words.forEach(w => {
+        if ((line1 + ' ' + w).trim().length <= Math.floor(node.w / 6.6)) line1 = (line1 + ' ' + w).trim();
+        else line2 = (line2 + ' ' + w).trim();
+      });
+      const s1 = el('text', { class: 'node-sub', x: node.x + 14, y: node.y + 66 });
+      s1.textContent = line1;
+      g.append(c, t, s1);
+      if (line2) {
+        const s2 = el('text', { class: 'node-sub', x: node.x + 14, y: node.y + 82 });
+        s2.textContent = line2;
+        g.appendChild(s2);
+      }
+    }
+
+    g.addEventListener('click', (e) => { e.stopPropagation(); selectNode(node.id); });
+    nodesLayer.appendChild(g);
+  });
+
+  // =========================================================================
+  // 5. INTERACTIVITY (NODE / EDGE / GUIDED FLOWS / COMMERCIAL PACKAGES)
+  // =========================================================================
+  let activeFlow = 'all';
+  let activePkg = 'none';
+  let stepIdx = 0;
+
+  function resetVisuals() {
+    document.querySelectorAll('.node-group').forEach(el => el.classList.remove('selected', 'dimmed', 'step-active', 'pkg-active'));
+    document.querySelectorAll('.edge-group').forEach(el => {
+      el.classList.remove('selected', 'dimmed', 'highlight-in', 'highlight-out', 'step-active');
+      el.querySelector('.edge-path').setAttribute('marker-end', 'url(#arr-def)');
+    });
+  }
+
+  function updateTopButtons() {
+    document.querySelectorAll('.pill-btn').forEach(b => b.classList.toggle('active', b.dataset.flow === activeFlow));
+    document.querySelectorAll('.pkg-btn').forEach(b => b.classList.toggle('active', b.dataset.pkg === activePkg));
+  }
+
+  function selectNode(id) {
+    openSidebar();
+    activeFlow = 'all';
+    activePkg = 'none';
+    updateTopButtons();
+    document.getElementById('flowStepper').classList.remove('visible');
+    resetVisuals();
+
+    const node = NODES.find(n => n.id === id);
+    if (!node) return;
+
+    const incoming = EDGES.filter(e => e.to === id);
+    const outgoing = EDGES.filter(e => e.from === id);
+    const related = new Set([id, ...incoming.map(e => e.from), ...outgoing.map(e => e.to)]);
+
+    document.querySelectorAll('.node-group').forEach(g => {
+      if (g.dataset.id === id) g.classList.add('selected');
+      else if (!related.has(g.dataset.id)) g.classList.add('dimmed');
+    });
+
+    document.querySelectorAll('.edge-group').forEach(g => {
+      if (incoming.some(e => e.id === g.dataset.id)) {
+        g.classList.add('highlight-in');
+        g.querySelector('.edge-path').setAttribute('marker-end', 'url(#arr-in)');
+      } else if (outgoing.some(e => e.id === g.dataset.id)) {
+        g.classList.add('highlight-out');
+        g.querySelector('.edge-path').setAttribute('marker-end', 'url(#arr-out)');
+      } else {
+        g.classList.add('dimmed');
+      }
+    });
+
+    const inHtml = incoming.length
+      ? incoming.map(e => {
+          const src = NODES.find(n => n.id === e.from);
+          return `<button class="conn-chip" onclick="selectNode('${src.id}')">
+            <div><span class="conn-name">${src.title}</span><span class="conn-label">evento: <strong>${e.label}</strong></span></div>
+            <span class="conn-dir dir-in">ENTRADA</span>
+          </button>`;
+        }).join('')
+      : '<div class="insp-card" style="padding:9px 12px; color:var(--text-muted);">Camada transversal ou ponto inicial.</div>';
+
+    const outHtml = outgoing.length
+      ? outgoing.map(e => {
+          const dst = NODES.find(n => n.id === e.to);
+          return `<button class="conn-chip" onclick="selectNode('${dst.id}')">
+            <div><span class="conn-name">${dst.title}</span><span class="conn-label">evento: <strong>${e.label}</strong></span></div>
+            <span class="conn-dir dir-out">SAÍDA</span>
+          </button>`;
+        }).join('')
+      : '<div class="insp-card" style="padding:9px 12px; color:var(--text-muted);">Destino final ou serviço base.</div>';
+
+    inspector.innerHTML = `
+      <div class="insp-header">
+        <span class="badge ${node.badge}">${node.code}</span>
+        <div class="insp-title">${node.title}</div>
+        <div class="insp-sub">${node.sub}</div>
+      </div>
+      <div class="insp-section">
+        <div class="insp-section-title">Papel na Arquitetura</div>
+        <div class="insp-card">${node.desc}</div>
+      </div>
+      <div class="insp-section">
+        <div class="insp-section-title">Operações Concretas &amp; Automações</div>
+        <div class="insp-card"><ul class="insp-list">${node.ops.map(o => `<li>${o}</li>`).join('')}</ul></div>
+      </div>
+      <div class="insp-section">
+        <div class="insp-section-title">Valor Comercial</div>
+        <div class="insp-card" style="border-color:rgba(16,185,129,0.35); background:rgba(16,185,129,0.10); color:#D1FAE5;">${node.value}</div>
+      </div>
+      <div class="insp-section"><div class="insp-section-title">Recebe de (${incoming.length})</div>${inHtml}</div>
+      <div class="insp-section"><div class="insp-section-title">Envia para (${outgoing.length})</div>${outHtml}</div>
+    `;
+  }
+
+  function selectEdge(id) {
+    openSidebar();
+    activeFlow = 'all';
+    activePkg = 'none';
+    updateTopButtons();
+    document.getElementById('flowStepper').classList.remove('visible');
+    resetVisuals();
+
+    const edge = EDGES.find(e => e.id === id);
+    if (!edge) return;
+    const fromN = NODES.find(n => n.id === edge.from);
+    const toN = NODES.find(n => n.id === edge.to);
+
+    document.querySelectorAll('.node-group').forEach(g => {
+      if (g.dataset.id === edge.from || g.dataset.id === edge.to) g.classList.add('selected');
+      else g.classList.add('dimmed');
+    });
+    document.querySelectorAll('.edge-group').forEach(g => {
+      if (g.dataset.id === id) {
+        g.classList.add('selected');
+        g.querySelector('.edge-path').setAttribute('marker-end', 'url(#arr-act)');
+      } else g.classList.add('dimmed');
+    });
+
+    inspector.innerHTML = `
+      <div class="insp-header">
+        <span class="badge b-amber">EVENTO DE INTEGRAÇÃO</span>
+        <div class="insp-title">${edge.label}</div>
+        <div class="insp-sub">${fromN.title} → ${toN.title}</div>
+      </div>
+      <div class="insp-section">
+        <div class="insp-section-title">O que trafega nesta conexão</div>
+        <div class="insp-card">${edge.desc}</div>
+      </div>
+      <div class="insp-section">
+        <div class="insp-section-title">Navegar pelos módulos conectados</div>
+        <button class="conn-chip" onclick="selectNode('${fromN.id}')">
+          <div><span class="conn-name">${fromN.title}</span><span class="conn-label">${fromN.code}</span></div>
+          <span class="conn-dir dir-out">ORIGEM</span>
+        </button>
+        <button class="conn-chip" onclick="selectNode('${toN.id}')">
+          <div><span class="conn-name">${toN.title}</span><span class="conn-label">${toN.code}</span></div>
+          <span class="conn-dir dir-in">DESTINO</span>
+        </button>
+      </div>
+    `;
+  }
+
+  function startFlow(key) {
+    activeFlow = key;
+    activePkg = 'none';
+    stepIdx = 0;
+    updateTopButtons();
+    if (key === 'all') {
+      resetVisuals();
+      document.getElementById('flowStepper').classList.remove('visible');
+      renderHomeInspector();
+      return;
+    }
+    document.getElementById('flowStepper').classList.add('visible');
+    applyStep();
+  }
+
+  function applyStep() {
+    const flow = FLOWS[activeFlow];
+    const step = flow.steps[stepIdx];
+    resetVisuals();
+
+    const nSet = new Set(step.nodes);
+    const eSet = new Set(step.edges);
+
+    document.querySelectorAll('.node-group').forEach(g => {
+      if (nSet.has(g.dataset.id)) g.classList.add('step-active');
+      else g.classList.add('dimmed');
+    });
+    document.querySelectorAll('.edge-group').forEach(g => {
+      if (eSet.has(g.dataset.id)) {
+        g.classList.add('step-active');
+        g.querySelector('.edge-path').setAttribute('marker-end', 'url(#arr-act)');
+      } else g.classList.add('dimmed');
+    });
+
+    document.getElementById('stepperBadge').textContent = `${flow.name.toUpperCase()} • PASSO ${stepIdx + 1}/${flow.steps.length}`;
+    document.getElementById('stepperText').textContent = step.text;
+    document.getElementById('btnStepPrev').disabled = stepIdx === 0;
+    document.getElementById('btnStepNext').textContent = stepIdx === flow.steps.length - 1 ? 'Reiniciar ↻' : 'Próximo →';
+
+    inspector.innerHTML = `
+      <div class="insp-header">
+        <span class="badge b-amber">SIMULAÇÃO DE FLUXO</span>
+        <div class="insp-title">${flow.name}</div>
+        <div class="insp-sub">Etapa ${stepIdx + 1} de ${flow.steps.length}</div>
+      </div>
+      <div class="insp-section">
+        <div class="insp-section-title">Explicação desta etapa</div>
+        <div class="insp-card" style="border-color:rgba(245,158,11,0.45); background:rgba(245,158,11,0.10); color:#FEF3C7;">${step.text}</div>
+      </div>
+      <div class="insp-section">
+        <div class="insp-section-title">Componentes ativos neste passo</div>
+        ${step.nodes.map(nid => {
+          const n = NODES.find(x => x.id === nid);
+          return `<button class="conn-chip" onclick="selectNode('${n.id}')">
+            <div><span class="conn-name">${n.title}</span><span class="conn-label">${n.code}</span></div>
+            <span class="conn-dir dir-out">VER</span>
+          </button>`;
+        }).join('')}
+      </div>
+    `;
+  }
+
+  function applyPackage(pkgKey) {
+    activePkg = pkgKey;
+    activeFlow = 'all';
+    updateTopButtons();
+    document.getElementById('flowStepper').classList.remove('visible');
+    resetVisuals();
+
+    if (pkgKey === 'none') {
+      renderHomeInspector();
+      return;
+    }
+
+    const includedIds = new Set(NODES.filter(n => n.pkg && n.pkg.includes(pkgKey)).map(n => n.id));
+    document.querySelectorAll('.node-group').forEach(g => {
+      if (includedIds.has(g.dataset.id)) g.classList.add('pkg-active');
+      else g.classList.add('dimmed');
+    });
+    document.querySelectorAll('.edge-group').forEach(g => {
+      const e = EDGES.find(x => x.id === g.dataset.id);
+      if (includedIds.has(e.from) && includedIds.has(e.to)) {
+        g.classList.add('highlight-out');
+        g.querySelector('.edge-path').setAttribute('marker-end', 'url(#arr-out)');
+      } else g.classList.add('dimmed');
+    });
+
+    const p = PACKAGES[pkgKey];
+    const mods = NODES.filter(n => includedIds.has(n.id) && ['pre', 'exec', 'obras', 'guard', 'pub'].includes(n.kind));
+    inspector.innerHTML = `
+      <div class="insp-header">
+        <span class="badge b-emerald">VISÃO DE PACOTE COMERCIAL</span>
+        <div class="insp-title">${p.name}</div>
+        <div class="insp-sub">${p.desc}</div>
+      </div>
+      <div class="insp-section">
+        <div class="insp-section-title">Módulos de Negócio Incluídos (${mods.length})</div>
+        ${mods.map(n => `<button class="conn-chip" onclick="selectNode('${n.id}')">
+          <div><span class="conn-name">${n.title}</span><span class="conn-label">${n.code}</span></div>
+          <span class="conn-dir dir-out">DETALHES</span>
+        </button>`).join('')}
+      </div>
+    `;
+  }
+
+  function renderHomeInspector() {
+    inspector.innerHTML = `
+      <div class="insp-header">
+        <span class="badge b-blue">ARQUITETURA GOVOPS MUNICIPAL</span>
+        <div class="insp-title">9 Módulos + Platform Core</div>
+        <div class="insp-sub">Layout autoral estruturado em 4 zonas funcionais + Camada 0 transversal (Single Source of Truth).</div>
+      </div>
+      <div class="insp-section">
+        <div class="insp-section-title">Como explorar</div>
+        <div class="insp-card">
+          <ul class="insp-list">
+            <li><strong>Clique em qualquer módulo ou serviço do Core</strong> para destacar suas entradas (ciano) e saídas (verde).</li>
+            <li><strong>Clique nas setas/eventos</strong> para ver qual dado trafega em cada passagem.</li>
+            <li><strong>Barra superior:</strong> simule 4 jornadas passo a passo com animação de fluxo.</li>
+            <li><strong>Subbarra de pacotes:</strong> visualize quais módulos acendem em cada plano comercial (<em>Land &amp; Expand</em>).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="insp-section">
+        <div class="insp-section-title">Destaques Estratégicos</div>
+        <button class="conn-chip" onclick="selectNode('m7')">
+          <div><span class="conn-name">M7 • GovGuard (MMAC)</span><span class="conn-label">664 checagens preventivas em todo o ciclo</span></div>
+          <span class="conn-dir dir-out">VER</span>
+        </button>
+        <button class="conn-chip" onclick="selectNode('m9')">
+          <div><span class="conn-name">M9 • GovObras (Engenharia)</span><span class="conn-label">SINAPI/BDI, Vistoria GPS, Medições e Caixa</span></div>
+          <span class="conn-dir dir-out">VER</span>
+        </button>
+        <button class="conn-chip" onclick="selectNode('core-ssot')">
+          <div><span class="conn-name">Platform Core (Camada 0)</span><span class="conn-label">SSOT, Portarias, Assinatura, IA e LGPD</span></div>
+          <span class="conn-dir dir-out">VER</span>
+        </button>
+      </div>
+    `;
+  }
+
+  // Event Listeners
+  document.querySelectorAll('.pill-btn').forEach(b => b.addEventListener('click', () => startFlow(b.dataset.flow)));
+  document.querySelectorAll('.pkg-btn').forEach(b => b.addEventListener('click', () => applyPackage(b.dataset.pkg)));
+  document.getElementById('btnStepPrev').addEventListener('click', () => { if (stepIdx > 0) { stepIdx--; applyStep(); } });
+  document.getElementById('btnStepNext').addEventListener('click', () => { stepIdx = (stepIdx + 1) % FLOWS[activeFlow].steps.length; applyStep(); });
+  document.getElementById('diagramSvg').addEventListener('click', () => startFlow('all'));
+
+  // Pan & Zoom
+  const viewport = document.getElementById('viewport');
+  const canvasWrap = document.getElementById('canvasWrap');
+  let scale = 1, tx = 0, ty = 0, panning = false, sx = 0, sy = 0;
+
+  function applyTransform() { viewport.setAttribute('transform', `translate(${tx}, ${ty}) scale(${scale})`); }
+
+  canvasWrap.addEventListener('mousedown', e => {
+    if (e.target.closest('.node-group') || e.target.closest('.edge-group') || e.target.closest('.flow-stepper')) return;
+    panning = true; sx = e.clientX - tx; sy = e.clientY - ty;
+  });
+  window.addEventListener('mousemove', e => { if (!panning) return; tx = e.clientX - sx; ty = e.clientY - sy; applyTransform(); });
+  window.addEventListener('mouseup', () => { panning = false; });
+  canvasWrap.addEventListener('wheel', e => {
+    e.preventDefault();
+    scale = Math.min(Math.max(scale * (e.deltaY > 0 ? 0.92 : 1.08), 0.55), 2.3);
+    applyTransform();
+  }, { passive: false });
+
+  document.getElementById('btnZoomIn').addEventListener('click', () => { scale = Math.min(scale * 1.15, 2.3); applyTransform(); });
+  document.getElementById('btnZoomOut').addEventListener('click', () => { scale = Math.max(scale * 0.87, 0.55); applyTransform(); });
+  document.getElementById('btnResetView').addEventListener('click', () => { scale = 1; tx = 0; ty = 0; applyTransform(); });
+
+  // Sidebar Handle Toggle (Collapsible Drawer)
+  const workspaceEl = document.getElementById('workspace');
+  const btnSidebarHandle = document.getElementById('btnSidebarHandle');
+
+  function openSidebar() {
+    if (workspaceEl.classList.contains('panel-hidden')) {
+      workspaceEl.classList.remove('panel-hidden');
+      btnSidebarHandle.title = 'Recolher painel (P)';
+      scale = 1; tx = 0; ty = 0;
+      applyTransform();
+    }
+  }
+
+  function toggleSidebar() {
+    const isHidden = workspaceEl.classList.toggle('panel-hidden');
+    btnSidebarHandle.title = isHidden ? 'Expandir painel (P)' : 'Recolher painel (P)';
+    // Mantém o fluxograma sempre centralizado e enquadrado ao alternar a sidebar
+    scale = 1; tx = 0; ty = 0;
+    applyTransform();
+  }
+
+  btnSidebarHandle.addEventListener('click', toggleSidebar);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key.toLowerCase() === 'p' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      toggleSidebar();
+    }
+  });
+
+  window.selectNode = selectNode;
+  renderHomeInspector();
+</script>
+</body>
+</html>
