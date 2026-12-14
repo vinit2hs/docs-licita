@@ -775,12 +775,12 @@
 
       <div class="grid grid-2">
         <div class="card">
-          <span class="badge badge-cyan">REALIDADE TÉCNICA DO TCE-PI</span>
-          <h3>Leitura Aberta + Assistente de Remessa (IN nº 02/2026)</h3>
+          <span class="badge badge-cyan">REALIDADE TÉCNICA DO TCE-PI (IN Nº 02/2026)</span>
+          <h3>Leitura Aberta + Gerador de Excel/CSV &amp; PDF Pesquisável</h3>
           <ul>
-            <li><strong>Não existe API oficial de escrita</strong> no <em>Contratos Web / Licitações Web</em> do TCE-PI — quem promete "envio automático via API" mente na venda.</li>
-            <li>Usamos o TCE-PI em <strong>modo leitura</strong> (dados abertos/murais) para importar contratos e preços regionais do Piauí.</li>
-            <li>Na saída, entregamos o <strong>Assistente de Remessa TCE-PI</strong>: campos prontos na ordem do formulário, PDFs padronizados, radar de prazos e arquivo de recibo.</li>
+            <li><strong>Não existe API oficial de escrita</strong> no <em>Contratos Web / Obras Web / TCEnvia</em> — o Tribunal exige <strong>PDF pesquisável</strong> (pronto p/ assinatura A3) e <strong>planilhas Excel/CSV (<code>;</code>) em layouts rígidos</strong>.</li>
+            <li>Usamos o TCE-PI em <strong>modo leitura</strong> para importar contratos e preços regionais do Piauí.</li>
+            <li>Na saída (1 clique), geramos <strong>Excel/CSV no layout exato do TCE-PI</strong> (com <code>codigo_cw</code>, status e GPS das obras) + <strong>PDFs pesquisáveis automáticos</strong> + validador pré-envio e radar de prazos (evita multa UFR-PI).</li>
           </ul>
         </div>
         <div class="card card-violet">
@@ -911,7 +911,7 @@
           </div>
           <div class="arch-node" style="border-left:3px solid #8B5CF6;">
             <strong>M5 • Publicação &amp; Transparência <span style="display:inline; color:#C4B5FD;">(Fase 1 + M5 Plus Fase 2)</span></strong>
-            <span>PNCP Escrita • Assistente TCE-PI (IN 02/26) • Extratos DOM-PI • Portal LGPD • <em>Fase 2: DOM Próprio ICP-Brasil</em></span>
+            <span>PNCP Escrita • Gerador TCE-PI (Excel/CSV + PDF Pesquisável IN 02/26) • Extratos DOM-PI • <em>Fase 2: DOM Próprio</em></span>
           </div>
           <div class="arch-node" style="border-left:3px solid #F59E0B; background: rgba(180, 83, 9, 0.16);">
             <strong>M6 • Preços &amp; Atas (Carona) <span style="display:inline; color:#FCD34D;">(Fase 1 • Dual)</span></strong>
@@ -1081,7 +1081,7 @@
           <p><strong>Fase 1 (MVP — Incluso no Plano Essencial):</strong></p>
           <ul>
             <li><strong>PNCP Escrita (API Credenciada):</strong> envio em 1 clique de contratos, aditivos, apostilamentos, PDFs e Relatório Final com controle do prazo de eficácia (<strong>Art. 94</strong>: 10/20 dias úteis).</li>
-            <li><strong>Assistente TCE-PI (IN nº 02/2026):</strong> sem API oficial de escrita, gera pacote espelhado para o <em>Contratos Web</em> (campos validados, PDFs no padrão, alertas de prazo e protocolo).</li>
+            <li><strong>Gerador TCE-PI (IN nº 02/2026 — Zero Retrabalho):</strong> exporta em 1 clique <strong>Excel (<code>.xlsx</code>) / CSV (<code>;</code>) no layout exato</strong> do <em>Contratos Web, Obras Web e TCEnvia</em> (já com <code>codigo_cw</code>, status e GPS) + <strong>PDFs pesquisáveis (OCR/PDF-A)</strong> prontos para assinatura A3 + validador pré-envio e radar de prazos (templates versionados por tribunal/ano).</li>
             <li><strong>Gerador de Extratos DOM-PI &amp; Portal Público:</strong> extratos prontos para o diário atual + Portal Público de Contratos e Mapa de Obras com tarjamento LGPD.</li>
           </ul>
           <div style="margin-top:6px; padding-top:8px; border-top:1px solid var(--border);">
@@ -1274,8 +1274,8 @@
             <tr>
               <td><code>ato.publicado_pncp</code></td>
               <td><strong>M5 → M2 / M4</strong></td>
-              <td>Grava protocolo PNCP (Art. 94), prepara pacote TCE-PI e gera extrato DOM.</td>
-              <td>Atraso de eficácia e multa do TCE-PI (IN 02/26).</td>
+              <td>Grava protocolo PNCP (Art. 94), gera Excel/CSV + PDF pesquisável TCE-PI e extrato DOM.</td>
+              <td>Retrabalho de planilhas, rejeição no TCEnvia e multa UFR-PI.</td>
             </tr>
           </tbody>
         </table>
@@ -1331,7 +1331,7 @@
               <li>Onboarding automático PNCP + TCE-PI + OCR/Excel.</li>
               <li>Saldos (Contratos, ARPs próprias, Art. 95) + OF/OS + NF-e.</li>
               <li><strong>Obras incluso:</strong> RDO offline GPS, Medição, Curva S e Mapa Público.</li>
-              <li>PNCP escrita + Assistente TCE-PI + Extrato DOM-PI.</li>
+              <li>PNCP escrita + Gerador TCE-PI (Excel/CSV + PDF pesquisável) + Extrato DOM-PI.</li>
               <li><em>+ M6 Preços &amp; Atas disponível como add-on/combo.</em></li>
             </ul>
           </div>
@@ -1423,7 +1423,7 @@
         <div class="card">
           <span class="badge badge-amber">CONTROLADOR INTERNO / COMPRAS • GUARDIÃO</span>
           <h3>"Publicidade Art. 94 garantida + caronas e preços no PI"</h3>
-          <p><strong>Prova na Demo:</strong> Envio PNCP + Assistente TCE-PI (IN 02/26) + Radar de Atas (Lei 14.770/23) gerando vantajosidade e anuência em minutos.</p>
+          <p><strong>Prova na Demo:</strong> Envio PNCP + <strong>Gerador TCE-PI em 1 clique</strong> (Excel/CSV + PDF pesquisável IN 02/26) + Radar de Atas (Lei 14.770/23) gerando vantajosidade e anuência em minutos.</p>
         </div>
       </div>
     </div>

@@ -745,15 +745,15 @@
     // ZONE 4: PUBLICATION, PHASE-2 DOM & EXTERNAL ECOSYSTEM
     {
       id: 'm5', x: 1280, y: 54, w: 272, h: 116, kind: 'pub', color: '#8B5CF6',
-      code: 'M5 • PUBLICAÇÃO MVP (FASE 1)', title: 'PNCP, TCE-PI & Portal LGPD', sub: 'PNCP escrita • Assistente TCE-PI • Extrato DOM-PI • Mapa Obras',
+      code: 'M5 • PUBLICAÇÃO MVP (FASE 1)', title: 'PNCP, TCE-PI & Portal LGPD', sub: 'PNCP escrita • Gerador Excel/CSV + PDF Pesquisável TCE-PI • Extrato DOM',
       badge: 'b-violet', pkg: ['essencial', 'essencial_m6', 'completo'],
-      desc: 'Central de publicidade oficial da Fase 1: publica via API credenciada no PNCP, gera pacote pronto para o Contratos Web do TCE-PI, monta extratos para o DOM-PI atual e alimenta o Portal Público.',
+      desc: 'Central de publicidade oficial da Fase 1: publica via API credenciada no PNCP, gera em 1 clique planilhas Excel/CSV (;) e PDFs pesquisáveis no layout exato do TCE-PI (Contratos Web, Obras Web e TCEnvia), monta extratos DOM-PI e alimenta o Portal Público.',
       ops: [
         'PNCP Escrita (API credenciada): contratos, aditivos, apostilamentos, PDFs e Relatório Art. 174',
-        'Assistente TCE-PI (IN 02/2026): campos espelhados + PDFs padrão + prazos + arquivo de protocolo',
-        'Gerador de Extratos DOM-PI + Portal Público de Contratos & Mapa de Obras (LGPD)'
+        'Gerador TCE-PI (IN 02/2026): exporta Excel/CSV (;) validados (codigo_cw, status e GPS das obras) + PDF pesquisável (OCR/PDF-A) pronto p/ assinatura A3',
+        'Templates versionados por tribunal/ano + radar de prazos (evita multa UFR-PI) + Portal Público LGPD'
       ],
-      value: 'Garante eficácia jurídica (Art. 94) e previne multas do TCE-PI sem prometer API inexistente.'
+      value: 'Elimina dias de retrabalho mensal com layouts rígidos do TCE-PI e garante eficácia jurídica (Art. 94).'
     },
     {
       id: 'm5-plus', x: 1280, y: 196, w: 272, h: 104, kind: 'pub2', color: '#A855F7',
@@ -769,15 +769,15 @@
     },
     {
       id: 'ext-pncp-tce', x: 1280, y: 332, w: 272, h: 86, kind: 'ext', color: '#64748B',
-      code: 'CONTROLE & EFICÁCIA', title: 'PNCP (Escrita) & TCE-PI', sub: 'Art. 94 (10/20d) • Contratos Web IN 02/26',
+      code: 'CONTROLE & EFICÁCIA', title: 'PNCP (Escrita) & TCE-PI', sub: 'Art. 94 • Contratos/Obras Web & TCEnvia',
       badge: 'b-slate', pkg: ['essencial', 'essencial_m6', 'completo'],
-      desc: 'Integração direta com API de escrita do PNCP (após credenciamento SERPRO) e fluxo assistido para protocolo no Contratos Web do TCE-PI.',
+      desc: 'Integração direta com API de escrita do PNCP (após credenciamento SERPRO) e exportação padronizada em Excel/CSV (;) + PDF pesquisável para upload sem rejeição no Contratos Web, Obras Web e TCEnvia.',
       ops: [
         'Envio autenticado JWT vinculado ao CNPJ de cada prefeitura autorizada no PNCP',
-        'Retorno automático do número de controle PNCP e URL oficial no contrato (M2)',
-        'Controle de prazos e protocolos da IN nº 02/2026 do TCE-PI'
+        'Exportação validada no layout oficial TCE-PI (IN 02/2026) com vínculo automático do codigo_cw',
+        'Arquivamento de recibos/protocolos e radar de prazos (prevenção de multas UFR-PI)'
       ],
-      value: 'Mantém a prefeitura 100% em dia com as obrigações da Lei 14.133 e TCE-PI.'
+      value: 'Uso obrigatório mensal na prestação de contas: zero retrabalho de layout e altíssima retenção.'
     },
     {
       id: 'ext-erp', x: 1280, y: 444, w: 272, h: 86, kind: 'ext', color: '#64748B',
@@ -889,7 +889,7 @@
     { id: 'e-m4-m5', from: 'm4', to: 'm5', label: 'avanço & fotos GPS', path: 'M 1202 554 L 1236 554 L 1236 144 L 1280 144', lx: 1236, ly: 274, desc: 'Medições aprovadas, percentual da Curva S e fotos georreferenciadas do RDO atualizam o Mapa Público de Obras via M5.' },
     { id: 'e-m2-erp', from: 'm2', to: 'ext-erp', label: 'ponte NE / liquidação', path: 'M 600 422 L 600 492 L 1246 492 L 1246 487 L 1280 487', lx: 954, ly: 492, desc: 'Sincronização leve sem trocar o ERP: importa Notas de Empenho/status Pago e exporta liquidações atestadas (NF-e + certidões + Art. 140).' },
     { id: 'e-m4-caixa', from: 'm4', to: 'ext-caixa', label: 'dossiê convênio', path: 'M 1202 584 L 1280 584', lx: 1241, ly: 570, desc: 'Exporta pacote estruturado de prestação de contas (Boletim de Medição, RDO, fotos GPS, ARTs e Curva S) para Caixa, Transferegov e TCE-PI.' },
-    { id: 'e-m5-pncp', from: 'm5', to: 'ext-pncp-tce', label: 'PNCP + pacote TCE-PI', path: 'M 1552 112 L 1568 112 L 1568 375 L 1552 375', lx: 1502, ly: 318, desc: 'Publica via API credenciada no PNCP (eficácia Art. 94) e gera o Pacote Assistente para protocolo rápido no Contratos Web do TCE-PI (IN 02/2026).' },
+    { id: 'e-m5-pncp', from: 'm5', to: 'ext-pncp-tce', label: 'PNCP + XLSX/PDF TCE-PI', path: 'M 1552 112 L 1568 112 L 1568 375 L 1552 375', lx: 1502, ly: 318, desc: 'Publica via API credenciada no PNCP (eficácia Art. 94) e gera em 1 clique planilhas Excel/CSV (;) e PDFs pesquisáveis no layout exato do TCE-PI (Contratos Web, Obras Web e TCEnvia — IN 02/2026).' },
     { id: 'e-m5-dom', from: 'm5', to: 'm5-plus', label: 'DOM Fase 2 (1 clique)', path: 'M 1416 170 L 1416 196', lx: 1484, ly: 183, desc: 'Na Fase 2 (Plano Completo), os extratos gerados no M5 são publicados em 1 clique no DOM Próprio com assinatura ICP-Brasil e PDF/A.' },
     { id: 'e-m5-cid', from: 'm5-plus', to: 'ext-cidadao', label: 'Transparência & DOM', path: 'M 1552 250 L 1574 250 L 1574 654 L 1552 654', lx: 1504, ly: 616, desc: 'Expõe ao cidadão o Portal de Contratos LGPD, o Mapa Georreferenciado de Obras e (na Fase 2) as edições oficiais pesquisáveis do DOM Próprio.' }
   ];
@@ -911,7 +911,7 @@
       steps: [
         { nodes: ['act-prefeitura', 'gov-rules', 'm2', 'm3'], edges: ['e-pref-gov', 'e-gov-m2', 'e-m2-m3'], text: '1. A secretaria emite a OF/OS no M2 dentro da sua cota de saldo (of.emitida). O saldo é reservado automaticamente e o fornecedor recebe notificação acionável no Portal (M3) e WhatsApp.' },
         { nodes: ['act-empresas', 'm3', 'm2', 'core-auth'], edges: ['e-emp-m3', 'e-m3-m2'], text: '2. O fornecedor envia XML da NF-e e certidões no M3 (nf.protocolada). O sistema cruza XML × OF, checa RFB/FGTS/CNDT/CEIS, aciona o atesto do fiscal (Art. 140) e fixa a posição na Ordem Cronológica (Art. 141).' },
-        { nodes: ['m2', 'ext-erp', 'm5', 'ext-pncp-tce'], edges: ['e-m2-erp', 'e-m2-m5', 'e-m5-pncp'], text: '3. A ponte leve sincroniza Empenho e Pagamento com o ERP contábil sem trocá-lo, enquanto aditivos, apostilamentos e Relatório Final (Art. 174) são publicados no PNCP e empacotados no Assistente TCE-PI.' }
+        { nodes: ['m2', 'ext-erp', 'm5', 'ext-pncp-tce'], edges: ['e-m2-erp', 'e-m2-m5', 'e-m5-pncp'], text: '3. A ponte leve sincroniza Empenho e Pagamento com o ERP sem trocá-lo, enquanto o M5 publica no PNCP e gera em 1 clique planilhas Excel/CSV (;) + PDFs pesquisáveis no layout exato do TCE-PI (IN 02/2026).' }
       ]
     },
     obras: {
@@ -935,7 +935,7 @@
   const PACKAGES = {
     none: { name: 'Todos os Módulos', desc: 'Arquitetura completa remodelada: 6 Módulos (Fase 1) + DOM Próprio M5 Plus (Fase 2) + Platform Core Enxuto.' },
     avulso: { name: 'Avulso — Preços & Atas / Carona (Fase 1)', desc: 'Entrada rápida de baixo atrito no Piauí: Busca de Preços (PNCP + TCE-PI + SINAPI-PI) + Radar de Atas para Adesão (Lei 14.770/23). Porta de entrada para o Essencial.' },
-    essencial: { name: 'Plano Essencial — Execução + Obras (Fase 1)', desc: 'Carro-chefe da Fase 1: Onboarding Automático (M1) + Saldo & Conferência (M2) + Portal do Fornecedor (M3) + Obras Públicas (M4) + Publicação MVP (PNCP, Assistente TCE-PI, Extrato DOM-PI, Mapa Público).' },
+    essencial: { name: 'Plano Essencial — Execução + Obras (Fase 1)', desc: 'Carro-chefe da Fase 1: Onboarding com IA (M1) + Saldo & Conferência (M2) + Portal do Fornecedor (M3) + Obras Públicas (M4) + Publicação MVP (PNCP, Gerador Excel/CSV + PDF Pesquisável TCE-PI, Extrato DOM-PI e Mapa Público).' },
     essencial_m6: { name: 'Plano Essencial + Combo M6 (Fase 1)', desc: 'Todos os 6 módulos da Fase 1 operando integrados: Execução, Obras, Portal, Publicação MVP + Inteligência de Preços & Caronas regionalizados no Piauí.' },
     completo: { name: 'Plano Completo — Com DOM Próprio (Fase 2)', desc: 'Tudo da Fase 1 (incluindo M4 Obras e M6 Preços/Atas) + M5 Plus DOM Próprio (ICP-Brasil + Kit Projeto de Lei) substituindo ~R$ 4 mil/mês de diário terceirizado no PI.' }
   };
