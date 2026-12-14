@@ -35,14 +35,18 @@
     }
     .wrap { max-width: 960px; width: 100%; display: flex; flex-direction: column; gap: 28px; }
     .head { display: flex; flex-direction: column; gap: 10px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; }
     .badge {
       display: inline-flex; width: fit-content; align-items: center; gap: 8px;
       font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
       color: #67E8F9; background: rgba(6, 182, 212, 0.14); border: 1px solid rgba(6, 182, 212, 0.35);
       padding: 5px 12px; border-radius: 999px;
     }
+    .badge.emerald {
+      color: #6EE7B7; background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.35);
+    }
     h1 { font-size: clamp(28px, 4vw, 42px); font-weight: 800; letter-spacing: -0.025em; line-height: 1.12; }
-    .sub { font-size: 15px; color: var(--soft); line-height: 1.55; max-width: 720px; }
+    .sub { font-size: 15px; color: var(--soft); line-height: 1.55; max-width: 760px; }
     .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
     .card {
       background: linear-gradient(180deg, rgba(16, 26, 48, 0.94), rgba(10, 17, 34, 0.96));
@@ -83,34 +87,37 @@
 <body>
   <div class="wrap">
     <header class="head">
-      <span class="badge">GovOps Municipal • Hub Interativo da Equipe</span>
+      <div class="badges">
+        <span class="badge">GovOps Municipal • Hub Interativo da Equipe</span>
+        <span class="badge emerald">Pós-Contrato + Obras + Preços/Atas • Piloto Piauí</span>
+      </div>
       <h1>Estratégia, Arquitetura e Fluxos do Produto</h1>
-      <p class="sub">Materiais visuais e interativos complementares à documentação colaborativa nas <strong>Pages do Plane</strong>. Explore os módulos, eventos, pacotes comerciais e o roadmap de 18 meses.</p>
+      <p class="sub">Plataforma 100% focada no <strong>pós-contrato municipal</strong> — com <strong>IA de Leitura &amp; Extração Documental</strong> (zero digitação manual) e sem a burocracia de protocolo geral. Explore os <strong>6 módulos</strong>, o onboarding automático (PNCP + TCE-PI + IA/OCR + Excel), a vertical de <strong>Obras no Plano Essencial</strong>, <strong>Preços &amp; Atas (Carona)</strong> e o <strong>DOM Próprio na Fase 2</strong>.</p>
     </header>
 
     <section class="grid">
       <a class="card" href="./apresentacao_produto_saas.html">
         <div>
-          <span class="tag">17 Slides Interativos • Exportável em PDF</span>
+          <span class="tag">14 Slides Interativos • Exportável em PDF</span>
           <h2>Apresentação Executiva</h2>
-          <p>Diagnóstico de mercado, mapa competitivo, arquitetura de 9 módulos (incluindo GovObras), portfólio comercial, narrativa por persona e roadmap em 3 ondas.</p>
+          <p>Diagnóstico pós-contrato, análise competitiva no Brasil e no Piauí, arquitetura de 6 módulos (M1–M6 + DOM Próprio na Fase 2), pacotes comerciais, pitch por persona e roadmap em 2 fases.</p>
         </div>
         <span class="cta">Abrir Apresentação →</span>
       </a>
 
       <a class="card emerald" href="./fluxograma_interativo.html">
         <div>
-          <span class="tag">Diagrama Clicável • 4 Fluxos + Filtro de Planos</span>
+          <span class="tag">Diagrama Clicável • 4 Jornadas + Filtro de Planos</span>
           <h2>Fluxograma Interativo</h2>
-          <p>Clique em qualquer módulo, serviço do Platform Core ou seta de evento para inspecionar detalhes. Simule jornadas passo a passo e filtre por pacote comercial.</p>
+          <p>Clique em qualquer módulo (M1–M6), serviço do Platform Core ou evento para inspecionar detalhes. Simule jornadas passo a passo (Ingestão, Execução, Obras e Carona) e filtre por pacote comercial.</p>
         </div>
         <span class="cta">Abrir Fluxograma →</span>
       </a>
     </section>
 
     <footer class="foot">
-      <span>Para editar textos, propor novos módulos ou votar em decisões, utilize as <strong>Pages</strong> e o <strong>Intake</strong> no Plane.</span>
-      <span>Compliance by Design • Lei nº 14.133/2021</span>
+      <span>Para editar textos, propor ajustes ou votar em decisões, utilize as <strong>Pages</strong> e o <strong>Intake</strong> no Plane.</span>
+      <span>Lei nº 14.133/2021 • Lei nº 14.770/2023 • TCE-PI</span>
     </footer>
   </div>
 </body>

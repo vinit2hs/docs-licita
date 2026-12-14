@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Estratégia de Produto, Arquitetura e Go-to-Market — Plataforma GovOps Municipal</title>
+  <title>Estratégia de Produto, Arquitetura e Go-to-Market — GovOps Municipal (Pós-Contrato & Obras)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -42,7 +42,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Deck Viewport */
     .deck {
       position: relative;
       width: 100vw;
@@ -75,11 +74,8 @@
       z-index: 2;
     }
 
-    .slide.prev {
-      transform: translateX(-36px);
-    }
+    .slide.prev { transform: translateX(-36px); }
 
-    /* Slide Header */
     .slide-header {
       display: flex;
       align-items: flex-end;
@@ -88,6 +84,7 @@
       padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
       flex-shrink: 0;
+      gap: 16px;
     }
 
     .eyebrow {
@@ -137,7 +134,7 @@
       font-size: 14px;
       color: var(--text-secondary);
       margin-top: 6px;
-      max-width: 820px;
+      max-width: 860px;
       line-height: 1.5;
     }
 
@@ -152,7 +149,6 @@
       white-space: nowrap;
     }
 
-    /* Layout Helpers */
     .content {
       flex: 1;
       display: flex;
@@ -174,7 +170,6 @@
     .span-8 { grid-column: span 8; }
     .span-12 { grid-column: span 12; }
 
-    /* Cards */
     .card {
       background: linear-gradient(180deg, rgba(22, 33, 58, 0.92), rgba(15, 23, 42, 0.95));
       border: 1px solid var(--border);
@@ -186,9 +181,7 @@
       transition: border-color 0.2s, transform 0.2s;
     }
 
-    .card:hover {
-      border-color: var(--border-strong);
-    }
+    .card:hover { border-color: var(--border-strong); }
 
     .card-highlight {
       border-color: rgba(59, 130, 246, 0.55);
@@ -214,6 +207,11 @@
     .card-violet {
       border-color: rgba(139, 92, 246, 0.45);
       background: linear-gradient(180deg, rgba(76, 29, 149, 0.24), rgba(15, 23, 42, 0.96));
+    }
+
+    .card-cyan {
+      border-color: rgba(6, 182, 212, 0.45);
+      background: linear-gradient(180deg, rgba(14, 116, 144, 0.24), rgba(15, 23, 42, 0.96));
     }
 
     .card p, .card li {
@@ -242,7 +240,16 @@
       font-weight: 700;
     }
 
-    /* Badges & Pills */
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #67E8F9;
+    }
+
     .badge {
       display: inline-flex;
       align-items: center;
@@ -262,7 +269,6 @@
     .badge-rose { background: rgba(244, 63, 94, 0.16); color: #FDA4AF; border: 1px solid rgba(244, 63, 94, 0.35); }
     .badge-violet { background: rgba(139, 92, 246, 0.18); color: #C4B5FD; border: 1px solid rgba(139, 92, 246, 0.35); }
 
-    /* Callout Banner */
     .callout {
       padding: 14px 18px;
       border-radius: var(--radius-sm);
@@ -273,17 +279,10 @@
       line-height: 1.5;
     }
 
-    .callout-emerald {
-      border-left-color: var(--accent-emerald);
-      background: rgba(16, 185, 129, 0.10);
-    }
+    .callout-emerald { border-left-color: var(--accent-emerald); background: rgba(16, 185, 129, 0.10); }
+    .callout-amber { border-left-color: var(--accent-amber); background: rgba(245, 158, 11, 0.10); }
+    .callout-violet { border-left-color: var(--accent-violet); background: rgba(139, 92, 246, 0.10); }
 
-    .callout-amber {
-      border-left-color: var(--accent-amber);
-      background: rgba(245, 158, 11, 0.10);
-    }
-
-    /* Tables */
     .table-wrap {
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -319,10 +318,8 @@
 
     tr:last-child td { border-bottom: none; }
     tr:hover td { background: rgba(255, 255, 255, 0.02); }
-
     td strong { color: var(--text-primary); }
 
-    /* Cover Slide Specific */
     .cover-slide {
       justify-content: center;
       background:
@@ -332,14 +329,14 @@
     }
 
     .cover-inner {
-      max-width: 1080px;
+      max-width: 1100px;
       display: flex;
       flex-direction: column;
       gap: 24px;
     }
 
     .cover-title {
-      font-size: clamp(34px, 4.5vw, 58px);
+      font-size: clamp(32px, 4.3vw, 54px);
       font-weight: 800;
       line-height: 1.08;
       letter-spacing: -0.03em;
@@ -366,7 +363,7 @@
     }
 
     .metric-val {
-      font-size: 26px;
+      font-size: 25px;
       font-weight: 800;
       color: var(--text-primary);
       line-height: 1.1;
@@ -379,7 +376,6 @@
       line-height: 1.35;
     }
 
-    /* Architecture Diagram Styling */
     .arch-layer {
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -396,12 +392,11 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
     }
 
-    .arch-nodes {
-      display: grid;
-      gap: 10px;
-    }
+    .arch-nodes { display: grid; gap: 10px; }
 
     .arch-node {
       background: rgba(30, 41, 59, 0.72);
@@ -421,11 +416,10 @@
     .arch-node span {
       color: var(--text-muted);
       font-size: 11px;
-      line-height: 1.3;
+      line-height: 1.32;
       display: block;
     }
 
-    /* Flow Pipeline */
     .flow-row {
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -457,19 +451,9 @@
       letter-spacing: 0.08em;
     }
 
-    .flow-step h4 {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
+    .flow-step h4 { font-size: 12.5px; font-weight: 700; color: var(--text-primary); }
+    .flow-step p { font-size: 11px; color: var(--text-secondary); line-height: 1.35; }
 
-    .flow-step p {
-      font-size: 11px;
-      color: var(--text-secondary);
-      line-height: 1.35;
-    }
-
-    /* Plan Cards */
     .plan-card {
       position: relative;
       display: flex;
@@ -488,7 +472,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin: 4px 0;
+      margin: 6px 0;
     }
 
     .chip {
@@ -501,7 +485,6 @@
       color: var(--text-primary);
     }
 
-    /* Roadmap */
     .wave-header {
       display: flex;
       justify-content: space-between;
@@ -511,7 +494,6 @@
       margin-bottom: 4px;
     }
 
-    /* Bottom Navigation Bar */
     .nav-bar {
       position: fixed;
       bottom: 0;
@@ -561,11 +543,7 @@
       box-shadow: 0 0 10px var(--accent-emerald);
     }
 
-    .nav-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .nav-controls { display: flex; align-items: center; gap: 8px; }
 
     .nav-btn {
       background: rgba(255, 255, 255, 0.05);
@@ -585,10 +563,7 @@
       border-color: rgba(59, 130, 246, 0.45);
     }
 
-    .nav-btn:disabled {
-      opacity: 0.35;
-      cursor: not-allowed;
-    }
+    .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
     .slide-counter {
       font-size: 12px;
@@ -599,7 +574,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Slide Overview Modal */
     .overview-modal {
       position: fixed;
       inset: 0;
@@ -636,31 +610,12 @@
       transition: transform 0.15s, border-color 0.15s;
     }
 
-    .overview-item:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent-blue);
-    }
+    .overview-item:hover { transform: translateY(-2px); border-color: var(--accent-blue); }
+    .overview-item.current { border-color: var(--accent-emerald); background: rgba(16, 185, 129, 0.12); }
 
-    .overview-item.current {
-      border-color: var(--accent-emerald);
-      background: rgba(16, 185, 129, 0.12);
-    }
+    .overview-num { font-size: 11px; font-weight: 800; color: var(--accent-cyan); margin-bottom: 4px; }
+    .overview-title { font-size: 13px; font-weight: 700; color: var(--text-primary); line-height: 1.3; }
 
-    .overview-num {
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--accent-cyan);
-      margin-bottom: 4px;
-    }
-
-    .overview-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-primary);
-      line-height: 1.3;
-    }
-
-    /* Responsive */
     @media (max-width: 1100px) {
       .slide { padding: 26px 24px 72px 24px; }
       .grid-4, .grid-5, .cover-metrics, .overview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -668,7 +623,6 @@
       .flow-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
-    /* Print / PDF Export */
     @media print {
       html, body { height: auto; overflow: visible; background: #070D19; }
       .deck { height: auto; overflow: visible; }
@@ -693,34 +647,35 @@
   <section class="slide cover-slide active" data-title="Capa Executiva">
     <div class="cover-inner">
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <span class="badge badge-cyan">ESTRUTURAÇÃO DE PRODUTO SAAS • GOVTECH B2G</span>
-        <span class="badge badge-emerald">LEI Nº 14.133/2021 • COMPLIANCE BY DESIGN</span>
+        <span class="badge badge-cyan">GOVOPS MUNICIPAL • 100% PÓS-CONTRATO</span>
+        <span class="badge badge-emerald">PILOTO PIAUÍ (TCE-PI) • LEI Nº 14.133/2021</span>
+        <span class="badge badge-amber">IA DE LEITURA &amp; EXTRAÇÃO (ZERO DIGITAÇÃO)</span>
       </div>
 
       <h1 class="cover-title">
-        Plataforma Integrada de <span class="gradient-text">Governança e Gestão das Contratações Públicas</span>
+        Plataforma de <span class="gradient-text">Execução Contratual, Obras Públicas &amp; Inteligência de Preços/Atas</span>
       </h1>
 
-      <p class="subtitle" style="font-size:17px; max-width:860px; color:#CBD5E1;">
-        Arquitetura funcional, portfólio modular, estratégia de comercialização, posicionamento competitivo e roadmap de 18 meses para construir uma plataforma SaaS defensável para municípios brasileiros.
+      <p class="subtitle" style="font-size:17px; max-width:900px; color:#CBD5E1;">
+        Arquitetura enxuta focada no que acontece <strong>depois do contrato</strong>: onboarding automático via PNCP + TCE-PI + <strong>IA leitora de contratos, aditivos e empenhos</strong> (o servidor só sobe o PDF e a IA preenche tudo), saldos, conferência de NF-e, Portal do Fornecedor, Obras Públicas e Preços/Atas.
       </p>
 
       <div class="cover-metrics">
         <div class="metric-box">
-          <div class="metric-val" style="color:#60A5FA;">~88%</div>
-          <div class="metric-label">dos 5.570 municípios brasileiros têm menos de 50 mil habitantes (mercado-alvo subatendido)</div>
+          <div class="metric-val" style="color:#60A5FA;">6 Módulos</div>
+          <div class="metric-label">M1–M6 na Fase 1 (com Obras no Plano Essencial) + DOM Próprio na Fase 2</div>
         </div>
         <div class="metric-box">
-          <div class="metric-val" style="color:#22D3EE;">9 Módulos</div>
-          <div class="metric-label">de negócio (incluindo Engenharia/Obras) sobre um Núcleo Transversal Único</div>
+          <div class="metric-val" style="color:#22D3EE;">IA Zero Digitação</div>
+          <div class="metric-label">PNCP + TCE-PI (leitura) + IA extratora de PDFs legados + .xlsx de Obras</div>
         </div>
         <div class="metric-box">
-          <div class="metric-val" style="color:#34D399;">664 Regras</div>
-          <div class="metric-label">de auditoria preventiva (Motor MMAC) embarcadas no fluxo diário</div>
+          <div class="metric-val" style="color:#34D399;">R$ 65,4k/ano</div>
+          <div class="metric-label">Teto de Dispensa Art. 75, II em 2026 (Decreto nº 12.807/2025 — venda rápida)</div>
         </div>
         <div class="metric-box">
-          <div class="metric-val" style="color:#FBBF24;">3 Suítes</div>
-          <div class="metric-label">comerciais progressivas + 4 add-ons para estratégia Land &amp; Expand</div>
+          <div class="metric-val" style="color:#FBBF24;">~222 Municípios</div>
+          <div class="metric-label">no Piauí pagam ~R$ 4 mil/mês em DOM de terceiros (alavanca do Plano Completo)</div>
         </div>
       </div>
 
@@ -734,128 +689,107 @@
     </div>
   </section>
 
-  <!-- SLIDE 2: DIAGNÓSTICO DO PROBLEMA -->
-  <section class="slide" data-title="1. O Problema Real nos Municípios">
+  <!-- SLIDE 2: DIAGNÓSTICO DO PROBLEMA PÓS-CONTRATO -->
+  <section class="slide" data-title="1. O Gargalo Real: Pós-Contrato & Obras">
     <div class="slide-header">
       <div>
-        <div class="eyebrow">01 • Diagnóstico Estratégico</div>
-        <h2>O Colapso Real das Contratações Municipais</h2>
-        <p class="subtitle">Prefeituras não sofrem por falta de um "cadastro de licitações" — sofrem pelo caos operacional do Word solto, planilhas desconectadas e exposição jurídica pessoal.</p>
+        <div class="eyebrow">01 • Tese &amp; Diagnóstico</div>
+        <h2>Por Que Cortar Protocolo e IA Documental e Atacar o Pós-Contrato</h2>
+        <p class="subtitle">Na maioria das prefeituras, os sistemas "morrem" na homologação. Do dia seguinte em diante, contratos, saldos, notas fiscais e obras voltam para o Excel e WhatsApp.</p>
       </div>
-      <span class="slide-tag">Dor de Mercado</span>
+      <span class="slide-tag">Foco Cirúrgico</span>
     </div>
 
     <div class="content">
       <div class="grid grid-3">
         <div class="card card-rose">
-          <span class="badge badge-rose">FALHA 01 • ERRO DOCUMENTAL</span>
-          <h3>Epidemia do "Copia e Cola"</h3>
-          <p>Editais publicados com campos <code>xxxx</code> e <code>NÃO OU SIM</code>, minutas de contrato herdando dotação de outra secretaria e pareceres jurídicos citando objetos de outros certames.</p>
+          <span class="badge badge-rose">GARGALO 01 • CADASTRO TRAVADO</span>
+          <h3>Barreira da Digitação Manual</h3>
+          <p>Sistemas paralelos ao ERP exigem redigitar 150+ contratos vigentes e centenas de itens. A implantação leva meses e a prefeitura desiste antes de ver valor.</p>
         </div>
         <div class="card card-rose">
-          <span class="badge badge-rose">FALHA 02 • GOVERNANÇA</span>
-          <h3>Quebra Involuntária da Lei 14.133</h3>
-          <p>Pregoeiro assinando Termo de Referência, fiscal fazendo cotação de preços, ausência de portarias vigentes, inversão cronológica nos autos e descumprimento da LC 123/2006 (ME/EPP).</p>
+          <span class="badge badge-rose">GARGALO 02 • SALDOS &amp; ARPs</span>
+          <h3>Cegueira de Saldo por Secretaria</h3>
+          <p>Contratos guarda-chuva e ARPs próprias (combustível, merenda, saúde) não têm cota por secretaria. Ocorre estouro de saldo, aditivo acima de 25%/50% e contrato vencido sem aviso.</p>
         </div>
         <div class="card card-amber">
-          <span class="badge badge-amber">FALHA 03 • PREÇOS SEM LASTRO</span>
-          <h3>Pesquisa de Preços Vulnerável</h3>
-          <p>Valores estimados sem cotações anexas, ausência de consulta prévia ao PNCP/Painel de Preços, falta de tratamento estatístico de <em>outliers</em> e quantitativos sem memória de cálculo.</p>
+          <span class="badge badge-amber">GARGALO 03 • CONFERÊNCIA &amp; PAGAMENTO</span>
+          <h3>NF-e no Papel e Pressão na Tesouraria</h3>
+          <p>Fornecedores enviam notas e certidões no WhatsApp; conferência de XML × pedido é manual; não há controle da <strong>ordem cronológica (Art. 141)</strong> e a tesouraria sofre cobranças diárias.</p>
         </div>
       </div>
 
       <div class="grid grid-2">
-        <div class="card card-amber">
-          <span class="badge badge-amber">FALHA 04 • PÓS-LICITAÇÃO</span>
-          <h3>Cegueira na Execução Contratual e Liquidação</h3>
-          <p>Após homologar, o município perde controle de saldos de contratos e atas (SRP), prazos de vigência, entregas parciais, recebimento formal e ordem cronológica de pagamentos. Notas fiscais chegam em papel ou WhatsApp.</p>
+        <div class="card card-cyan">
+          <span class="badge badge-cyan">GARGALO 04 • OBRAS PÚBLICAS (CRÍTICO)</span>
+          <h3>Medições em Excel, Fotos Perdidas e Glosa em Convênios</h3>
+          <p>Engenheiros fiscais lidam com planilhas soltas, diário de obra em papel, ausência de comprovação GPS e risco de <strong>jogo de planilha</strong> em aditivos — gerando obras paradas e perda de repasses da Caixa/TCE-PI.</p>
         </div>
         <div class="card card-highlight">
-          <span class="badge badge-blue">FALHA 05 • IMPACTO POLÍTICO E JURÍDICO</span>
-          <h3>Exposição Direta do CPF dos Gestores</h3>
-          <p>Prefeitos, secretários, pregoeiros e procuradores respondem pessoalmente no TCE, TCU, CGU e MP — com risco de glosa e perda de convênios federais (Fonte 700 / Transferegov). <strong>A compra do software é uma compra de segurança jurídica.</strong></p>
+          <span class="badge badge-blue">GARGALO 05 • CARONAS &amp; PREÇOS</span>
+          <h3>Pesquisa Manual de Atas e Preços para Aditivos/Obras</h3>
+          <p>Achar uma Ata vigente para adesão (carona) de fornecedor que realmente entrega no Piauí — e provar a vantajosidade de preço exigida pelo Art. 86 §2º ou em aditivos — consome semanas.</p>
         </div>
       </div>
 
-      <div class="callout">
-        <strong>Insight de Produto:</strong> O problema central não é armazenar PDFs de processos — é <strong>impedir que erros críticos nasçam no momento da elaboração</strong>. Quem resolve isso sai da guerra de preços dos sistemas legados.
+      <div class="callout callout-emerald">
+        <strong>Decisão Estratégica:</strong> Abandonamos <strong>Processo Administrativo</strong> (guerra perdida com 1Doc/Aprova) e <strong>IA geradora de editais/ETPs</strong> (oceano vermelho com risco jurídico) para aplicar <strong>IA onde ela gera ROI imediato no Piauí</strong>: ler e extrair automaticamente contratos, aditivos e empenhos (zero digitação) e acelerar a busca semântica de preços/atas.
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 3: POTENCIAL COMERCIAL E NECESSIDADES LATENTES -->
-  <section class="slide" data-title="2. Potencial Comercial & Necessidades Latentes">
+  <!-- SLIDE 3: MERCADO & OPORTUNIDADE (BRASIL + PIAUÍ) -->
+  <section class="slide" data-title="2. Mercado & Oportunidade (Piauí 2026–2027)">
     <div class="slide-header">
       <div>
-        <div class="eyebrow">01 • Diagnóstico Estratégico</div>
-        <h2>Onde o Município Paga Mais Rápido + Oportunidades Ocultas</h2>
-        <p class="subtitle">Mapeamento de urgência comercial e necessidades latentes que a maioria dos concorrentes ignora.</p>
+        <div class="eyebrow">01 • Mercado &amp; Janela Regulatória</div>
+        <h2>Janela Histórica 2026–2027 e Raio-X Comercial do Piauí</h2>
+        <p class="subtitle">Começamos hiper-regionais no <strong>Piauí (224 municípios)</strong> explorando especificidades do TCE-PI e do mercado local de Diários Oficiais antes de escalar no Nordeste.</p>
       </div>
-      <span class="slide-tag">Demanda &amp; Diferenciação</span>
+      <span class="slide-tag">Go-to-Market Piauí</span>
     </div>
 
     <div class="content">
-      <div class="grid grid-12">
-        <div class="span-7 table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Necessidade Municipal</th>
-                <th>Urgência</th>
-                <th>Potencial</th>
-                <th>Gatilho de Compra</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Planejamento Guiado com IA (DFD, ETP, Riscos, TR)</strong></td>
-                <td><span class="badge badge-rose">Altíssima</span></td>
-                <td><strong>Muito Alto</strong></td>
-                <td>Lei 14.133 travou compras; secretarias não dominam ETP/TR.</td>
-              </tr>
-              <tr>
-                <td><strong>Pesquisa de Preços Auditável (PNCP + Cotações)</strong></td>
-                <td><span class="badge badge-rose">Altíssima</span></td>
-                <td><strong>Alto</strong></td>
-                <td>Principal alvo de apontamento dos TCEs e gargalo de prazo.</td>
-              </tr>
-              <tr>
-                <td><strong>Controle Preventivo / Conformidade Automática</strong></td>
-                <td><span class="badge badge-amber">Alta</span></td>
-                <td><strong>Muito Alto</strong></td>
-                <td>Vende "blindagem de CPF" para Prefeito, Procurador e Controlador.</td>
-              </tr>
-              <tr>
-                <td><strong>Gestão de Contratos, Saldos e Recebimento</strong></td>
-                <td><span class="badge badge-amber">Alta</span></td>
-                <td><strong>Alto</strong></td>
-                <td>Evita desabastecimento (saúde/merenda) e estouro de saldo.</td>
-              </tr>
-              <tr>
-                <td><strong>Diário Oficial Municipal (DOM) + PNCP</strong></td>
-                <td><span class="badge badge-blue">Média-Alta</span></td>
-                <td><strong>Alto</strong></td>
-                <td>Substitui custo imediato com diários terceirizados (ROI direto).</td>
-              </tr>
-              <tr>
-                <td><strong>Protocolo e Tramitação Eletrônica Geral</strong></td>
-                <td><span class="badge badge-cyan">Média</span></td>
-                <td><strong>Médio-Alto</strong></td>
-                <td>Expande o software para toda a prefeitura após o 1º contrato.</td>
-              </tr>
-            </tbody>
-          </table>
+      <div class="grid grid-4">
+        <div class="card card-highlight">
+          <span class="badge badge-blue">MERCADO NACIONAL</span>
+          <div class="metric-val" style="color:#60A5FA;">5.570</div>
+          <p>Municípios (+ câmaras, autarquias e consórcios = <strong>11.000+ órgãos</strong>). <strong>88%</strong> têm &lt; 50 mil hab. e <strong>68%</strong> têm &lt; 20 mil hab.</p>
         </div>
+        <div class="card card-rose">
+          <span class="badge badge-rose">GATILHO LEGAL</span>
+          <div class="metric-val" style="color:#FDA4AF;">Abr/2027</div>
+          <p>Encerramento do prazo estendido da <strong>Lei 14.133 (Art. 176)</strong> para municípios até 20 mil hab. — corrida obrigatória para PNCP e controles digitais.</p>
+        </div>
+        <div class="card card-emerald">
+          <span class="badge badge-emerald">DISPENSA ART. 75, II (2026)</span>
+          <div class="metric-val" style="color:#6EE7B7;">R$ 65.492</div>
+          <p>Limite anual atualizado pelo <strong>Decreto nº 12.807/2025</strong> (~R$ 5.450/mês). Para consórcios públicos, teto dobra para <strong>R$ 130.984/ano</strong>.</p>
+        </div>
+        <div class="card card-amber">
+          <span class="badge badge-amber">BOLETO OCULTO NO PIAUÍ</span>
+          <div class="metric-val" style="color:#FCD34D;">~R$ 4 mil/mês</div>
+          <p>Custo médio pago por <strong>~222 dos 224 municípios do PI</strong> só por Diário Oficial terceirizado (apenas Teresina e Parnaíba têm DOM próprio).</p>
+        </div>
+      </div>
 
-        <div class="span-5 card card-emerald">
-          <span class="badge badge-emerald">5 NECESSIDADES LATENTES (OURO ESCONDIDO)</span>
-          <h3>Funcionalidades que Geram "Efeito Uau" na Demo</h3>
+      <div class="grid grid-2">
+        <div class="card">
+          <span class="badge badge-cyan">REALIDADE TÉCNICA DO TCE-PI</span>
+          <h3>Leitura Aberta + Assistente de Remessa (IN nº 02/2026)</h3>
           <ul>
-            <li><strong>Gestão de Portarias &amp; Segregação Nativa:</strong> Cadastra portarias com vigência e <em>bloqueia</em> o Pregoeiro de assinar TR ou o Fiscal de fazer cotação.</li>
-            <li><strong>Radar de Fracionamento em Tempo Real:</strong> Alerta automático quando dispensas de secretarias diferentes se aproximam do limite anual (art. 75, §1º).</li>
-            <li><strong>Modo Convênio (Fonte 700):</strong> Ativa automaticamente exigências federais (Plano de Trabalho, cláusula CGU/TCU, DOU e IN 65/2021).</li>
-            <li><strong>"Botão TCE/TCU":</strong> Exporta em 1 clique o dossiê completo em PDF/A paginado, com índice clicável, hashes SHA-256 e relatório MMAC.</li>
-            <li><strong>Tarjamento LGPD Automático:</strong> Mascara CPF, RG e dados pessoais antes de publicar anexos no PNCP e Portal da Transparência.</li>
+            <li><strong>Não existe API oficial de escrita</strong> no <em>Contratos Web / Licitações Web</em> do TCE-PI — quem promete "envio automático via API" mente na venda.</li>
+            <li>Usamos o TCE-PI em <strong>modo leitura</strong> (dados abertos/murais) para importar contratos e preços regionais do Piauí.</li>
+            <li>Na saída, entregamos o <strong>Assistente de Remessa TCE-PI</strong>: campos prontos na ordem do formulário, PDFs padronizados, radar de prazos e arquivo de recibo.</li>
+          </ul>
+        </div>
+        <div class="card card-violet">
+          <span class="badge badge-violet">ALAVANCA DE UPGRADE (FASE 2)</span>
+          <h3>DOM Próprio como Substituição Direta de Custo</h3>
+          <ul>
+            <li>A APPM não inclui DOM gratuito na filiação; prefeituras e câmaras contratam diários coletivos privados por <strong>R$ 4 mil a R$ 6,5 mil/mês</strong>.</li>
+            <li>Na <strong>Fase 2 (Plano Completo)</strong>, oferecemos DOM Próprio (ICP-Brasil + PDF/A + TSA + <strong>Kit Projeto de Lei Municipal</strong>) para Prefeitura e Câmara.</li>
+            <li>Resultado: <strong>ROI imediato no upgrade</strong> — a prefeitura substitui um boleto existente e consolida toda a gestão em uma única plataforma.</li>
           </ul>
         </div>
       </div>
@@ -867,10 +801,10 @@
     <div class="slide-header">
       <div>
         <div class="eyebrow">01 • Análise Competitiva</div>
-        <h2>Mapa de Concorrentes e a Lacuna Não Atendida</h2>
-        <p class="subtitle">Hoje, uma prefeitura precisa colar 4 ou 5 ferramentas desconectadas + Microsoft Word + WhatsApp para realizar uma compra pública.</p>
+        <h2>Concorrência no Brasil e no Piauí: Onde Ganhamos o Jogo</h2>
+        <p class="subtitle">Convivemos com o ERP contábil, fugimos da briga com 1Doc e geradores de ETP com IA, e atacamos a lacuna entre homologação, obras e pagamento.</p>
       </div>
-      <span class="slide-tag">Posicionamento de Mercado</span>
+      <span class="slide-tag">Posicionamento</span>
     </div>
 
     <div class="content">
@@ -878,869 +812,709 @@
         <table>
           <thead>
             <tr>
-              <th style="width:20%;">Categoria</th>
-              <th style="width:22%;">Players no Brasil</th>
-              <th style="width:26%;">O que fazem bem</th>
-              <th style="width:32%;">Lacuna Crítica (Nossa Oportunidade)</th>
+              <th style="width:18%;">Categoria</th>
+              <th style="width:22%;">Principais Players</th>
+              <th style="width:24%;">Como Importam Contratos</th>
+              <th style="width:36%;">Lacuna Crítica (Nossa Brecha Defensável)</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>ERPs Contábeis Legados</strong></td>
-              <td>Betha, Fiorilli, IPM, Elotech, GovBR, Sonner</td>
-              <td>Contabilidade, empenho, folha, arrecadação e remessas ao TCE.</td>
-              <td>UX obsoleta; módulo de licitação é cadastro pós-fato; <strong>não previne erros</strong>, não gera fase interna coerente e não tem portal ágil de execução.</td>
+              <td><strong>ERPs Municipais</strong></td>
+              <td>Betha, Fiorilli, IPM, Elotech, Megasoft, Sonner, Ágili</td>
+              <td>Automático só se licitado no próprio ERP; portais externos exigem redigitação.</td>
+              <td>UX contábil/burocrática; fiscais odeiam usar; <strong>sem Portal do Fornecedor ágil</strong>, sem conferência XML × OF e módulo de obras inexistente/raso.</td>
             </tr>
             <tr>
-              <td><strong>Portais de Disputa Eletrônica</strong></td>
-              <td>Compras.gov, BLL, BNC, Portal de Compras Públicas, Licitar Digital</td>
-              <td>Sala de lances, sessão pública, propostas e envio básico ao PNCP.</td>
-              <td>Focam apenas na <strong>fase externa</strong>. Ignoram planejamento prévio, tramitação interna, fiscalização contratual e liquidação.</td>
+              <td><strong>Protocolo / Fluxo</strong></td>
+              <td>1Doc (Softplan), Aprova Digital</td>
+              <td><strong>Manual</strong> (caixas de entrada de PDFs e despachos).</td>
+              <td>Gerenciam <em>documentos</em>, não <em>dados estruturados</em>: não controlam saldo por item, nem NF-e, nem Boletim de Medição ou Curva S.</td>
             </tr>
             <tr>
-              <td><strong>Protocolo / Processo Eletrônico</strong></td>
-              <td>1Doc, SEI, Aprova Digital</td>
-              <td>Tramitação entre secretarias, assinaturas digitais e atendimento.</td>
-              <td>São genéricos (pastas e PDFs). <strong>Não entendem Lei 14.133</strong>, não controlam saldo de itens nem cruzam dados entre ETP, TR e Contrato.</td>
+              <td><strong>Licitação &amp; Preços</strong></td>
+              <td>Licitar Digital, BLL, BNC, PCP, Banco de Preços (NP), Fonte de Preços</td>
+              <td>Atuam na fase pré-contratual e entrega de lances/orçamentos.</td>
+              <td><strong>Morrem na homologação.</strong> Bancos de preços nacionais ignoram logística do Piauí (fornecedores do Sul recusam carona no interior do PI).</td>
             </tr>
             <tr>
-              <td><strong>Bancos de Preços</strong></td>
-              <td>Banco de Preços (NP), Fonte de Preços, Painel de Preços</td>
-              <td>Busca de preços públicos e relatórios de cotação.</td>
-              <td>Ferramentas isoladas: o servidor baixa PDF e redigita tudo no Word, mantendo risco de erro e divergência.</td>
+              <td><strong>Contratos &amp; Obras</strong></td>
+              <td>Contratos.gov.br (federal), GC² (Verne), Softplan Obras.gov, EVOP, OrçaFascio</td>
+              <td>Manual ou planilhas Excel (Contratos.gov puxa só do Compras.gov).</td>
+              <td>Contratos.gov é federal/burocrático sem TCE/Obras/DOM; softwares de obras são caros (capitais/estados) e desconectados dos contratos gerais e fornecedores.</td>
             </tr>
             <tr>
-              <td><strong>Geradores de ETP/TR com IA</strong></td>
-              <td>Startups emergentes de IA pública</td>
-              <td>Redação rápida de rascunhos de ETP e TR via prompts.</td>
-              <td>Geram <strong>texto solto desestruturado</strong>. Não validam segregação, não tramitam o processo e não alimentam o contrato.</td>
+              <td><strong>Diários Coletivos (PI)</strong></td>
+              <td>Diário dos Municípios, Diário das Prefeituras, DOEMPI</td>
+              <td>Envio manual de matérias em texto/PDF.</td>
+              <td>Cobram <strong>~R$ 4 mil–6,5 mil/mês</strong> apenas para publicar, sem nenhuma inteligência contratual ou controle de prazos (nossa alavanca na Fase 2).</td>
             </tr>
           </tbody>
         </table>
       </div>
 
       <div class="callout callout-emerald">
-        <strong>Nosso "Oceano Azul":</strong> Unir <strong>Dados Estruturados (Single Source of Truth)</strong> + <strong>IA Generativa Vinculada</strong> + <strong>Motor Preventivo MMAC (664 regras)</strong> do planejamento à liquidação — convivendo pacificamente com o ERP contábil atual da prefeitura.
+        <strong>Nosso "Oceano Azul":</strong> Nenhum player no Piauí unifica <strong>Importação Automática (PNCP + TCE-PI + OCR/Excel)</strong> + <strong>Execução/Saldo/Conferência</strong> + <strong>Portal do Fornecedor</strong> + <strong>Obras Públicas no Plano Essencial</strong> + <strong>Preços &amp; Caronas regionalizados no PI</strong> — sem exigir troca do ERP contábil.
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 5: ARQUITETURA FUNCIONAL (DIAGRAMA) -->
-  <section class="slide" data-title="4. Arquitetura Funcional da Plataforma">
+  <!-- SLIDE 5: ARQUITETURA FUNCIONAL -->
+  <section class="slide" data-title="4. Arquitetura Funcional (6 Módulos + Core)">
     <div class="slide-header">
       <div>
         <div class="eyebrow">02 • Arquitetura de Produto</div>
-        <h2>Arquitetura Funcional em 3 Camadas + Ecossistema Externo</h2>
-        <p class="subtitle">Separação clara entre Núcleo Transversal (infraestrutura compartilhada), 8 Módulos de Negócio e Motor Preventivo Contínuo.</p>
+        <h2>Arquitetura Modular em 3 Camadas + Ecossistema Externo</h2>
+        <p class="subtitle">Núcleo Transversal Enxuto (Camada 0) + 6 Módulos de Negócio na Fase 1 (com Obras no Essencial) + DOM Próprio (`M5 Plus`) na Fase 2.</p>
       </div>
-      <span class="slide-tag">Diagrama Estrutural</span>
+      <span class="slide-tag">Mapa Estrutural</span>
     </div>
 
     <div class="content" style="gap:11px;">
       <!-- Camada Externa -->
       <div class="arch-layer" style="border-color: rgba(6, 182, 212, 0.35);">
         <div class="arch-layer-title" style="color:#67E8F9;">
-          <span>CAMADA EXTERNA — HUB DE INTEGRAÇÕES GOVERNAMENTAIS</span>
-          <span>APIs Oficiais &amp; Conectores Padronizados</span>
+          <span>CAMADA EXTERNA — FONTES OFICIAIS &amp; CONVIVÊNCIA ERP</span>
+          <span>APIs Públicas, Credenciamento PNCP &amp; Ponte Leve</span>
         </div>
         <div class="arch-nodes grid-5">
-          <div class="arch-node"><strong>PNCP (API Oficial)</strong><span>PCA, Editais, ARPs e Contratos</span></div>
-          <div class="arch-node"><strong>Portais de Disputa</strong><span>Compras.gov, BLL, BNC, PCP</span></div>
-          <div class="arch-node"><strong>ERP Contábil Municipal</strong><span>Dotação, Empenho, Pagamento</span></div>
-          <div class="arch-node"><strong>TCEs / DOU / Transferegov</strong><span>Remessas &amp; Convênios Fonte 700</span></div>
-          <div class="arch-node"><strong>Bases Públicas</strong><span>Receita, Certidões, CEIS/CNEP</span></div>
+          <div class="arch-node"><strong>PNCP (Leitura + Escrita)</strong><span>Contratos, Compras/Itens, Atas e Publicação Art. 94</span></div>
+          <div class="arch-node"><strong>TCE-PI (Somente Leitura)</strong><span>Contratos Web, Licitações Web e Painel de Preços</span></div>
+          <div class="arch-node"><strong>SINAPI-PI / SICRO</strong><span>Tabelas mensais Caixa/DNIT (deson. e não deson.)</span></div>
+          <div class="arch-node"><strong>Certidões &amp; Sanções</strong><span>RFB, FGTS, CNDT, CEIS/CNEP e XML NF-e</span></div>
+          <div class="arch-node"><strong>ERP Contábil &amp; Caixa</strong><span>Ponte leve NE/Pagamento e Dossiês Convênios</span></div>
         </div>
       </div>
 
       <!-- Camada 1: Módulos de Negócio -->
       <div class="arch-layer" style="border-color: rgba(59, 130, 246, 0.45);">
         <div class="arch-layer-title" style="color:#93C5FD;">
-          <span>CAMADA 1 — MÓDULOS DE NEGÓCIO (EXPERIÊNCIA OPERACIONAL)</span>
-          <span>8 Módulos Transacionais/Verticais + 1 Módulo de Governança Contínua</span>
+          <span>CAMADA 1 — 6 MÓDULOS DE NEGÓCIO (FASE 1) + DOM PRÓPRIO (FASE 2)</span>
+          <span>IA Aplicada em Leitura Documental (M1) &amp; Busca Semântica (M6) • Sem Protocolo Geral</span>
         </div>
-        <div class="arch-nodes" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
-          <div class="arch-node" style="border-left:3px solid #3B82F6;"><strong>M1 • GovFlow</strong><span>Protocolo, Processos Internos &amp; Tramitação</span></div>
-          <div class="arch-node" style="border-left:3px solid #3B82F6;"><strong>M2 • GovPlan</strong><span>PCA, DFD, ETP, Riscos, TR &amp; IA Documental</span></div>
-          <div class="arch-node" style="border-left:3px solid #3B82F6;"><strong>M3 • GovPrice</strong><span>Pesquisa PNCP, Cotações &amp; Estatística</span></div>
-          <div class="arch-node" style="border-left:3px solid #3B82F6;"><strong>M4 • GovLicita</strong><span>Minutas, Jurídico, Diretas, Disputa &amp; SRP</span></div>
-          <div class="arch-node" style="border-left:3px solid #10B981;"><strong>M5 • GovContratos</strong><span>Saldos, OF/OS, Recebimento, Aditivos &amp; Fiscal</span></div>
-          <div class="arch-node" style="border-left:3px solid #10B981;"><strong>M6 • GovFornecedor</strong><span>Portal Externo, NF-e, Certidões &amp; Liquidação</span></div>
-          <div class="arch-node" style="border-left:3px solid #F59E0B; background: rgba(180, 83, 9, 0.18);"><strong>M7 • GovGuard (MMAC)</strong><span>664 Regras, Compliance Gates &amp; IA Cruzada</span></div>
-          <div class="arch-node" style="border-left:3px solid #8B5CF6;"><strong>M8 • GovPub</strong><span>PNCP, Portal Transparência &amp; Diário Oficial</span></div>
-          <div class="arch-node" style="border-left:3px solid #06B6D4; background: rgba(6, 182, 212, 0.12);"><strong>M9 • GovObras (Engenharia)</strong><span>SINAPI/BDI, Diário, Vistoria GPS, Medições &amp; Mapa</span></div>
+        <div class="arch-nodes grid-3">
+          <div class="arch-node" style="border-left:3px solid #3B82F6;">
+            <strong>M1 • Ingestão Inteligente com IA <span style="display:inline; color:#60A5FA;">(Fase 1)</span></strong>
+            <span>PNCP + TCE-PI (leitura) + IA extratora de PDFs/NEs (zero digitação) + .xlsx Obras + Saneamento 3 passos</span>
+          </div>
+          <div class="arch-node" style="border-left:3px solid #10B981;">
+            <strong>M2 • Execução, Saldo &amp; Conferência <span style="display:inline; color:#34D399;">(Core • Fase 1)</span></strong>
+            <span>Contratos, ARPs próprias, Art. 95, Cotas, OF/OS, Aditivos 25/50%, XML NF-e, Certidões e Art. 141</span>
+          </div>
+          <div class="arch-node" style="border-left:3px solid #10B981;">
+            <strong>M3 • Portal do Fornecedor <span style="display:inline; color:#34D399;">(Fase 1)</span></strong>
+            <span>CNPJ + Preposto Art. 118, Aceite OF/OS, Envio NF-e/Medições, Fila Cronológica e Aceite de Carona</span>
+          </div>
+          <div class="arch-node" style="border-left:3px solid #06B6D4; background: rgba(6, 182, 212, 0.12);">
+            <strong>M4 • Obras Públicas <span style="display:inline; color:#22D3EE;">(Plano Essencial • Fase 1)</span></strong>
+            <span>SINAPI-PI/BDI, Trava Jogo de Planilha, Medições, Curva S, RDO Mobile Offline GPS, Convênios e Mapa Público</span>
+          </div>
+          <div class="arch-node" style="border-left:3px solid #8B5CF6;">
+            <strong>M5 • Publicação &amp; Transparência <span style="display:inline; color:#C4B5FD;">(Fase 1 + M5 Plus Fase 2)</span></strong>
+            <span>PNCP Escrita • Assistente TCE-PI (IN 02/26) • Extratos DOM-PI • Portal LGPD • <em>Fase 2: DOM Próprio ICP-Brasil</em></span>
+          </div>
+          <div class="arch-node" style="border-left:3px solid #F59E0B; background: rgba(180, 83, 9, 0.16);">
+            <strong>M6 • Preços &amp; Atas (Carona) <span style="display:inline; color:#FCD34D;">(Fase 1 • Dual)</span></strong>
+            <span>Busca de Preços (PNCP + TCE-PI + SINAPI-PI) + Radar de Atas para Adesão (Lei 14.770/23) + Ofícios de Anuência</span>
+          </div>
         </div>
       </div>
 
       <!-- Camada 0: Platform Core -->
       <div class="arch-layer" style="border-color: rgba(16, 185, 129, 0.40); background: rgba(6, 78, 59, 0.14);">
         <div class="arch-layer-title" style="color:#6EE7B7;">
-          <span>CAMADA 0 — PLATFORM CORE (SERVIÇOS TRANSVERSAIS — NÃO VENDIDOS SEPARADAMENTE)</span>
-          <span>Infraestrutura Única Compartilhada</span>
+          <span>CAMADA 0 — PLATFORM CORE ENXUTO (SERVIÇOS TRANSVERSAIS — NÃO VENDIDOS SEPARADAMENTE)</span>
+          <span>5 Pilares Compartilhados por 100% dos Planos</span>
         </div>
-        <div class="arch-nodes" style="grid-template-columns: repeat(6, minmax(0, 1fr));">
-          <div class="arch-node"><strong>RBAC &amp; Portarias</strong><span>Segregação nativa</span></div>
-          <div class="arch-node"><strong>GED &amp; Assinatura</strong><span>Gov.br / ICP / PDF-A</span></div>
-          <div class="arch-node"><strong>Dados Mestres</strong><span>SSOT &amp; Extenso auto</span></div>
-          <div class="arch-node"><strong>IA Institucional</strong><span>RAG Lei 14.133/AGU</span></div>
-          <div class="arch-node"><strong>Motor de Fluxos</strong><span>SLAs &amp; Alertas</span></div>
-          <div class="arch-node"><strong>Auditoria &amp; LGPD</strong><span>Hash SHA-256 &amp; Logs</span></div>
+        <div class="arch-nodes grid-5">
+          <div class="arch-node"><strong>SSOT &amp; Matemática</strong><span>Dados mestres + precisão exata</span></div>
+          <div class="arch-node"><strong>RBAC &amp; Portarias</strong><span>Segregação Art. 7º, §1º</span></div>
+          <div class="arch-node"><strong>Autenticidade</strong><span>Assinatura interna, PDF/A, SHA-256</span></div>
+          <div class="arch-node"><strong>Alertas &amp; Eventos</strong><span>WhatsApp/E-mail + prazos legais</span></div>
+          <div class="arch-node"><strong>Auditoria &amp; LGPD</strong><span>Trilha WORM + tarjamento público</span></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 6: CAMADA 0 PLATFORM CORE -->
-  <section class="slide" data-title="5. Núcleo Transversal (Platform Core)">
+  <!-- SLIDE 6: PLATFORM CORE & CAMADA ÚNICA DE COLETA -->
+  <section class="slide" data-title="5. Platform Core & Camada Única de Dados">
     <div class="slide-header">
       <div>
-        <div class="eyebrow">02 • Arquitetura de Produto</div>
-        <h2>Platform Core: Serviços Transversais da Plataforma</h2>
-        <p class="subtitle">Recursos estruturantes presentes em 100% dos planos — nunca comercializados como módulos isolados para evitar fragmentação.</p>
+        <div class="eyebrow">02 • Fundações Técnicas</div>
+        <h2>Platform Core Enxuto &amp; Sinergia de Dados Externos</h2>
+        <p class="subtitle">Sem carregar o peso de um sistema de protocolo geral nem de IA geradora de texto — toda a engenharia foca em dados estruturados confiáveis.</p>
       </div>
-      <span class="slide-tag">Camada 0</span>
+      <span class="slide-tag">Camada 0 + Coleta</span>
     </div>
 
     <div class="content">
-      <div class="grid grid-3">
+      <div class="grid grid-5">
         <div class="card">
-          <span class="badge badge-blue">PILAR 01</span>
-          <h3>Identidade, Portarias &amp; Segregação</h3>
-          <p>Controle de acesso por secretaria e papel, cadastro de <strong>Portarias de Designação</strong> com alerta de validade e travas automáticas que impedem conflito de função (art. 7º, §1º).</p>
+          <span class="badge badge-emerald">CORE 01</span>
+          <h3>SSOT &amp; Precisão</h3>
+          <p>Cadastro único de itens, fornecedores, secretarias/cotas e fontes/convênios. Motor matemático exato sem erro de centavos em medições.</p>
         </div>
         <div class="card">
-          <span class="badge badge-cyan">PILAR 02</span>
-          <h3>GED, PDF/A &amp; Assinatura Nativa</h3>
-          <p>Repositório imutável com numeração sequencial de folhas, carimbo de tempo, hash criptográfico SHA-256 e assinatura eletrônica integrada (Gov.br, ICP-Brasil e avançada).</p>
+          <span class="badge badge-blue">CORE 02</span>
+          <h3>Portarias &amp; RBAC</h3>
+          <p>Multi-tenant municipal com cadastro de portarias de fiscais/gestores, vigência e bloqueio nativo de funções conflitantes (Art. 7º, §1º).</p>
         </div>
         <div class="card">
-          <span class="badge badge-emerald">PILAR 03</span>
-          <h3>Núcleo de Dados Mestres (SSOT)</h3>
-          <p>Cadastro único de itens (CATMAT/CATSER), unidades orçamentárias, dotações, convênios e fornecedores. Motor matemático que calcula somas e <strong>valor por extenso automaticamente</strong>.</p>
+          <span class="badge badge-cyan">CORE 03</span>
+          <h3>Autenticidade</h3>
+          <p>Assinatura eletrônica para atos internos (OF/OS, atestos, RDO, medições), guarda de contratos assinados (ICP/Gov.br), PDF/A e SHA-256.</p>
         </div>
         <div class="card">
-          <span class="badge badge-violet">PILAR 04</span>
-          <h3>Motor de IA Estruturada</h3>
-          <p>RAG atualizado com Lei 14.133/21, minutas AGU e decretos locais. A IA gera textos técnicos sempre <strong>vinculados às variáveis estruturadas</strong> do processo — nunca texto solto.</p>
+          <span class="badge badge-amber">CORE 04</span>
+          <h3>Alertas Acionáveis</h3>
+          <p>Barramento de eventos e régua automática (vigência 90/60/30d, prazos Art. 94 PNCP e IN 02/2026) com links diretos via WhatsApp/E-mail.</p>
         </div>
         <div class="card">
-          <span class="badge badge-amber">PILAR 05</span>
-          <h3>Orquestrador de Fluxos &amp; SLAs</h3>
-          <p>Engine de tramitação leve, controle de cronologia estrita de atos (impede datas invertidas) e régua de alertas por e-mail institucional, portal e WhatsApp.</p>
+          <span class="badge badge-rose">CORE 05</span>
+          <h3>WORM &amp; LGPD</h3>
+          <p>Trilha forense imutável de toda operação + tarjamento automático de dados pessoais sensíveis antes da exposição pública.</p>
         </div>
-        <div class="card">
-          <span class="badge badge-rose">PILAR 06</span>
-          <h3>Trilha Imutável &amp; LGPD</h3>
-          <p>Log forense de quem criou, editou ou assinou cada campo (fim das anomalias de metadados de arquivos Word) + tarjamento automático de dados pessoais antes da publicação.</p>
+      </div>
+
+      <div class="card card-highlight">
+        <span class="badge badge-cyan">SINERGIA TÉCNICA DA FASE 1 • CAMADA ÚNICA DE COLETA &amp; INDEXAÇÃO</span>
+        <h3>Um Único Pipeline Externo Alimentando 3 Módulos Simultaneamente</h3>
+        <div class="grid grid-3" style="margin-top:6px;">
+          <div class="arch-node">
+            <strong>Fontes Coletadas (1× só)</strong>
+            <span>• API Pública PNCP (Contratos, Compras/Itens, Atas)<br>• TCE-PI Leitura (Licitações/Contratos/Preços)<br>• Tabelas mensais SINAPI-PI (Caixa) &amp; SICRO (DNIT)</span>
+          </div>
+          <div class="arch-node">
+            <strong>Normalização &amp; Busca Híbrida</strong>
+            <span>• Padronização de unidades (UN/CX/M²/KM)<br>• Indexação texto + semântica (resolve nomes sujos)<br>• Validação aritmética e expurgo estatístico de outliers</span>
+          </div>
+          <div class="arch-node">
+            <strong>3 Consumidores na Fase 1</strong>
+            <span>• <strong>M1 Ingestão:</strong> onboarding automático do município<br>• <strong>M4 Obras:</strong> base SINAPI-PI para planilhas e aditivos<br>• <strong>M6 Preços &amp; Atas:</strong> busca de preços e caronas PI/NE</span>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 7: DETALHAMENTO M1 A M4 -->
-  <section class="slide" data-title="6. Módulos M1 a M4 (Pré-Contratação)">
+  <!-- SLIDE 7: M1 INGESTÃO & M2 EXECUÇÃO/SALDO/CONFERÊNCIA -->
+  <section class="slide" data-title="6. M1 Ingestão & M2 Execução, Saldo e Conferência">
     <div class="slide-header">
       <div>
-        <div class="eyebrow">03 • Detalhamento Funcional</div>
-        <h2>Módulos M1 a M4: Da Demanda à Homologação</h2>
-        <p class="subtitle">Operações concretas, automações e IA aplicada na fase interna e de seleção do fornecedor.</p>
+        <div class="eyebrow">03 • Módulos do Core (Fase 1)</div>
+        <h2>M1 Ingestão Inteligente &amp; M2 Execução, Saldo e Conferência</h2>
+        <p class="subtitle">Onboarding sem digitação manual resolvendo o "buraco dos itens" do PNCP + controle rigoroso do saldo ao pagamento.</p>
       </div>
-      <span class="slide-tag">Pré-Contratação</span>
-    </div>
-
-    <div class="content">
-      <div class="grid grid-2">
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <h3>M1 • GovFlow (Protocolo &amp; Tramitação)</h3>
-            <span class="badge badge-blue">Independente</span>
-          </div>
-          <p><strong>Público:</strong> Todas as secretarias, Protocolo, Gabinete e Finanças.</p>
-          <ul>
-            <li>Protocolo único sequencial, mesa de tramitação e despachos assinados digitalmente.</li>
-            <li>Ordenação cronológica travada e geração automática de autos em PDF/A com QR Code.</li>
-            <li><strong>IA:</strong> Resumo executivo de processos longos para decisão rápida do Prefeito + OCR.</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <h3>M2 • GovPlan (Planejamento &amp; IA)</h3>
-            <span class="badge badge-cyan">Core Compras</span>
-          </div>
-          <p><strong>Público:</strong> Secretarias requisitantes, Equipe de Planejamento, Convênios.</p>
-          <ul>
-            <li>PCA, DFD, ETP, Mapa de Riscos (com responsáveis obrigatórios) e TR/PB guiados.</li>
-            <li>Memória de cálculo de quantitativos, radar de fracionamento e Modo Convênio (Fonte 700).</li>
-            <li><strong>IA:</strong> Redação assistida de ETP/TR + detector automático de marca/direcionamento.</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <h3>M3 • GovPrice (Pesquisa de Preços)</h3>
-            <span class="badge badge-emerald">Alta Autonomia</span>
-          </div>
-          <p><strong>Público:</strong> Setor de Compras/Cotações e Equipe de Planejamento.</p>
-          <ul>
-            <li>Busca integrada no PNCP, Painel de Preços e contratos similares com <em>snapshot</em> probatório.</li>
-            <li>Disparo rastreado a fornecedores com data/hora, CNPJ e justificativa da IN 65/2021.</li>
-            <li><strong>IA &amp; Estatística:</strong> Matching semântico de itens, expurgo de <em>outliers</em> e mapa comparativo.</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <h3>M4 • GovLicita (Licitações, Diretas &amp; SRP)</h3>
-            <span class="badge badge-blue">Core Compras</span>
-          </div>
-          <p><strong>Público:</strong> Agente de Contratação, Pregoeiro, Procuradoria e Prefeito.</p>
-          <ul>
-            <li>Gerador dinâmico de Edital/Contrato (bloqueia PDF se houver campo vazio ou <code>xxxx</code>).</li>
-            <li>Motor automático ME/EPP (LC 123/2006), Dispensas/Inexigibilidades e Gestão de ARPs/Caronas.</li>
-            <li><strong>IA &amp; Integração:</strong> Parecer jurídico assistido sem "copia e cola" + conectores de portais de disputa.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SLIDE 8: DETALHAMENTO M5 A M8 -->
-  <section class="slide" data-title="7. Módulos M5 a M8 (Execução, Controle & Publicidade)">
-    <div class="slide-header">
-      <div>
-        <div class="eyebrow">03 • Detalhamento Funcional</div>
-        <h2>Módulos M5 a M8: Execução, Fornecedores, Controle &amp; Publicidade</h2>
-        <p class="subtitle">Fechamento do ciclo Procurement-to-Pay público com auditoria preventiva embarcada e transparência oficial.</p>
-      </div>
-      <span class="slide-tag">Execução &amp; Governança</span>
+      <span class="slide-tag">Coração Operacional</span>
     </div>
 
     <div class="content">
       <div class="grid grid-2">
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <h3>M5 • GovContratos (Execução &amp; Fiscalização)</h3>
-            <span class="badge badge-emerald">Alta Autonomia</span>
-          </div>
-          <p><strong>Público:</strong> Gestores e Fiscais de Contrato, Almoxarifado e Secretarias.</p>
-          <ul>
-            <li>Saldos quantitativos/financeiros por item, secretaria e dotação + alertas de vigência (120/90/60/30d).</li>
-            <li>Emissão de OF/OS, Termos de Recebimento (Provisório/Definitivo), medições e livro de ocorrências.</li>
-            <li><strong>Automação/IA:</strong> Limites legais de aditivos (25%/50%), reajuste IPCA e previsão de esgotamento de saldo.</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <h3>M6 • GovFornecedor (Portal &amp; Liquidação)</h3>
-            <span class="badge badge-cyan">Add-on de M3/M5</span>
-          </div>
-          <p><strong>Público:</strong> Empresas fornecedoras (acesso gratuito) + Compras/Financeiro.</p>
-          <ul>
-            <li>Resposta estruturada a cotações, aceite formal de OF/OS e comunicação oficial rastreada.</li>
-            <li>Upload de XML/PDF da NF-e + certidões negativas para solicitação digital de liquidação.</li>
-            <li><strong>Automação:</strong> Conferência automática XML × OF, validação de certidões e fila cronológica (art. 141).</li>
-          </ul>
-        </div>
-
-        <div class="card card-amber">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <h3>M7 • GovGuard (Motor Preventivo MMAC)</h3>
-            <span class="badge badge-amber">Diferencial Moat</span>
-          </div>
-          <p><strong>Público:</strong> Controladoria Interna, Procuradoria Jurídica e Prefeito.</p>
-          <ul>
-            <li><strong>664 regras parametrizáveis</strong> (48 grupos MMAC) rodando como <em>Compliance Gates</em> pré-publicação.</li>
-            <li>Auditoria cruzada por IA (DFD × ETP × Riscos × TR × Edital × Contrato) + análise de vínculos/conluio.</li>
-            <li><strong>Entrega:</strong> Painel de Score de Risco, plano saneador automático e dossiê "Botão TCE/TCU".</li>
-          </ul>
-        </div>
-
-        <div class="card card-violet">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <h3>M8 • GovPub (PNCP, Transparência &amp; DOM)</h3>
-            <span class="badge badge-violet">DOM Independente</span>
-          </div>
-          <p><strong>Público:</strong> Licitações, Gabinete, Comunicação e Ouvidoria.</p>
-          <ul>
-            <li>Publicação em 1 clique no PNCP (art. 94) com retorno automático de protocolo e link nos autos.</li>
-            <li><strong>Diário Oficial Municipal (DOM)</strong> próprio com diagramação automática e assinatura ICP-Brasil.</li>
-            <li><strong>Automação:</strong> Remessas TCE, extratos para DOU e Portal da Transparência com tarjamento LGPD.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SLIDE 8B: MÓDULO M9 GOVOBRAS -->
-  <section class="slide" data-title="8. Módulo M9 • GovObras (Engenharia & Fiscalização)">
-    <div class="slide-header">
-      <div>
-        <div class="eyebrow">03 • Vertical Estratégica de Engenharia</div>
-        <h2>M9 • GovObras: Engenharia, Medições &amp; Fiscalização de Obras</h2>
-        <p class="subtitle">Resolve a dor crônica de engenheiros fiscais e secretarias de infraestrutura: documentação dispersa, medições em Excel, fotos no WhatsApp e glosas em convênios.</p>
-      </div>
-      <span class="slide-tag">Vertical de Alto Ticket</span>
-    </div>
-
-    <div class="content">
-      <div class="grid grid-3">
         <div class="card card-highlight">
-          <span class="badge badge-cyan">PRÉ-OBRA &amp; PASTA TÉCNICA</span>
-          <h3>Orçamento &amp; Documentação</h3>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3>M1 • Ingestão Inteligente com IA (Zero Digitação)</h3>
+            <span class="badge badge-blue">Diferencial PI • 10 min</span>
+          </div>
+          <p><strong>Grande diferencial em municípios com pouca maturidade digital:</strong> em vez de o servidor enviar um PDF e digitar item por item, a <strong>IA lê e preenche tudo automaticamente</strong>. Pipeline em 3 camadas:</p>
           <ul>
-            <li>Repositório único por obra: Projeto Básico/Executivo, Memorial, <strong>ART/RRT</strong>, Licenças Ambientais e Titularidade.</li>
-            <li>Planilha orçamentária estruturada em <strong>SINAPI / SICRO / ORSE</strong>, cálculo de <strong>BDI</strong> e Curva ABC.</li>
-            <li>Ordem de Serviço (OS) condicionada à entrega de ART de execução e garantia.</li>
+            <li><strong>Camada 1 (PNCP Contratos + TCE-PI Leitura):</strong> puxa automaticamente capa do contrato, CNPJ, vigência, valor global e PDFs anexados.</li>
+            <li><strong>Camada 2 (PNCP Compras/Resultados):</strong> cruza a contratação de origem pelo CNPJ vencedor para pré-popular os itens homologados.</li>
+            <li><strong>Camada 3 (IA de Extração Documental / OCR + .xlsx Obras):</strong> o servidor apenas envia o PDF de contratos em andamento, aditivos ou Notas de Empenho e a <strong>IA extrai partes, datas, itens, quantidades e valores unitários</strong> (e importa <code>.xlsx</code> em obras).</li>
+            <li><strong>Trava Obrigatória:</strong> checagem matemática (<code>Σ qtd × unitário = valor global</code>) + <strong>Esteira de Saneamento em 3 passos</strong> (revisar itens, vigência e fiscal) antes de ativar o saldo.</li>
           </ul>
         </div>
 
         <div class="card card-emerald">
-          <span class="badge badge-emerald">CAMPO &amp; MEDIÇÕES</span>
-          <h3>Fiscalização &amp; Boletim de Medição</h3>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3>M2 • Execução, Saldo &amp; Conferência</h3>
+            <span class="badge badge-emerald">Core Obrigatório</span>
+          </div>
+          <p><strong>Escopo completo de instrumentos:</strong> Contratos, <strong>ARPs próprias</strong> do município e instrumentos substitutivos (<strong>Art. 95 — NE/OF</strong>).</p>
           <ul>
-            <li><strong>Diário de Obras Digital:</strong> clima, efetivo, equipamentos, frentes e ocorrências.</li>
-            <li><strong>Vistoria Mobile (Offline):</strong> relatório fotográfico com <strong>GPS + carimbo de data/hora imutável</strong>.</li>
-            <li><strong>Boletim de Medição (BM):</strong> construtora envia pré-medição via M6 e fiscal valida item a item contra a Curva S.</li>
-          </ul>
-        </div>
-
-        <div class="card card-amber">
-          <span class="badge badge-amber">CONTROLE, CONVÊNIOS &amp; MAPA</span>
-          <h3>Blindagem &amp; Transparência</h3>
-          <ul>
-            <li><strong>Aditivos (25%/50%):</strong> trava contra <em>Jogo de Planilha</em> preservando o desconto global (Grupo 35 MMAC).</li>
-            <li><strong>Prestação de Contas:</strong> dossiê no padrão Caixa/FNDE/Transferegov/TCE + alerta de obra paralisada (art. 115, §5º).</li>
-            <li><strong>As-Built, Garantia 5 anos &amp; Mapa Público:</strong> vitrine georreferenciada de obras no site da prefeitura.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="callout callout-emerald">
-        <strong>Impacto Comercial &amp; Político:</strong> Obra parada ou glosada pela Caixa/TCE é o maior pesadelo de qualquer Prefeito. O <strong>GovObras</strong> organiza a rotina do engenheiro, acelera a liberação de recursos de convênios e entrega um <strong>Mapa Público de Obras</strong> de altíssimo valor político — podendo ser vendido acoplado ou como <em>Add-on</em> autônomo na Secretaria de Obras.
-      </div>
-    </div>
-  </section>
-
-  <!-- SLIDE 9: FLUXO PONTA A PONTA E EVENTOS -->
-  <section class="slide" data-title="9. Fluxo Ponta a Ponta & Eventos">
-    <div class="slide-header">
-      <div>
-        <div class="eyebrow">04 • Comunicação entre Módulos</div>
-        <h2>Fluxo Operacional Integrado e Arquitetura por Eventos</h2>
-        <p class="subtitle">Regra de ouro: cada dado é inserido uma única vez no SSOT e propagado por eventos — eliminando redigitação e divergências.</p>
-      </div>
-      <span class="slide-tag">Integração Nativa</span>
-    </div>
-
-    <div class="content">
-      <!-- Pipeline Row 1 -->
-      <div class="flow-row">
-        <div class="flow-step">
-          <div class="flow-num">Etapa 01 • M1+M2</div>
-          <h4>Demanda (DFD)</h4>
-          <p>Secretaria seleciona itens e abre processo único.</p>
-        </div>
-        <div class="flow-step">
-          <div class="flow-num">Etapa 02 • M2</div>
-          <h4>ETP &amp; Riscos</h4>
-          <p>Memória de cálculo, sustentabilidade e responsáveis.</p>
-        </div>
-        <div class="flow-step">
-          <div class="flow-num">Etapa 03 • M3+M6</div>
-          <h4>Cotação Lastreada</h4>
-          <p>PNCP + fornecedores + expurgo de outliers.</p>
-        </div>
-        <div class="flow-step">
-          <div class="flow-num">Etapa 04 • M1/ERP</div>
-          <h4>Dotação &amp; TR</h4>
-          <p>Finanças informa dotação/convênio e aprova TR.</p>
-        </div>
-        <div class="flow-step gate">
-          <div class="flow-num" style="color:#FCD34D;">GATE • M7 MMAC</div>
-          <h4>Auditoria Preventiva</h4>
-          <p>Checa segregação, prazos, ME/EPP e cruzamento.</p>
-        </div>
-        <div class="flow-step">
-          <div class="flow-num">Etapa 05 • M4+M8</div>
-          <h4>Edital, Jurídico &amp; PNCP</h4>
-          <p>Minuta sem lacunas, parecer, publicação e disputa.</p>
-        </div>
-      </div>
-
-      <!-- Pipeline Row 2 -->
-      <div class="grid grid-12">
-        <div class="span-12 table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Evento de Domínio</th>
-                <th>Origem → Destino</th>
-                <th>Automação Disparada (Sem Retrabalho)</th>
-                <th>Erro Clássico Eliminado</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><code>cotacao.concluida</code></td>
-                <td><strong>M3 → M2 / M1</strong></td>
-                <td>Atualiza valor estimado no ETP/TR, gera grafia por extenso automática e pede dotação a Finanças.</td>
-                <td>Valor por extenso errado e preço sem evidência.</td>
-              </tr>
-              <tr>
-                <td><code>dotacao.informada</code></td>
-                <td><strong>M1/ERP → M2 / M4</strong></td>
-                <td>Preenche cláusula orçamentária no TR, Edital e Minuta de Contrato; ativa Modo Convênio se Fonte 700.</td>
-                <td>Contrato com dotação de outra secretaria.</td>
-              </tr>
-              <tr>
-                <td><code>tr.aprovado</code></td>
-                <td><strong>M2 → M7 → M4</strong></td>
-                <td>Executa Compliance Gate MMAC; se aprovado, monta Minuta de Edital herdando prazos, amostras e ME/EPP.</td>
-                <td>Divergência de prazo (30d vs 5d) e campos <code>xxxx</code>.</td>
-              </tr>
-              <tr>
-                <td><code>certame.homologado</code></td>
-                <td><strong>M4 → M5 / M8</strong></td>
-                <td>Cria Contrato/ARP com saldos por item/secretaria e dispara publicação obrigatória no PNCP/DOM.</td>
-                <td>Eficácia atrasada e controle manual de saldos.</td>
-              </tr>
-              <tr>
-                <td><code>nf.protocolada</code></td>
-                <td><strong>M6 → M5 → ERP</strong></td>
-                <td>Confere XML × OF, valida certidões, aciona atesto do Fiscal e registra posição na ordem cronológica.</td>
-                <td>Pagamento sem atesto ou fora da fila cronológica.</td>
-              </tr>
-              <tr>
-                <td><code>medicao.aprovada</code></td>
-                <td><strong>M9 → M6 / M8 / ERP</strong></td>
-                <td>Atualiza Curva S e saldo da obra, libera faturamento no M6, publica avanço + fotos GPS no Mapa (M8) e envia atesto ao ERP.</td>
-                <td>Medição sem lastro, jogo de planilha e glosa de convênio.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SLIDE 10: BAIXO ACOPLAMENTO E RASTREABILIDADE -->
-  <section class="slide" data-title="10. Baixo Acoplamento & Rastreabilidade">
-    <div class="slide-header">
-      <div>
-        <div class="eyebrow">04 • Engenharia de Ecossistema</div>
-        <h2>Integração Forte Sem Dependência Excessiva</h2>
-        <p class="subtitle">Como garantir que o cliente que começa pequeno tenha experiência impecável — e evolua sem migração dolorosa.</p>
-      </div>
-      <span class="slide-tag">Design Modular</span>
-    </div>
-
-    <div class="content">
-      <div class="grid grid-3">
-        <div class="card card-highlight">
-          <span class="badge badge-blue">MODO INTEGRADO (NATIVO)</span>
-          <h3>Fluxo Contínuo via SSOT</h3>
-          <p>Quando o município opera a suíte completa, os módulos trocam eventos nativamente sobre a mesma base de dados mestres. Zero exportação manual, zero duplicação de cadastro.</p>
-        </div>
-        <div class="card card-emerald">
-          <span class="badge badge-emerald">MODO AUTÔNOMO (STAND-ALONE)</span>
-          <h3>Portas de Entrada Externas</h3>
-          <ul>
-            <li><strong>GovContratos:</strong> importa contratos vigentes via planilha ou sincronização direta do PNCP.</li>
-            <li><strong>GovPrice:</strong> aceita lista de itens via Excel e exporta dossiê completo para ERPs legados.</li>
-            <li><strong>GovPub (DOM):</strong> publica matérias de qualquer secretaria sem depender do módulo de licitações.</li>
-          </ul>
-        </div>
-        <div class="card card-violet">
-          <span class="badge badge-violet">RASTREABILIDADE FORENSE</span>
-          <h3>Integridade Probatória Total</h3>
-          <ul>
-            <li>Cada documento (gerado ou importado) recebe <strong>ID Imutável + Hash SHA-256 + Carimbo de Tempo</strong>.</li>
-            <li>Linha do tempo cronológica impede retroagir datas sem despacho formal registrado.</li>
-            <li>Permite auditar processos completos mesmo em arquiteturas híbridas com ERP legado.</li>
+            <li><strong>Módulo de Saldo Vivo:</strong> saldo global, por item e <strong>cotas por secretaria</strong> (impede a Saúde de gastar saldo da Educação) + <strong>OF/OS</strong> com pré-baixa/reserva de saldo.</li>
+            <li><strong>Aditivos vs. Apostilamentos:</strong> trava automática dos limites <strong>25% / 50% (Art. 125) sem compensação</strong> (TCU), radar de vigência (90/60/30d), reajustes por índice e garantias.</li>
+            <li><strong>Conferência &amp; Liquidação:</strong> leitura de <strong>XML NF-e/NFS-e</strong> × OF/Contrato, Recebimento Provisório/Definitivo (<strong>Art. 140</strong>), certidões automáticas (RFB/FGTS/CNDT/CEIS) e ocorrências/glosas.</li>
+            <li><strong>Ponte Leve ERP &amp; Fechamento:</strong> importação de Empenho/Pagamento, <strong>Ordem Cronológica (Art. 141)</strong> e <strong>Relatório Final (Art. 174)</strong>.</li>
           </ul>
         </div>
       </div>
 
       <div class="callout">
-        <strong>Benefício Comercial Direto:</strong> O baixo acoplamento elimina o principal argumento de bloqueio dos ERPs legados (<em>"você precisa trocar tudo de uma vez"</em>), viabilizando a entrada gradual da plataforma em qualquer prefeitura.
+        <strong>Diferencial na Demo Comercial:</strong> Já na reunião com o Prefeito/Secretário, digitamos o CNPJ do município e mostramos os contratos vigentes puxados do PNCP/TCE-PI em minutos — eliminando na hora o medo de implantação demorada.
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 11: COMPARAÇÃO DE MODELOS COMERCIAIS -->
-  <section class="slide" data-title="11. Estratégia Comercial: Modelos A, B e C">
+  <!-- SLIDE 8: M3 PORTAL DO FORNECEDOR & M5 PUBLICAÇÃO -->
+  <section class="slide" data-title="7. M3 Portal do Fornecedor & M5 Publicação / DOM">
     <div class="slide-header">
       <div>
-        <div class="eyebrow">05 • Estratégia Comercial</div>
-        <h2>Venda Integral vs. Modular Avulso vs. Híbrido Progressivo</h2>
-        <p class="subtitle">Análise crítica dos 3 modelos frente à realidade orçamentária, operacional e licitatória dos municípios brasileiros.</p>
+        <div class="eyebrow">03 • Comunicação &amp; Publicidade Oficial</div>
+        <h2>M3 Portal do Fornecedor &amp; M5 Publicação, TCE-PI e DOM</h2>
+        <p class="subtitle">Fim das notas fiscais no WhatsApp + publicidade legal completa no PNCP, Assistente TCE-PI na Fase 1 e DOM Próprio na Fase 2.</p>
       </div>
-      <span class="slide-tag">Decisão de Monetização</span>
+      <span class="slide-tag">M3 + M5 / M5 Plus</span>
     </div>
 
     <div class="content">
+      <div class="grid grid-2">
+        <div class="card card-emerald">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3>M3 • Portal do Fornecedor</h3>
+            <span class="badge badge-emerald">Efeito Rede Local</span>
+          </div>
+          <p><strong>Acesso simples e gratuito para empresas:</strong> login por CNPJ com cadastro formal do <strong>Preposto (Art. 118)</strong>.</p>
+          <ul>
+            <li><strong>OF/OS &amp; Notificações Formais:</strong> empresa recebe pedidos, registra ciência/aceite e responde notificações de atraso com contagem legal de prazo de defesa.</li>
+            <li><strong>Protocolo Digital de NF-e &amp; Medições:</strong> upload de XML/PDF da nota fiscal, certidões e pré-medições de obra (M4), com validação instantânea antes de cair para o fiscal.</li>
+            <li><strong>Transparência de Pagamento (Art. 141):</strong> fornecedor acompanha sua posição real na <strong>fila cronológica</strong> — reduz drasticamente cobranças presenciais na tesouraria.</li>
+            <li><strong>Canal de Carona (M6):</strong> recebe e formaliza aceite de anuência para adesão a ARPs direto na plataforma.</li>
+          </ul>
+        </div>
+
+        <div class="card card-violet">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3>M5 • Publicação &amp; Transparência</h3>
+            <span class="badge badge-violet">Fase 1 MVP + Fase 2 DOM</span>
+          </div>
+          <p><strong>Fase 1 (MVP — Incluso no Plano Essencial):</strong></p>
+          <ul>
+            <li><strong>PNCP Escrita (API Credenciada):</strong> envio em 1 clique de contratos, aditivos, apostilamentos, PDFs e Relatório Final com controle do prazo de eficácia (<strong>Art. 94</strong>: 10/20 dias úteis).</li>
+            <li><strong>Assistente TCE-PI (IN nº 02/2026):</strong> sem API oficial de escrita, gera pacote espelhado para o <em>Contratos Web</em> (campos validados, PDFs no padrão, alertas de prazo e protocolo).</li>
+            <li><strong>Gerador de Extratos DOM-PI &amp; Portal Público:</strong> extratos prontos para o diário atual + Portal Público de Contratos e Mapa de Obras com tarjamento LGPD.</li>
+          </ul>
+          <div style="margin-top:6px; padding-top:8px; border-top:1px solid var(--border);">
+            <span class="badge badge-amber" style="margin-bottom:5px;">FASE 2 • M5 PLUS (PLANO COMPLETO)</span>
+            <p><strong>DOM Próprio (ICP-Brasil):</strong> PDF/A 2 colunas, assinatura A1/A3, carimbo do tempo (TSA), QR Code, busca pública + <strong>Kit Projeto de Lei Municipal</strong> — atendendo Prefeitura e Câmara (substitui ~R$ 4 mil/mês no PI).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 9: M4 OBRAS PÚBLICAS -->
+  <section class="slide" data-title="8. M4 Obras Públicas (No Plano Essencial)">
+    <div class="slide-header">
+      <div>
+        <div class="eyebrow">03 • Vertical Crítica — Inclusa no Plano Essencial</div>
+        <h2>M4 • Obras Públicas: Do Canteiro à Prestação de Contas</h2>
+        <p class="subtitle">Obras é um dos maiores gargalos municipais e o maior motivador político do Prefeito. Por isso entra <strong>desde a Fase 1 dentro do Plano Essencial</strong>.</p>
+      </div>
+      <span class="slide-tag">Foco 100% Execução</span>
+    </div>
+
+    <div class="content">
+      <div class="grid grid-3">
+        <div class="card card-cyan">
+          <span class="badge badge-cyan">ESTRUTURAÇÃO &amp; PLANILHA</span>
+          <h3>Importação Exata &amp; Pasta da Obra</h3>
+          <ul>
+            <li><strong>Sem competir com orçamentadores pré-obra:</strong> importa a planilha contratada via <strong>Excel (<code>.xlsx</code>)</strong> (precisão de centavos para Caixa) ou PDF/OCR.</li>
+            <li>Base oficial <strong>SINAPI-PI / SICRO + BDI</strong> vinculada para conferência técnica.</li>
+            <li>Guarda de ART/RRT de execução e fiscalização, licenças, projetos e ordem de início.</li>
+          </ul>
+        </div>
+
+        <div class="card card-emerald">
+          <span class="badge badge-emerald">CAMPO &amp; MEDIÇÃO</span>
+          <h3>RDO Mobile Offline &amp; Boletim</h3>
+          <ul>
+            <li><strong>Diário de Obras (RDO) PWA Offline:</strong> funciona em zonas rurais sem sinal no interior do Piauí; sincroniza clima, efetivo, ocorrências e <strong>fotos com GPS + timestamp</strong>.</li>
+            <li><strong>Boletim de Medição (BM):</strong> construtora submete pré-medição no M3; engenheiro valida item a item contra a <strong>Curva S</strong>.</li>
+            <li>Aprovação atualiza automaticamente o saldo no M2 e libera faturamento da NF-e.</li>
+          </ul>
+        </div>
+
+        <div class="card card-amber">
+          <span class="badge badge-amber">BLINDAGEM &amp; VITRINE</span>
+          <h3>Aditivos, Convênios &amp; Mapa Público</h3>
+          <ul>
+            <li><strong>Trava Anti-Jogo de Planilha:</strong> checa descontos globais e referências SINAPI-PI nos aditivos (25%/50% — Art. 125).</li>
+            <li><strong>Convênios (Caixa/Transferegov/Estado):</strong> controle de vigência, contrapartida, alerta de obra paralisada (Art. 115, §5º) e dossiê fotográfico de prestação de contas.</li>
+            <li><strong>Mapa Público de Obras:</strong> vitrine georreferenciada no portal da prefeitura com % físico-financeiro e fotos.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout callout-emerald">
+        <strong>Decisão de Produto:</strong> Colocar <strong>M4 Obras dentro do Plano Essencial</strong> eleva radicalmente o valor percebido frente a ERPs e sistemas simples de saldo — enquanto a disciplina de focar na <em>execução/medição</em> (e não na criação de orçamento pré-licitação) mantém a Fase 1 ágil e viável.
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 10: M6 INTELIGÊNCIA DE PREÇOS & ATAS (CARONA) -->
+  <section class="slide" data-title="9. M6 Inteligência de Preços & Radar de Atas (Carona)">
+    <div class="slide-header">
+      <div>
+        <div class="eyebrow">03 • Inteligência de Mercado — Fase 1 (Dual)</div>
+        <h2>M6 • Busca de Preços &amp; Radar de Atas para Adesão (Carona)</h2>
+        <p class="subtitle">Nascem juntos na mesma base de dados: a Lei 14.133 exige pesquisa de preços (Art. 23) para provar vantajosidade na adesão à Ata (Art. 86, §2º) e em aditivos/obras.</p>
+      </div>
+      <span class="slide-tag">Avulso ou Incluso</span>
+    </div>
+
+    <div class="content">
+      <div class="grid grid-2">
+        <div class="card card-amber">
+          <span class="badge badge-amber">RADAR DE ATAS PARA ADESÃO (CARONA)</span>
+          <h3>Achar Atas Reais no Piauí — Sem Perder Semanas</h3>
+          <ul>
+            <li><strong>Filtro Legal Automático (Lei nº 14.770/2023 — Art. 86, §3º, II):</strong> separa atas municipais oriundas de <strong>licitação</strong> (aptas para carona) de atas de contratação direta (vedadas).</li>
+            <li><strong>Foco Regional (PI + Nordeste + Federal + Consórcios):</strong> prioriza atas de fornecedores que realmente entregam no interior do Piauí (onde concorrentes nacionais falham).</li>
+            <li><strong>Limites e Termômetro:</strong> exibe teto legal (<strong>50% por órgão / 200% global</strong>) + contratos já detectados no PNCP vinculados à ata.</li>
+            <li><strong>Automação da Anuência (Art. 86, §2º, III):</strong> em 1 clique, gera o <strong>Relatório de Vantajosidade</strong> e dispara os ofícios de consulta ao Órgão Gerenciador e ao Fornecedor (via M3).</li>
+          </ul>
+        </div>
+
+        <div class="card card-highlight">
+          <span class="badge badge-blue">MOTOR DE BUSCA DE PREÇOS</span>
+          <h3>Apoio Direto a Obras, Aditivos, Reequilíbrios e Compras</h3>
+          <ul>
+            <li><strong>Fontes Fase 1 (enxuto e assertivo):</strong> <strong>PNCP</strong> + <strong>TCE-PI (leitura)</strong> + tabelas mensais <strong>SINAPI-PI / SICRO</strong> (para itens novos em aditivos de obras).</li>
+            <li><strong>Busca Híbrida de Alta Qualidade:</strong> texto + semântica (resolve descrições diferentes do mesmo item), normalização de unidades e <strong>mediana saneada</strong> com expurgo de <em>outliers</em>.</li>
+            <li><strong>Uso Contínuo no Pós-Contrato:</strong> comprova vantajosidade em prorrogações (Art. 107), pedidos de reequilíbrio econômico-financeiro e acréscimos de serviços em obras.</li>
+            <li><strong>Fora da Fase 1 (Fase 2):</strong> e-commerce privado, SEFAZ NF-e e tabelas setoriais (CMED).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout callout-amber">
+        <strong>Efeito Funil (Land &amp; Expand):</strong> O <strong>M6</strong> pode ser vendido <strong>avulso</strong> como porta de entrada rápida no Piauí. Quando a prefeitura adere a uma Ata pelo M6, o fornecedor aceita via M3 e o contrato já nasce pronto para ser gerido no <strong>M2 (Saldo)</strong>!
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 11: FLUXO PONTA A PONTA & EVENTOS -->
+  <section class="slide" data-title="10. Fluxo Pós-Contrato & Eventos de Domínio">
+    <div class="slide-header">
+      <div>
+        <div class="eyebrow">04 • Comunicação entre Módulos</div>
+        <h2>Fluxo Integrado Pós-Contrato &amp; Convivência ERP-Agnóstica</h2>
+        <p class="subtitle">Dados estruturados trafegam por eventos entre M1–M6 sem exigir a troca do ERP contábil nem do protocolo da prefeitura.</p>
+      </div>
+      <span class="slide-tag">Event-Driven</span>
+    </div>
+
+    <div class="content">
+      <div class="flow-row">
+        <div class="flow-step">
+          <div class="flow-num">01 • M1 Ingestão</div>
+          <h4>Importa &amp; Saneia</h4>
+          <p>PNCP, TCE-PI, OCR e .xlsx validados em 3 passos.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">02 • M2 Core</div>
+          <h4>Saldo &amp; OF/OS</h4>
+          <p>Rateia por secretaria, reserva saldo e vigia prazos.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">03 • M3 Portal</div>
+          <h4>Fornecedor</h4>
+          <p>Aceita OF/OS, sobe XML NF-e, certidões e pré-medição.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">04 • M2 + M4</div>
+          <h4>Conferência / Obra</h4>
+          <p>Atesto Art. 140, RDO GPS, Boletim e Curva S.</p>
+        </div>
+        <div class="flow-step gate">
+          <div class="flow-num" style="color:#FCD34D;">05 • M6 + ERP</div>
+          <h4>Preços &amp; Liquidação</h4>
+          <p>Valida aditivo/carona e fecha ponte de pagamento.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">06 • M5 Pub</div>
+          <h4>PNCP, TCE &amp; Mapa</h4>
+          <p>Publica Art. 94, pacote TCE-PI, DOM e Mapa Obras.</p>
+        </div>
+      </div>
+
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th style="width:22%;">Critério de Negócio</th>
-              <th style="width:26%;">Modelo A — Pacote Único</th>
-              <th style="width:26%;">Modelo B — Módulos Avulsos</th>
-              <th style="width:26%; color:#6EE7B7;">Modelo C — Híbrido (Recomendado)</th>
+              <th>Evento de Domínio</th>
+              <th>Origem → Destino</th>
+              <th>Automação Disparada</th>
+              <th>Dor Eliminada</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Facilidade de Venda</strong></td>
-              <td>Pitch simples, mas assusta municípios pequenos pelo escopo.</td>
-              <td>Paralisia de escolha; secretário não sabe combinar 8 módulos.</td>
-              <td><strong>Muito Alta:</strong> 3 suítes claras por maturidade + add-ons óbvios.</td>
+              <td><code>contrato.ingerido</code></td>
+              <td><strong>M1 → M2 / M4</strong></td>
+              <td>Cria Contrato/ARP ou Obra após validação matemática e revisão em 3 passos.</td>
+              <td>Meses de digitação manual na implantação.</td>
             </tr>
             <tr>
-              <td><strong>Valor Percebido</strong></td>
-              <td>Alto na demo, mas risco de pagar por módulos ociosos.</td>
-              <td>Fragmentado; vender Licitação sem Planejamento mantém os erros.</td>
-              <td><strong>Coerente desde o Dia 1:</strong> módulos inseparáveis sempre juntos.</td>
+              <td><code>of.emitida</code></td>
+              <td><strong>M2 → M3</strong></td>
+              <td>Pré-baixa saldo da secretaria e notifica Preposto via Portal/WhatsApp.</td>
+              <td>Estouro de saldo e pedidos informais sem rastro.</td>
             </tr>
             <tr>
-              <td><strong>Ticket &amp; Expansão (NRR)</strong></td>
-              <td>Ticket alto, mas sem espaço para expansão posterior.</td>
-              <td>Ticket inicial baixo (não paga CAC consultivo B2G).</td>
-              <td><strong>Equilibrado + NRR &gt; 120%</strong> via upsell de plano e add-ons.</td>
+              <td><code>nf.protocolada</code></td>
+              <td><strong>M3 → M2 → ERP</strong></td>
+              <td>Cruza XML NF-e × OF, valida certidões, aciona atesto e fixa fila Art. 141.</td>
+              <td>Nota divergente e cobrança caótica na tesouraria.</td>
             </tr>
             <tr>
-              <td><strong>Implantação &amp; Churn</strong></td>
-              <td>Altíssima complexidade (mobiliza toda a prefeitura de uma vez).</td>
-              <td>Suporte fragmentado e baixo <em>switching cost</em> (churn alto).</td>
-              <td><strong>Implantação por ondas (15–30d)</strong> com retenção crescente.</td>
+              <td><code>medicao.aprovada</code></td>
+              <td><strong>M4 → M2 / M3 / M5</strong></td>
+              <td>Atualiza Curva S/saldo, libera NF-e, gera dossiê Caixa e atualiza Mapa Público.</td>
+              <td>Medição em Excel, jogo de planilha e glosa.</td>
             </tr>
             <tr>
-              <td><strong>Contratação Pública</strong></td>
-              <td>Difícil caber em Dispensa (art. 75, II); risco de questionamento.</td>
-              <td>Múltiplos processos administrativos pequenos e burocráticos.</td>
-              <td><strong>Flexível:</strong> Dispensa/ARP para pequenos; Pregão para maiores.</td>
+              <td><code>anuencia_carona.solicitada</code></td>
+              <td><strong>M6 → M3 → M2</strong></td>
+              <td>Dispara consulta ao gerenciador/fornecedor e converte carona em contrato vivo.</td>
+              <td>Semanas caçando ata e redigitando itens.</td>
+            </tr>
+            <tr>
+              <td><code>ato.publicado_pncp</code></td>
+              <td><strong>M5 → M2 / M4</strong></td>
+              <td>Grava protocolo PNCP (Art. 94), prepara pacote TCE-PI e gera extrato DOM.</td>
+              <td>Atraso de eficácia e multa do TCE-PI (IN 02/26).</td>
             </tr>
           </tbody>
         </table>
       </div>
-
-      <div class="callout callout-emerald">
-        <strong>Regra de Ouro Comercial:</strong> <em>Separar a arquitetura interna (9 módulos técnicos) do portfólio vendido (3 suítes + 4 add-ons).</em> Nunca vender <strong>GovLicita</strong> isolado de <strong>GovPlan/GovPrice</strong> — isso destruiria o diferencial de consistência cruzada.
-      </div>
     </div>
   </section>
 
-  <!-- SLIDE 12: PORTFÓLIO COMERCIAL -->
-  <section class="slide" data-title="12. Portfólio Comercial & Planos">
+  <!-- SLIDE 12: PORTFÓLIO COMERCIAL & PLANOS -->
+  <section class="slide" data-title="11. Portfólio Comercial & Precificação">
     <div class="slide-header">
       <div>
-        <div class="eyebrow">05 • Portfólio Comercial</div>
-        <h2>Suítes Progressivas + Add-ons Estratégicos</h2>
-        <p class="subtitle">Precificação escalonada por <strong>Faixa Populacional IBGE</strong> (padrão transparente e aceito em pesquisas de preço públicas).</p>
+        <div class="eyebrow">05 • Estratégia Comercial</div>
+        <h2>3 Ofertas Claras: Entrada Rápida, Essencial (com Obras) e Completo (com DOM)</h2>
+        <p class="subtitle">Precificação por <strong>Faixa Populacional IBGE</strong> com <strong>usuários ilimitados</strong> (elimina barreira para cadastrar fiscais, engenheiros e secretários).</p>
       </div>
       <span class="slide-tag">Land &amp; Expand</span>
     </div>
 
     <div class="content">
       <div class="grid grid-3">
-        <!-- Plano 1 -->
-        <div class="card plan-card">
+        <!-- Avulso -->
+        <div class="card card-amber plan-card">
           <div>
-            <span class="badge badge-cyan">PLANO 1 • PORTA DE ENTRADA (LAND)</span>
-            <h3 style="font-size:18px; margin-top:8px;">Essencial Compras</h3>
-            <p style="font-size:12px; color:var(--text-muted);">Planejamento &amp; Contratação Segura</p>
+            <span class="badge badge-amber">ENTRADA RÁPIDA • AVULSO (FASE 1)</span>
+            <h3 style="font-size:19px; margin-top:8px;">Preços &amp; Atas (Carona)</h3>
+            <p style="font-size:12px; color:var(--text-muted);">Inteligência Regionalizada Piauí &amp; Nordeste</p>
             <div class="plan-modules">
-              <span class="chip">Core</span><span class="chip">M2 GovPlan</span><span class="chip">M3 GovPrice</span><span class="chip">M4 GovLicita</span><span class="chip">M7 Lite</span><span class="chip">PNCP</span>
+              <span class="chip">M6 Busca de Preços</span><span class="chip">M6 Radar de Atas</span><span class="chip">SINAPI-PI</span><span class="chip">TCE-PI</span>
             </div>
             <ul style="margin-top:8px;">
-              <li>DFD, ETP, Mapa de Riscos e TR com IA estruturada.</li>
-              <li>Pesquisa de preços PNCP + fornecedores.</li>
-              <li>Minutas sem <code>xxxx</code>, ME/EPP, Dispensas, SRP e PNCP.</li>
-              <li>Travamento básico de campos e segregação.</li>
+              <li>Busca híbrida PNCP + TCE-PI + SINAPI-PI/SICRO.</li>
+              <li>Radar de Atas com filtro Lei 14.770/2023.</li>
+              <li>Relatório de vantajosidade + ofícios de anuência.</li>
+              <li>Baixo ticket e fechamento em dias (abre a porta).</li>
             </ul>
           </div>
-          <div style="padding-top:10px; border-top:1px solid var(--border); font-size:12px; color:#67E8F9;">
-            <strong>Perfil:</strong> Municípios &lt; 25 mil hab. • Implantação em 15 dias • Cabe em Dispensa (art. 75, II).
+          <div style="padding-top:10px; border-top:1px solid var(--border); font-size:12px; color:#FCD34D;">
+            <strong>Papel:</strong> Cavalo de Troia para prefeituras presas ao ERP — converte em Plano Essencial em 60 dias.
           </div>
         </div>
 
-        <!-- Plano 2 -->
+        <!-- Plano Essencial -->
         <div class="card card-highlight plan-card">
-          <span class="badge badge-emerald plan-badge-top">CARRO-CHEFE • MAIOR LTV</span>
+          <span class="badge badge-emerald plan-badge-top">CARRO-CHEFE • FASE 1</span>
           <div>
-            <span class="badge badge-blue">PLANO 2 • CICLO INTEGRAL (P2P)</span>
-            <h3 style="font-size:18px; margin-top:8px;">Gestão Completa</h3>
-            <p style="font-size:12px; color:var(--text-muted);">Do Planejamento à Liquidação Digital</p>
+            <span class="badge badge-blue">PLANO ESSENCIAL • EXECUÇÃO + OBRAS</span>
+            <h3 style="font-size:19px; margin-top:8px;">Execução &amp; Obras</h3>
+            <p style="font-size:12px; color:var(--text-muted);">Controle Total Pós-Contrato + Fiscalização de Obras</p>
             <div class="plan-modules">
-              <span class="chip">Tudo do Essencial</span><span class="chip">M5 GovContratos</span><span class="chip">M6 GovFornecedor</span><span class="chip">M7 Core</span>
+              <span class="chip">Core</span><span class="chip">M1 Ingestão</span><span class="chip">M2 Saldo/Conf.</span><span class="chip">M3 Fornecedor</span><span class="chip">M4 Obras</span><span class="chip">M5 MVP</span>
             </div>
             <ul style="margin-top:8px;">
-              <li>Controle de saldos por item, secretaria e dotação.</li>
-              <li>OF/OS, recebimento formal, medições e aditivos.</li>
-              <li>Portal do Fornecedor (NF-e, certidões e fila cronológica).</li>
-              <li>Auditoria cruzada IA + Painel da Procuradoria.</li>
+              <li>Onboarding automático PNCP + TCE-PI + OCR/Excel.</li>
+              <li>Saldos (Contratos, ARPs próprias, Art. 95) + OF/OS + NF-e.</li>
+              <li><strong>Obras incluso:</strong> RDO offline GPS, Medição, Curva S e Mapa Público.</li>
+              <li>PNCP escrita + Assistente TCE-PI + Extrato DOM-PI.</li>
+              <li><em>+ M6 Preços &amp; Atas disponível como add-on/combo.</em></li>
             </ul>
           </div>
           <div style="padding-top:10px; border-top:1px solid var(--border); font-size:12px; color:#93C5FD;">
-            <strong>Perfil:</strong> Municípios de 20 mil a 150 mil hab. • Altíssimo <em>stickiness</em> operacional.
+            <strong>Contratação 2026:</strong> Enquadrável abaixo do teto de Dispensa (<strong>R$ 65,4k/ano</strong>) em municípios pequenos do PI; Pregão/Consórcio em maiores.
           </div>
         </div>
 
-        <!-- Plano 3 -->
+        <!-- Plano Completo -->
         <div class="card card-violet plan-card">
+          <span class="badge badge-violet plan-badge-top">UPGRADE &amp; ROI • FASE 2</span>
           <div>
-            <span class="badge badge-violet">PLANO 3 • ENTERPRISE GOVTECH</span>
-            <h3 style="font-size:18px; margin-top:8px;">Governança Total</h3>
-            <p style="font-size:12px; color:var(--text-muted);">Prefeitura Digital &amp; Controle Contínuo</p>
+            <span class="badge badge-violet">PLANO COMPLETO • COM DOM PRÓPRIO</span>
+            <h3 style="font-size:19px; margin-top:8px;">Execução, Obras &amp; DOM</h3>
+            <p style="font-size:12px; color:var(--text-muted);">Ecossistema Completo + Substituição de Custo de Diário</p>
             <div class="plan-modules">
-              <span class="chip">Tudo do Completo</span><span class="chip">M1 GovFlow Full</span><span class="chip">M7 Enterprise</span><span class="chip">ERP Sync</span>
+              <span class="chip">Tudo do Essencial</span><span class="chip">M6 Incluso</span><span class="chip">M5 Plus DOM ICP-Brasil</span><span class="chip">Kit Lei DOM</span>
             </div>
             <ul style="margin-top:8px;">
-              <li>Protocolo e tramitação para 100% da prefeitura.</li>
-              <li>Motor MMAC completo (664 regras) + grafo de vínculos.</li>
-              <li>Dossiê "Botão TCE/TCU" para Controladoria Interna.</li>
-              <li>Integração bidirecional dedicada com ERP contábil.</li>
+              <li><strong>DOM Próprio (ICP-Brasil):</strong> publica contratos e atos gerais (decretos, portarias, leis) da Prefeitura e Câmara.</li>
+              <li>PDF/A, carimbo do tempo (TSA), QR Code e busca pública.</li>
+              <li><strong>M6 Preços &amp; Atas</strong> ilimitado incluso no plano.</li>
+              <li><em>Futuro:</em> conectores ERP bidirecionais e Painel Executivo.</li>
             </ul>
           </div>
           <div style="padding-top:10px; border-top:1px solid var(--border); font-size:12px; color:#C4B5FD;">
-            <strong>Perfil:</strong> Municípios &gt; 80 mil hab., Consórcios Intermunicipais e Câmaras.
+            <strong>Argumento Matador no PI:</strong> Substitui o boleto de <strong>~R$ 4 mil/mês</strong> de diário terceirizado pago por ~222 municípios.
           </div>
         </div>
       </div>
 
-      <!-- Add-ons -->
-      <div class="grid grid-4">
-        <div class="card card-emerald" style="padding:12px 14px;">
-          <h3 style="font-size:13px; color:#67E8F9;">+ Add-on 1: GovObras (M9)</h3>
-          <p style="font-size:11.5px;">Vertical de engenharia, medições, diário mobile GPS e dossiê Caixa/TCE. Vende acoplado ou isolado na Sec. de Obras.</p>
-        </div>
-        <div class="card" style="padding:12px 14px;">
-          <h3 style="font-size:13px; color:#FCD34D;">+ Add-on 2: Diário Oficial (DOM)</h3>
-          <p style="font-size:11.5px;">Venda acoplada ou <strong>porta de entrada isolada</strong> (substitui custo mensal de diário terceirizado com ROI no mês 1).</p>
-        </div>
-        <div class="card" style="padding:12px 14px;">
-          <h3 style="font-size:13px; color:#6EE7B7;">+ Add-on 3: Contratos Legados</h3>
-          <p style="font-size:11.5px;">Para prefeituras presas ao ERP na licitação, mas que precisam controlar saldos, entregas e liquidações agora.</p>
-        </div>
-        <div class="card" style="padding:12px 14px;">
-          <h3 style="font-size:13px; color:#93C5FD;">+ Add-on 4: Auditoria MMAC</h3>
-          <p style="font-size:11.5px;">Patrocinado por Procuradoria/Controladoria; inclui auditoria sob demanda de processos antigos via upload.</p>
-        </div>
+      <div class="callout callout-emerald">
+        <strong>Escala via Consórcios Intermunicipais:</strong> Em 2026, consórcios públicos têm teto de Dispensa dobrado (<strong>R$ 130.984/ano</strong>) e podem licitar/aderir via ARP para 10 a 30 prefeituras simultaneamente — menor CAC do mercado B2G.
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 13: POSICIONAMENTO E MOATS -->
-  <section class="slide" data-title="13. Posicionamento Competitivo & Moats">
+  <!-- SLIDE 13: MOATS & NARRATIVA POR PERSONA -->
+  <section class="slide" data-title="12. Moats Defensáveis & Pitch por Persona">
     <div class="slide-header">
       <div>
-        <div class="eyebrow">06 • Posicionamento &amp; Diferenciação</div>
-        <h2>Não Venda "Mais um Sistema de Licitações"</h2>
-        <p class="subtitle">O território de "software de licitação" é comoditizado. Posicione a marca como infraestrutura de governança e blindagem jurídica.</p>
-      </div>
-      <span class="slide-tag">Vantagem Defensável</span>
-    </div>
-
-    <div class="content">
-      <div class="callout callout-emerald" style="font-size:15px; padding:18px 22px;">
-        <strong>Proposta de Valor Central:</strong> "A primeira <strong>Plataforma Inteligente de Governança e Gestão das Contratações Públicas (GovOps)</strong> com Conformidade Preventiva Embarcada — do planejamento ao pagamento, com blindagem jurídica automática na Lei nº 14.133/2021."
-      </div>
-
-      <div class="grid grid-4">
-        <div class="card card-amber">
-          <span class="badge badge-amber">MOAT 01</span>
-          <h3>Compliance by Design (MMAC)</h3>
-          <p>Enquanto concorrentes armazenam PDFs errados, nossa plataforma <strong>impede estruturalmente</strong> quebra de segregação, dotação errada, inversão cronológica e campos vazios.</p>
-        </div>
-        <div class="card card-highlight">
-          <span class="badge badge-blue">MOAT 02</span>
-          <h3>IA Estruturada em Dados</h3>
-          <p>Não é "ChatGPT colado no Word". A IA redige com base legal, mas números, prazos, itens e dotações vêm de campos únicos — garantindo coerência matemática total.</p>
-        </div>
-        <div class="card card-emerald">
-          <span class="badge badge-emerald">MOAT 03</span>
-          <h3>Efeito Rede Local (Fornecedores)</h3>
-          <p>Quanto mais fornecedores locais cotam e protocolam NF-e pelo portal, maior o custo de troca (<em>switching cost</em>) e menor o <em>churn</em> da prefeitura.</p>
-        </div>
-        <div class="card card-violet">
-          <span class="badge badge-violet">MOAT 04</span>
-          <h3>Arquitetura ERP-Agnóstica</h3>
-          <p>O município moderniza 100% das contratações em 15 dias <strong>sem enfrentar o trauma político e técnico</strong> de trocar o sistema de contabilidade pública.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SLIDE 14: PITCH POR PERSONA -->
-  <section class="slide" data-title="14. Narrativa Comercial por Persona">
-    <div class="slide-header">
-      <div>
-        <div class="eyebrow">06 • Estratégia de Vendas B2G</div>
-        <h2>Como Apresentar o Produto para Cada Decisor da Prefeitura</h2>
-        <p class="subtitle">Na venda pública municipal, o Prefeito assina, o Procurador veta e o Pregoeiro opera. Cada um compra um benefício distinto.</p>
+        <div class="eyebrow">06 • Diferenciação &amp; Vendas B2G</div>
+        <h2>4 Moats Reais &amp; Narrativa sob Medida por Decisor</h2>
+        <p class="subtitle">Sem fase preparatória, subimos o nível da venda: falamos direto com quem detém orçamento e responde politicamente pelas entregas.</p>
       </div>
       <span class="slide-tag">Value Messaging</span>
     </div>
 
     <div class="content">
-      <div class="grid grid-2">
-        <div class="card card-highlight">
-          <span class="badge badge-blue">PREFEITO(A) • DECISOR POLÍTICO</span>
-          <h3>"Proteja seu CPF e entregue mais rápido"</h3>
-          <p><strong>Dor:</strong> Medo de contas rejeitadas no TCE/TCU, perda de convênios federais e atraso em entregas (remédios, merenda, obras).</p>
-          <p><strong>Prova na Demo:</strong> Painel executivo de compras prioritárias + Semáforo de Risco + Dossiê pronto para TCE/TCU em 1 clique.</p>
-        </div>
-
-        <div class="card card-emerald">
-          <span class="badge badge-emerald">SEC. ADMINISTRAÇÃO / FAZENDA • PATROCINADOR</span>
-          <h3>"Controle real de cada centavo contratado"</h3>
-          <p><strong>Dor:</strong> Descontrole de saldos de contratos/ATAs, pedidos sem dotação e caos nas entregas e liquidações.</p>
-          <p><strong>Prova na Demo:</strong> Painel de saldos por secretaria/dotação + Radar de Fracionamento + Fila Cronológica Digital.</p>
-        </div>
-
-        <div class="card card-amber">
-          <span class="badge badge-amber">PROCURADOR / CONTROLADOR • GUARDIÃO (VETO)</span>
-          <h3>"Fim do 'copia e cola' e do risco no art. 53"</h3>
-          <p><strong>Dor:</strong> Receber processos incompletos às pressas e assumir responsabilidade jurídica por vícios ocultos.</p>
-          <p><strong>Prova na Demo:</strong> Compliance Gate MMAC (664 regras) + Comparador automático ETP × TR × Edital × Contrato + Parecer assistido.</p>
-        </div>
-
-        <div class="card card-violet">
-          <span class="badge badge-violet">PREGOEIRO / AGENTE DE CONTRATAÇÃO • CAMPEÃO</span>
-          <h3>"Reduza em 70% o tempo manual de cada processo"</h3>
-          <p><strong>Dor:</strong> Sobrecarga no Word, secretarias que não entregam ETP/TR e risco de apontamento por segregação de funções.</p>
-          <p><strong>Prova na Demo:</strong> Wizard de ETP/TR com IA + Pesquisa PNCP em cliques + Edital gerado automaticamente sem lacunas.</p>
-        </div>
-      </div>
-
-      <div class="card" style="border-color: rgba(6, 182, 212, 0.45); background: linear-gradient(90deg, rgba(6, 182, 212, 0.14), rgba(15, 23, 42, 0.95)); padding:14px 18px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <span class="badge badge-cyan">ENGENHEIRO FISCAL / SEC. DE OBRAS • VERTICAL DE INFRAESTRUTURA</span>
-          <strong style="font-size:13.5px; color:#67E8F9;">"Organize 100% da obra do canteiro à prestação de contas"</strong>
-        </div>
-        <p style="margin-top:4px;"><strong>Dor:</strong> Projetos/ARTs espalhados, medições em Excel, fotos perdidas no WhatsApp e glosas da Caixa/TCE. &nbsp;|&nbsp; <strong>Prova na Demo:</strong> Vistoria Mobile com foto GPS + Diário Digital + Boletim de Medição na Curva S + Dossiê Caixa/TCE em 1 clique.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- SLIDE 15: ROADMAP DE 18 MESES -->
-  <section class="slide" data-title="15. Roadmap de Desenvolvimento (18 Meses)">
-    <div class="slide-header">
-      <div>
-        <div class="eyebrow">07 • Priorização &amp; Evolução</div>
-        <h2>Roadmap de Produto em 3 Ondas (18 Meses)</h2>
-        <p class="subtitle">Sequenciamento orientado a velocidade de primeiro faturamento, diferenciação imediata e construção progressiva de barreiras.</p>
-      </div>
-      <span class="slide-tag">Execução de Engenharia</span>
-    </div>
-
-    <div class="content">
-      <div class="grid grid-3">
-        <!-- Onda 1 -->
-        <div class="card card-highlight">
-          <div class="wave-header">
-            <span class="badge badge-cyan">ONDA 1 • MESES 1 A 5</span>
-            <strong style="font-size:12px; color:#67E8F9;">MVP "LAND"</strong>
-          </div>
-          <h3>Lançar Plano Essencial Compras</h3>
-          <p><strong>Meta:</strong> Fechar os primeiros 10–20 municípios pagantes com valor imediato na Lei 14.133.</p>
-          <ul>
-            <li><strong>Platform Core:</strong> RBAC, Portarias/Segregação, Assinatura Gov.br, SSOT, PDF/A e Trilha.</li>
-            <li><strong>M2 (GovPlan):</strong> DFD, ETP, Riscos, TR com IA estruturada e Memória de Cálculo.</li>
-            <li><strong>M3 (GovPrice):</strong> Busca PNCP + Cotação por link + Mapa de Outliers.</li>
-            <li><strong>M4 (GovLicita Core):</strong> Minutas dinâmicas, ME/EPP, Fluxo Jurídico e Dispensas.</li>
-            <li><strong>M7 Lite (~80 regras P0/P1)</strong> + <strong>M8 (PNCP)</strong>.</li>
-          </ul>
-        </div>
-
-        <!-- Onda 2 -->
-        <div class="card card-emerald">
-          <div class="wave-header">
-            <span class="badge badge-emerald">ONDA 2 • MESES 6 A 11</span>
-            <strong style="font-size:12px; color:#6EE7B7;">"EXPAND"</strong>
-          </div>
-          <h3>Gestão Completa + GovObras MVP</h3>
-          <p><strong>Meta:</strong> Dobrar ticket médio, abrir a vertical de obras e gerar efeito rede.</p>
-          <ul>
-            <li><strong>M5 (GovContratos):</strong> Saldos por secretaria/dotação, OF/OS, Recebimento, Aditivos e Alertas.</li>
-            <li><strong>M6 (GovFornecedor):</strong> Portal externo de cotações, OF/OS, NF-e/certidões e Fila Cronológica.</li>
-            <li><strong>M9 (GovObras MVP):</strong> Pasta Técnica (Projetos/ARTs), Diário Digital, Vistoria Mobile GPS e Boletim de Medição (BM).</li>
-            <li><strong>M4 Avançado &amp; M8:</strong> ARPs/Caronas, conectores de disputa, DOM e Transparência LGPD.</li>
-          </ul>
-        </div>
-
-        <!-- Onda 3 -->
-        <div class="card card-violet">
-          <div class="wave-header">
-            <span class="badge badge-violet">ONDA 3 • MESES 12 A 18</span>
-            <strong style="font-size:12px; color:#C4B5FD;">"DOMINATE"</strong>
-          </div>
-          <h3>Governança Total &amp; Escala</h3>
-          <p><strong>Meta:</strong> Atacar municípios médios/grandes, consórcios e Controladorias.</p>
-          <ul>
-            <li><strong>M1 (GovFlow Full):</strong> Protocolo e tramitação para 100% das secretarias.</li>
-            <li><strong>M7 Enterprise (664 regras MMAC):</strong> IA cruzada profunda, grafo societário/conluio e Botão TCE/TCU.</li>
-            <li><strong>M9 (GovObras Enterprise):</strong> SINAPI/SICRO/BDI, detector de Jogo de Planilha, Dossiê Caixa/Transferegov e Mapa Público de Obras.</li>
-            <li><strong>Conectores ERP &amp; TCEs</strong> + Mão de Obra Exclusiva e Modo Convênio completo.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SLIDE 16: IMPLANTAÇÃO E ESCALA -->
-  <section class="slide" data-title="16. Implantação 15–30 Dias & Escala">
-    <div class="slide-header">
-      <div>
-        <div class="eyebrow">07 • Go-to-Market &amp; Customer Success</div>
-        <h2>Playbook de Implantação (15–30 Dias) e Alavancas de Escala</h2>
-        <p class="subtitle">Como escalar SaaS em prefeituras pequenas sem virar uma consultoria pesada — e multiplicar receita na base instalada.</p>
-      </div>
-      <span class="slide-tag">Crescimento Sustentável</span>
-    </div>
-
-    <div class="content">
       <div class="grid grid-4">
-        <div class="card">
-          <span class="badge badge-cyan">DIAS 1–3</span>
-          <h3>Setup Expresso</h3>
-          <p>Importação do organograma, cadastro das portarias vigentes e ativação das minutas-padrão AGU com brasão e decreto local.</p>
+        <div class="card card-highlight" style="padding:14px 16px;">
+          <span class="badge badge-blue">MOAT 01 • IA PRÁTICA</span>
+          <h3>IA Zero Digitação (10 min)</h3>
+          <p>PNCP + TCE-PI + <strong>IA extratora de PDFs</strong> preenche contratos e empenhos sozinha — enorme diferencial percebido no Piauí.</p>
         </div>
-        <div class="card">
-          <span class="badge badge-blue">DIAS 4–7</span>
-          <h3>Treinamento por Papel</h3>
-          <p>Trilhas curtas de 2h por persona: Secretarias (DFD/ETP), Compras/Pregoeiro (Cotação/Edital) e Jurídico/Controle.</p>
+        <div class="card card-cyan" style="padding:14px 16px;">
+          <span class="badge badge-cyan">MOAT 02</span>
+          <h3>Obras no Essencial</h3>
+          <p>Resolve o maior gargalo físico e político do município (RDO offline GPS, medição, convênios e Mapa Público).</p>
         </div>
-        <div class="card">
-          <span class="badge badge-emerald">DIAS 8–15</span>
-          <h3>1º Processo Assistido</h3>
-          <p>Acompanhamento de 1 compra real do DFD ao PNCP para gerar o <em>Aha! Moment</em> e provar ganho de velocidade ao Prefeito.</p>
+        <div class="card card-emerald" style="padding:14px 16px;">
+          <span class="badge badge-emerald">MOAT 03</span>
+          <h3>Efeito Rede Local</h3>
+          <p>Fornecedores enviando NF-e, pré-medições e aceitando caronas no Portal criam altíssimo <em>switching cost</em>.</p>
         </div>
-        <div class="card">
-          <span class="badge badge-violet">DIAS 16–30</span>
-          <h3>Go-Live &amp; Painel</h3>
-          <p>Abertura para demais secretarias e ativação do dashboard de governança no Gabinete e na Controladoria.</p>
+        <div class="card card-violet" style="padding:14px 16px;">
+          <span class="badge badge-violet">MOAT 04</span>
+          <h3>ROI de DOM (Fase 2)</h3>
+          <p>Substituir ~R$ 4 mil/mês de diário terceirizado no Piauí cria expansão de receita sem estourar o orçamento municipal.</p>
         </div>
       </div>
 
+      <div class="grid grid-2">
+        <div class="card">
+          <span class="badge badge-blue">PREFEITO(A) • DECISOR POLÍTICO</span>
+          <h3>"Fim de obra parada, saldo estourado e susto no TCE-PI"</h3>
+          <p><strong>Prova na Demo:</strong> Contratos da cidade carregados ao vivo + <strong>Mapa Público de Obras</strong> com fotos GPS + redução de gasto no Plano Completo com DOM próprio.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-emerald">SEC. ADMINISTRAÇÃO / FINANÇAS • PATROCINADOR</span>
+          <h3>"Cada secretaria no seu saldo e fim da fila na tesouraria"</h3>
+          <p><strong>Prova na Demo:</strong> Cotas por secretaria + trava 25%/50% de aditivos + conferência automática de XML NF-e + <strong>Ordem Cronológica (Art. 141)</strong> no Portal.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-cyan">SEC. OBRAS / ENGENHEIRO FISCAL • CAMPEÃO</span>
+          <h3>"Medição exata sem Excel e vistoria offline na zona rural"</h3>
+          <p><strong>Prova na Demo:</strong> Importação de planilha <code>.xlsx</code> + RDO Mobile offline com GPS + Boletim na Curva S + Dossiê Caixa/TCE-PI em 1 clique.</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-amber">CONTROLADOR INTERNO / COMPRAS • GUARDIÃO</span>
+          <h3>"Publicidade Art. 94 garantida + caronas e preços no PI"</h3>
+          <p><strong>Prova na Demo:</strong> Envio PNCP + Assistente TCE-PI (IN 02/26) + Radar de Atas (Lei 14.770/23) gerando vantajosidade e anuência em minutos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 14: ROADMAP EM 2 FASES & PLAYBOOK DE IMPLANTAÇÃO -->
+  <section class="slide" data-title="13. Roadmap (2 Fases) & Implantação Expressa">
+    <div class="slide-header">
+      <div>
+        <div class="eyebrow">07 • Execução &amp; Escala</div>
+        <h2>Roadmap em 2 Fases &amp; Playbook de Implantação (7–15 Dias)</h2>
+        <p class="subtitle">Foco total em entregar valor e faturar no Piauí na Fase 1, reservando o DOM Próprio e a expansão interestadual para a Fase 2.</p>
+      </div>
+      <span class="slide-tag">Plano de Voo</span>
+    </div>
+
+    <div class="content">
       <div class="grid grid-3">
+        <!-- Fase 1A -->
         <div class="card card-highlight">
-          <h3>Alavanca 1 • Upsell Natural</h3>
-          <p>Quando as primeiras licitações do <em>Essencial Compras</em> viram contratos ativos, surge o gatilho imediato de migração para <em>Gestão Completa</em> (M5+M6).</p>
+          <div class="wave-header">
+            <span class="badge badge-cyan">FASE 1 • MARCO 1A</span>
+            <strong style="font-size:12px; color:#67E8F9;">CORE + PREÇOS/ATAS</strong>
+          </div>
+          <h3>Entrada Rápida &amp; Core Pós-Contrato</h3>
+          <p><strong>Sprint 0 obrigatória:</strong> iniciar credenciamento integrador e homologação no <code>treina.pncp.gov.br</code>.</p>
+          <ul>
+            <li><strong>Platform Core Enxuto</strong> (5 pilares) + <strong>Camada Única de Coleta</strong> (PNCP + TCE-PI leitura + SINAPI-PI).</li>
+            <li><strong>M1 Ingestão</strong> (PNCP/TCE-PI + OCR + saneamento em 3 passos).</li>
+            <li><strong>M2 Execução, Saldo &amp; Conferência</strong> + <strong>M3 Portal do Fornecedor</strong>.</li>
+            <li><strong>M5 MVP</strong> (PNCP escrita, Assistente TCE-PI, Extrato DOM-PI, Transparência).</li>
+            <li><strong>M6 Preços &amp; Atas (Carona)</strong> — já habilita vendas avulsas no PI.</li>
+          </ul>
         </div>
-        <div class="card card-amber">
-          <h3>Alavanca 2 • Cross-sell de ROI</h3>
-          <p>Oferta do <strong>Diário Oficial (DOM)</strong> e do <strong>GovGuard Enterprise</strong> na renovação anual ou via aditivo — aumentando o ARPU com baixo esforço de venda.</p>
+
+        <!-- Fase 1B -->
+        <div class="card card-cyan">
+          <div class="wave-header">
+            <span class="badge badge-emerald">FASE 1 • MARCO 1B</span>
+            <strong style="font-size:12px; color:#6EE7B7;">PLANO ESSENCIAL FULL</strong>
+          </div>
+          <h3>Vertical de Obras no Essencial</h3>
+          <p><strong>Meta:</strong> Fechar o <strong>Plano Essencial completo</strong> e consolidar 10–25 prefeituras referência no Piauí.</p>
+          <ul>
+            <li><strong>M4 Obras Públicas:</strong> importação <code>.xlsx</code>/OCR + base SINAPI-PI/SICRO + BDI.</li>
+            <li>Trava anti-jogo de planilha em aditivos (25%/50%) + gestão de ART/RRT.</li>
+            <li><strong>RDO Mobile/PWA offline</strong> com foto + GPS + carimbo de data/hora.</li>
+            <li>Boletim de Medição integrado ao M2/M3 + Curva S + Convênios Caixa/TCE-PI.</li>
+            <li><strong>Mapa Público de Obras</strong> integrado ao Portal da Transparência (M5).</li>
+          </ul>
         </div>
-        <div class="card card-emerald">
-          <h3>Alavanca 3 • Cluster Regional</h3>
-          <p>Municípios vizinhos compartilham o mesmo TCE e as mesmas assessorias jurídicas/contábeis. <strong>Consórcios Intermunicipais e assessorias regionais</strong> são o canal de menor CAC no Brasil.</p>
+
+        <!-- Fase 2 -->
+        <div class="card card-violet">
+          <div class="wave-header">
+            <span class="badge badge-violet">FASE 2 • EXPANSÃO</span>
+            <strong style="font-size:12px; color:#C4B5FD;">PLANO COMPLETO &amp; ESCALA</strong>
+          </div>
+          <h3>DOM Próprio &amp; Expansão Regional</h3>
+          <p><strong>Meta:</strong> Capturar upgrade de ticket (~R$ 4 mil/mês de DOM) e expandir para estados vizinhos.</p>
+          <ul>
+            <li><strong>M5 Plus — DOM Próprio (ICP-Brasil):</strong> PDF/A, TSA, QR Code + <strong>Kit Projeto de Lei Municipal</strong> (Prefeitura + Câmara).</li>
+            <li><strong>M6 Expandido:</strong> novas fontes (CMED, bases estaduais, abrangência Nordeste/Brasil).</li>
+            <li><strong>Conectores TCE Plugáveis:</strong> replicar arquitetura de leitura/assistente para MA, CE e PE.</li>
+            <li><strong>Integrações ERP Bidirecionais</strong> + Painel Executivo do Prefeito.</li>
+          </ul>
         </div>
       </div>
 
-      <div class="callout callout-emerald" style="text-align:center; font-weight:600;">
-        Resumo Executivo: Construir <strong>Compliance by Design (MMAC)</strong> + <strong>IA Estruturada (SSOT)</strong> + <strong>Suítes Progressivas (Land &amp; Expand)</strong> transforma uma plataforma municipal em um negócio SaaS de alta margem, baixa rotatividade e forte efeito de rede regional.
+      <!-- Playbook de Implantação -->
+      <div class="grid grid-4">
+        <div class="card" style="padding:12px 14px;">
+          <span class="badge badge-cyan">DIAS 1–2</span>
+          <h3 style="font-size:13.5px;">Importação Mágica</h3>
+          <p style="font-size:12px;">Puxamos contratos do PNCP/TCE-PI, rodamos OCR nos legados e subimos <code>.xlsx</code> das obras ativas.</p>
+        </div>
+        <div class="card" style="padding:12px 14px;">
+          <span class="badge badge-blue">DIAS 3–5</span>
+          <h3 style="font-size:13.5px;">Saneamento &amp; Cotas</h3>
+          <p style="font-size:12px;">Validação em 3 passos, cadastro das portarias de fiscais/engenheiros e rateio de saldos por secretaria.</p>
+        </div>
+        <div class="card" style="padding:12px 14px;">
+          <span class="badge badge-emerald">DIAS 6–10</span>
+          <h3 style="font-size:13.5px;">Ativação em Campo</h3>
+          <p style="font-size:12px;">Treinamento de 2h por papel + convite em lote aos fornecedores locais no Portal (M3) e app RDO.</p>
+        </div>
+        <div class="card" style="padding:12px 14px;">
+          <span class="badge badge-violet">DIAS 11–15</span>
+          <h3 style="font-size:13.5px;">Go-Live &amp; Vitrine</h3>
+          <p style="font-size:12px;">Primeiras OFs, NF-es e medições rodando + lançamento do <strong>Mapa Público de Obras</strong> da cidade.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -1764,7 +1538,7 @@
     <button class="nav-btn" id="btnFullscreen" title="Tela Cheia (F)">Tela Cheia</button>
     <button class="nav-btn" id="btnPrint" title="Imprimir / Salvar PDF">PDF</button>
     <button class="nav-btn" id="btnPrev" aria-label="Slide Anterior">← Anterior</button>
-    <span class="slide-counter" id="slideCounter">1 / 17</span>
+    <span class="slide-counter" id="slideCounter">1 / 14</span>
     <button class="nav-btn" id="btnNext" aria-label="Próximo Slide">Próximo →</button>
   </div>
 </nav>
@@ -1887,7 +1661,6 @@
       }
     });
 
-    // Touch swipe support
     let touchStartX = 0;
     document.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
     document.addEventListener('touchend', (e) => {
@@ -1897,7 +1670,6 @@
       }
     }, { passive: true });
 
-    // Initial slide from URL hash if present
     const match = window.location.hash.match(/^#slide-(\d+)$/);
     if (match) {
       const idx = parseInt(match[1], 10) - 1;
