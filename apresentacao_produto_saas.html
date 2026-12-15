@@ -713,9 +713,9 @@
           <p>Contratos guarda-chuva e ARPs próprias (combustível, merenda, saúde) não têm cota por secretaria. Ocorre estouro de saldo, aditivo acima de 25%/50% e contrato vencido sem aviso.</p>
         </div>
         <div class="card card-amber">
-          <span class="badge badge-amber">GARGALO 03 • CONFERÊNCIA &amp; PAGAMENTO</span>
-          <h3>NF-e no Papel e Pressão na Tesouraria</h3>
-          <p>Fornecedores enviam notas e certidões no WhatsApp; conferência de XML × pedido é manual; não há controle da <strong>ordem cronológica (Art. 141)</strong> e a tesouraria sofre cobranças diárias.</p>
+          <span class="badge badge-amber">GARGALO 03 • CONFERÊNCIA &amp; COMUNICAÇÃO</span>
+          <h3>NF-e no WhatsApp e Retrabalho na Contabilidade</h3>
+          <p>Fornecedores enviam notas e certidões no WhatsApp; a contabilidade recebe papéis sem atesto nem conferência de XML × pedido — e não tem equipe para alimentar dois sistemas paralelos.</p>
         </div>
       </div>
 
@@ -882,7 +882,7 @@
           <div class="arch-node"><strong>TCE-PI (Somente Leitura)</strong><span>Contratos Web, Licitações Web e Painel de Preços</span></div>
           <div class="arch-node"><strong>SINAPI-PI / SICRO</strong><span>Tabelas mensais Caixa/DNIT (deson. e não deson.)</span></div>
           <div class="arch-node"><strong>Certidões &amp; Sanções</strong><span>RFB, FGTS, CNDT, CEIS/CNEP e XML NF-e</span></div>
-          <div class="arch-node"><strong>ERP Contábil &amp; Caixa</strong><span>Ponte leve NE/Pagamento e Dossiês Convênios</span></div>
+          <div class="arch-node"><strong>Caixa &amp; Fase 2 ERP</strong><span>Dossiês Convênios e Conectores ERP na F2</span></div>
         </div>
       </div>
 
@@ -899,11 +899,11 @@
           </div>
           <div class="arch-node" style="border-left:3px solid #10B981;">
             <strong>M2 • Execução, Saldo &amp; Conferência <span style="display:inline; color:#34D399;">(Core • Fase 1)</span></strong>
-            <span>Contratos, ARPs próprias, Art. 95, Cotas, OF/OS, Aditivos 25/50%, XML NF-e, Certidões e Art. 141</span>
+            <span>Contratos, ARPs próprias, Art. 95, Cotas, OF/OS, Aditivos 25/50%, XML NF-e, Atesto Art. 140 e Caixa Contab.</span>
           </div>
           <div class="arch-node" style="border-left:3px solid #10B981;">
             <strong>M3 • Portal do Fornecedor <span style="display:inline; color:#34D399;">(Fase 1)</span></strong>
-            <span>CNPJ + Preposto Art. 118, Aceite OF/OS, Envio NF-e/Medições, Fila Cronológica e Aceite de Carona</span>
+            <span>Protocolo NF-e (3 estados, sem fila) + Central de Ofícios Mão Dupla (Aditivos, Esclarecimentos, Carona)</span>
           </div>
           <div class="arch-node" style="border-left:3px solid #06B6D4; background: rgba(6, 182, 212, 0.12);">
             <strong>M4 • Obras Públicas <span style="display:inline; color:#22D3EE;">(Plano Essencial • Fase 1)</span></strong>
@@ -1034,8 +1034,8 @@
           <ul>
             <li><strong>Módulo de Saldo Vivo:</strong> saldo global, por item e <strong>cotas por secretaria</strong> (impede a Saúde de gastar saldo da Educação) + <strong>OF/OS</strong> com pré-baixa/reserva de saldo.</li>
             <li><strong>Aditivos vs. Apostilamentos:</strong> trava automática dos limites <strong>25% / 50% (Art. 125) sem compensação</strong> (TCU), radar de vigência (90/60/30d), reajustes por índice e garantias.</li>
-            <li><strong>Conferência &amp; Liquidação:</strong> leitura de <strong>XML NF-e/NFS-e</strong> × OF/Contrato, Recebimento Provisório/Definitivo (<strong>Art. 140</strong>), certidões automáticas (RFB/FGTS/CNDT/CEIS) e ocorrências/glosas.</li>
-            <li><strong>Ponte Leve ERP &amp; Fechamento:</strong> importação de Empenho/Pagamento, <strong>Ordem Cronológica (Art. 141)</strong> e <strong>Relatório Final (Art. 174)</strong>.</li>
+            <li><strong>Conferência &amp; Atesto (Art. 140):</strong> leitura de <strong>XML NF-e/NFS-e</strong> × OF/Contrato, certidões automáticas (RFB/FGTS/CNDT/CEIS), atesto em 1 clique e Livro de Ocorrências/Glosas.</li>
+            <li><strong>Caixa de Entrada da Contabilidade (Zero Retrabalho):</strong> entrega dossiês já atestados para download individual/lote — <em>sem fila cronológica nem dupla digitação no MVP</em> — + <strong>Relatório Final (Art. 174)</strong>.</li>
           </ul>
         </div>
       </div>
@@ -1062,14 +1062,13 @@
         <div class="card card-emerald">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <h3>M3 • Portal do Fornecedor</h3>
-            <span class="badge badge-emerald">Efeito Rede Local</span>
+            <span class="badge badge-emerald">Mão Dupla • Zero Retrabalho Contab.</span>
           </div>
-          <p><strong>Acesso simples e gratuito para empresas:</strong> login por CNPJ com cadastro formal do <strong>Preposto (Art. 118)</strong>.</p>
+          <p><strong>Acesso simples por CNPJ + Preposto (Art. 118) em 2 pilares</strong> — sem exigir digitação da Contabilidade no MVP:</p>
           <ul>
-            <li><strong>OF/OS &amp; Notificações Formais:</strong> empresa recebe pedidos, registra ciência/aceite e responde notificações de atraso com contagem legal de prazo de defesa.</li>
-            <li><strong>Protocolo Digital de NF-e &amp; Medições:</strong> upload de XML/PDF da nota fiscal, certidões e pré-medições de obra (M4), com validação instantânea antes de cair para o fiscal.</li>
-            <li><strong>Transparência de Pagamento (Art. 141):</strong> fornecedor acompanha sua posição real na <strong>fila cronológica</strong> — reduz drasticamente cobranças presenciais na tesouraria.</li>
-            <li><strong>Canal de Carona (M6):</strong> recebe e formaliza aceite de anuência para adesão a ARPs direto na plataforma.</li>
+            <li><strong>Protocolo de NF-e (<code>NF-AAAA-NNNNNN</code> + Recibo PDF):</strong> envio de XML/PDF + certidões (empenho <em>opcional</em>) em <strong>3 estados objetivos</strong>: <code>Protocolada</code> → <code>Pendência/Devolvida</code> → <code>Atestada — Encaminhada à Contabilidade</code> (sem fila cronológica; Contabilidade só faz download em lote).</li>
+            <li><strong>Ofícios da Empresa → Município (<code>COM-AAAA-NNNNNN</code>):</strong> aceite de OF/OS, pré-medições de obra (M4), prorrogação de prazo, reajuste/reequilíbrio (M6), desistência/rescisão, troca de marca e anuência de carona (M6).</li>
+            <li><strong>Comunicações do Município → Empresa:</strong> início de aditivo (anuência/certidões), distrato, solicitação de documentos, notificações de defesa e <strong>esclarecimentos sobre fatos/qualidade</strong> (ex.: merenda escolar).</li>
           </ul>
         </div>
 
@@ -1210,18 +1209,18 @@
         </div>
         <div class="flow-step">
           <div class="flow-num">03 • M3 Portal</div>
-          <h4>Fornecedor</h4>
-          <p>Aceita OF/OS, sobe XML NF-e, certidões e pré-medição.</p>
+          <h4>Protocolo &amp; Ofícios</h4>
+          <p>NF-e (Recibo PDF), pré-medição e ofícios mão dupla.</p>
         </div>
         <div class="flow-step">
           <div class="flow-num">04 • M2 + M4</div>
-          <h4>Conferência / Obra</h4>
-          <p>Atesto Art. 140, RDO GPS, Boletim e Curva S.</p>
+          <h4>Atesto / Obra</h4>
+          <p>Atesto Art. 140 (1 clique), RDO GPS, Boletim e Curva S.</p>
         </div>
         <div class="flow-step gate">
-          <div class="flow-num" style="color:#FCD34D;">05 • M6 + ERP</div>
-          <h4>Preços &amp; Liquidação</h4>
-          <p>Valida aditivo/carona e fecha ponte de pagamento.</p>
+          <div class="flow-num" style="color:#FCD34D;">05 • Contab. + M6</div>
+          <h4>Download &amp; Preços</h4>
+          <p>Contabilidade baixa dossiê pronto; M6 lastreia aditivos.</p>
         </div>
         <div class="flow-step">
           <div class="flow-num">06 • M5 Pub</div>
@@ -1254,10 +1253,10 @@
               <td>Estouro de saldo e pedidos informais sem rastro.</td>
             </tr>
             <tr>
-              <td><code>nf.protocolada</code></td>
-              <td><strong>M3 → M2 → ERP</strong></td>
-              <td>Cruza XML NF-e × OF, valida certidões, aciona atesto e fixa fila Art. 141.</td>
-              <td>Nota divergente e cobrança caótica na tesouraria.</td>
+              <td><code>nf.protocolada</code> / <code>nf.atestada</code></td>
+              <td><strong>M3 → M2 → Contab.</strong></td>
+              <td>Gera Recibo PDF, valida XML/CNDs, Fiscal atesta (Art. 140) e libera dossiê p/ download em lote.</td>
+              <td>Nota no WhatsApp, sem atesto e dupla digitação na Contabilidade.</td>
             </tr>
             <tr>
               <td><code>medicao.aprovada</code></td>
@@ -1412,8 +1411,8 @@
         </div>
         <div class="card">
           <span class="badge badge-emerald">SEC. ADMINISTRAÇÃO / FINANÇAS • PATROCINADOR</span>
-          <h3>"Cada secretaria no seu saldo e fim da fila na tesouraria"</h3>
-          <p><strong>Prova na Demo:</strong> Cotas por secretaria + trava 25%/50% de aditivos + conferência automática de XML NF-e + <strong>Ordem Cronológica (Art. 141)</strong> no Portal.</p>
+          <h3>"Cada secretaria no seu saldo e dossiê pronto para a Contabilidade"</h3>
+          <p><strong>Prova na Demo:</strong> Cotas por secretaria + trava 25%/50% de aditivos + conferência automática de XML NF-e + <strong>Caixa de Download em lote</strong> sem retrabalho no ERP.</p>
         </div>
         <div class="card">
           <span class="badge badge-cyan">SEC. OBRAS / ENGENHEIRO FISCAL • CAMPEÃO</span>

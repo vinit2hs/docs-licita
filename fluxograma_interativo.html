@@ -636,9 +636,9 @@
       badge: 'b-emerald', pkg: ['essencial', 'essencial_m6', 'completo'],
       desc: 'Empresas contratadas e construtoras que operam por acesso gratuito via CNPJ + Preposto formal, substituindo o caos de WhatsApp e notas em papel.',
       ops: [
-        'Aceite formal de OF/OS e resposta a notificações dentro do prazo legal',
-        'Envio de XML/PDF da NF-e, certidões negativas e pré-medições de obra',
-        'Aceite de pedidos de anuência de carona (ARP) e consulta à fila cronológica (Art. 141)'
+        'Aceite formal de OF/OS, ofícios (prorrogação, desistência, reequilíbrio) e resposta a esclarecimentos',
+        'Protocolo de XML/PDF da NF-e + certidões (Recibo PDF, 3 estados) e envio de pré-medições de obra',
+        'Aceite de pedidos de anuência de carona (ARP) e cadastro formal do Preposto (Art. 118)'
       ],
       value: 'Cria forte efeito rede local na cidade e reduz pressão presencial na tesouraria.'
     },
@@ -662,12 +662,12 @@
       id: 'gov-rules', x: 596, y: 152, w: 606, h: 60, kind: 'guard', color: '#F59E0B',
       code: 'TRAVAS LEGAIS EMBARCADAS — LEI Nº 14.133/2021 & LEI Nº 14.770/2023',
       title: 'Regras Preventivas de Execução, Obras & Adesão',
-      sub: 'Teto 25%/50% sem compensação • Segregação Art. 7º • Certidões • Ordem Art. 141 • Jogo de Planilha',
+      sub: 'Teto 25%/50% sem compensação • Segregação Art. 7º • Certidões • Recebimento Art. 140 • Jogo de Planilha',
       badge: 'b-amber', pkg: ['essencial', 'essencial_m6', 'completo'],
       desc: 'Camada leve de regras determinísticas aplicadas diretamente nas telas de execução, obras e adesão — sem burocracia de protocolo e sem IA gerando texto jurídico.',
       ops: [
         'Bloqueio de estouro de saldo/cota por secretaria e limite 25%/50% de aditivos sem compensação (TCU)',
-        'Validação de certidões (RFB, FGTS, CNDT, CEIS/CNEP) e trava anti-jogo de planilha em obras',
+        'Validação de certidões (RFB, FGTS, CNDT, CEIS/CNEP), Atesto Art. 140 e trava anti-jogo de planilha',
         'Filtro legal de carona municipal (Lei 14.770/2023: somente atas oriundas de licitação)'
       ],
       value: 'Protege o CPF de fiscais, secretários e Prefeito sem burocratizar a operação.'
@@ -688,28 +688,28 @@
     },
     {
       id: 'm2', x: 456, y: 286, w: 340, h: 136, kind: 'exec', color: '#10B981',
-      code: 'M2 • CORE EXECUÇÃO (FASE 1)', title: 'Saldo, Conferência & Liquidação', sub: 'Contratos, ARPs próprias, Art. 95, OF/OS, Aditivos, XML NF-e e Art. 141',
+      code: 'M2 • CORE EXECUÇÃO (FASE 1)', title: 'Saldo, Conferência & Atesto', sub: 'Contratos, ARPs próprias, Art. 95, OF/OS, Aditivos, XML NF-e e Caixa Contab.',
       badge: 'b-emerald', pkg: ['essencial', 'essencial_m6', 'completo'],
-      desc: 'Coração operacional da plataforma: controla saldos de Contratos, ARPs próprias e instrumentos do Art. 95 (NE/OF), confere entregas e notas fiscais e organiza a ordem cronológica de pagamentos.',
+      desc: 'Coração operacional da plataforma: controla saldos de Contratos, ARPs próprias e Art. 95 (NE/OF), valida entregas e NF-e (Art. 140 em 1 clique) e entrega dossiês prontos na Caixa de Entrada da Contabilidade — sem dupla digitação.',
       ops: [
         'Saldo global, por item e cotas por secretaria + emissão de OF/OS com pré-baixa de saldo',
         'Aditivos (25%/50% sem compensação + radar 90/60/30d) vs. Apostilamentos (reajuste/dotação)',
-        'Conferência XML NF-e × OF, Recebimento Art. 140, certidões automáticas e ocorrências/glosas',
-        'Ponte leve ERP (Empenho/Pagamento), Ordem Cronológica (Art. 141) e Relatório Final (Art. 174)'
+        'Conferência XML NF-e × OF, Atesto Art. 140 (1 clique), certidões automáticas e ocorrências/glosas',
+        'Caixa de Entrada Documental da Contabilidade (download em lote, sem fila) + Relatório Final (Art. 174)'
       ],
-      value: 'Acaba com estouro de saldo, notas no papel e contratos vencidos sem aviso.'
+      value: 'Acaba com estouro de saldo e notas no WhatsApp sem criar um segundo trabalho para a Contabilidade.'
     },
     {
       id: 'm3', x: 886, y: 286, w: 316, h: 136, kind: 'exec', color: '#10B981',
-      code: 'M3 • PORTAL DO FORNECEDOR (FASE 1)', title: 'Comunicação com Empresas', sub: 'CNPJ + Preposto Art. 118, OF/OS, NF-e, Pré-medição, Fila e Anuência',
+      code: 'M3 • PORTAL DO FORNECEDOR (FASE 1)', title: 'Comunicação & Protocolo NF-e', sub: 'Protocolo NF-e (3 estados, sem fila) + Ofícios Mão Dupla (Aditivos, Esclarecimentos)',
       badge: 'b-emerald', pkg: ['essencial', 'essencial_m6', 'completo'],
-      desc: 'Portal externo gratuito para empresas e construtoras interagirem formalmente com a prefeitura — substituindo WhatsApp e e-mails perdidos por trilha auditável.',
+      desc: 'Central oficial mão dupla (CNPJ + Preposto Art. 118) em 2 pilares: Protocolo Eletrônico de NF-e (NF-AAAA-NNNNNN com Recibo PDF e 3 estados, encerrando no Atesto) + Ofícios e Comunicações do Contrato (COM-AAAA-NNNNNN).',
       ops: [
-        'Aceite de OF/OS e recebimento de notificações formais com contagem de prazo de defesa',
-        'Upload de XML/PDF de NF-e, certidões negativas e pré-medições de obras (M4)',
-        'Acompanhamento transparente da fila cronológica (Art. 141) e aceite de anuência de carona (M6)'
+        'Protocolo NF-e (empenho opcional): Protocolada → Pendência/Devolvida → Atestada/Encaminhada à Contabilidade (sem fila)',
+        'Empresa → Município: OF/OS, pré-medição, prorrogação, desistência, reequilíbrio (M6), troca de marca e anuência de carona',
+        'Município → Empresa: início de aditivo, distrato, pedido de documentos, defesa e esclarecimentos (ex.: merenda escolar)'
       ],
-      value: 'Altíssima retenção (efeito rede local) e alívio imediato para a tesouraria.'
+      value: 'Substitui WhatsApp/papel com prova jurídica e zero dependência de integração ERP no MVP.'
     },
     {
       id: 'm6', x: 56, y: 510, w: 460, h: 146, kind: 'prices', color: '#F59E0B',
@@ -781,15 +781,15 @@
     },
     {
       id: 'ext-erp', x: 1280, y: 444, w: 272, h: 86, kind: 'ext', color: '#64748B',
-      code: 'CONVIVÊNCIA ERP-AGNÓSTICA', title: 'ERP Contábil (Ponte Leve)', sub: 'Nota de Empenho, Liquidação e Pagamento',
+      code: 'ZERO RETRABALHO CONTÁBIL', title: 'Contabilidade & ERP (F2)', sub: 'MVP: Download em Lote • Fase 2: API/CSV ERP',
       badge: 'b-slate', pkg: ['essencial', 'essencial_m6', 'completo'],
-      desc: 'Convive pacificamente com qualquer ERP municipal (Betha, Fiorilli, IPM, Elotech, Megasoft etc.) via importação leve de NE/Pagamento (arquivo/OCR) ou API aberta.',
+      desc: 'No MVP, a Contabilidade recebe apenas uma Caixa de Entrada Documental somente leitura para baixar dossiês já atestados (sem fila e sem dupla digitação). Na Fase 2, conectores ERP (api/import) sincronizam empenho e pagamento nos sistemas dominantes do PI.',
       ops: [
-        'Importação de Notas de Empenho (NE) vinculadas ao saldo do contrato/ARP',
-        'Exportação da liquidação atestada (NF-e + certidões + recebimento) para a contabilidade',
-        'Atualização do status "Pago" para fechar a fila cronológica no Portal do Fornecedor (M3)'
+        'MVP (Fase 1): Caixa de Entrada com filtros e download em lote (.zip) de NF-e + XML + certidões + atesto',
+        'Ordem cronológica, empenho, liquidação e pagamento permanecem 100% sob gestão do ERP contábil no MVP',
+        'Fase 2: Conectores opcionais nos 2–3 ERPs mais frequentes da base instalada'
       ],
-      value: 'Remove a objeção nº 1 da prefeitura: não exige trocar o sistema contábil.'
+      value: 'Elimina o risco de abandono por parte de equipes contábeis enxutas.'
     },
     {
       id: 'ext-caixa', x: 1280, y: 556, w: 272, h: 56, kind: 'ext', color: '#06B6D4',
@@ -870,14 +870,14 @@
     // Zone 2 -> Zone 3
     { id: 'e-hub-m1', from: 'data-hub', to: 'm1', label: 'dados + OCR', path: 'M 211 212 L 211 286', lx: 211, ly: 248, desc: 'Dados normalizados do PNCP, TCE-PI, OCR e planilhas .xlsx chegam ao M1 para validação matemática e saneamento em 3 passos.' },
     { id: 'e-hub-m6', from: 'data-hub', to: 'm6', label: 'índice PI + SINAPI', path: 'M 410 212 L 410 462 L 240 462 L 240 510', lx: 410, ly: 452, desc: 'Base indexada (PNCP PI/NE + TCE-PI + SINAPI-PI) alimenta o buscador híbrido de preços e o Radar de Atas para Adesão (M6).' },
-    { id: 'e-gov-m2', from: 'gov-rules', to: 'm2', label: 'travas 25/50% & 141', path: 'M 696 212 L 696 286', lx: 696, ly: 248, desc: 'Aplica automaticamente tetos de aditivos (25%/50% sem compensação), checagem de certidões e regras da ordem cronológica (Art. 141) no M2.' },
+    { id: 'e-gov-m2', from: 'gov-rules', to: 'm2', label: 'travas 25/50% & 140', path: 'M 696 212 L 696 286', lx: 696, ly: 248, desc: 'Aplica automaticamente tetos de aditivos (25%/50% sem compensação), checagem de certidões e regras do Recebimento Art. 140 no M2.' },
     { id: 'e-gov-m4', from: 'gov-rules', to: 'm4', label: 'trava jogo planilha', path: 'M 842 212 L 842 510', lx: 842, ly: 446, desc: 'Valida equilíbrio econômico/desconto global em aditivos de obra (anti-jogo de planilha), ART/RRT e alertas de paralisação (Art. 115) no M4.' },
 
     // Zone 3 Internal Flow (M1, M2, M3, M4, M6)
     { id: 'e-m1-m2', from: 'm1', to: 'm2', label: 'contrato.ingerido', path: 'M 366 344 L 456 344', lx: 411, ly: 330, desc: 'Evento contrato.ingerido ativa no M2 o contrato, ARP própria ou Art. 95 com itens validados, saldo inicial, vigência e fiscal designado.' },
     { id: 'e-m1-m4', from: 'm1', to: 'm4', label: 'planilha_obra.importada', path: 'M 310 422 L 310 478 L 690 478 L 690 510', lx: 505, ly: 476, desc: 'Evento planilha_obra.importada carrega no M4 a planilha orçamentária (.xlsx/OCR) com precisão de centavos, BDI e cronograma físico-financeiro.' },
-    { id: 'e-m2-m3', from: 'm2', to: 'm3', label: 'of.emitida', path: 'M 796 326 L 886 326', lx: 841, ly: 312, desc: 'Evento of.emitida reserva saldo da secretaria no M2 e dispara a Ordem de Fornecimento/Serviço para aceite do fornecedor no M3 (com alerta WhatsApp).' },
-    { id: 'e-m3-m2', from: 'm3', to: 'm2', label: 'nf.protocolada', path: 'M 886 382 L 796 382', lx: 841, ly: 398, desc: 'Evento nf.protocolada confere XML NF-e × OF/Contrato, valida certidões, aciona o atesto do fiscal (Art. 140) no M2 e fixa posição na fila cronológica.' },
+    { id: 'e-m2-m3', from: 'm2', to: 'm3', label: 'of.emitida / ofícios', path: 'M 796 326 L 886 326', lx: 841, ly: 312, desc: 'Evento of.emitida / comunicacao.aberta reserva saldo, envia OF/OS, inicia aditivo/distrato ou pede documentos e esclarecimentos (ex.: merenda) ao Preposto no M3.' },
+    { id: 'e-m3-m2', from: 'm3', to: 'm2', label: 'nf.protocolada / ofícios', path: 'M 886 382 L 796 382', lx: 841, ly: 398, desc: 'Protocola NF-e (Recibo PDF, 3 estados) com validação automática XML/CNDs para atesto em 1 clique do Fiscal no M2, além de ofícios de prorrogação, desistência e reequilíbrio.' },
     { id: 'e-m3-m4', from: 'm3', to: 'm4', label: 'pre_medicao.enviada', path: 'M 1044 422 L 1044 510', lx: 1098, ly: 464, desc: 'Construtora submete pré-medição e documentos fiscais pelo Portal (M3) para conferência de campo e aprovação do engenheiro fiscal no M4.' },
     { id: 'e-m4-m2', from: 'm4', to: 'm2', label: 'medicao.aprovada', path: 'M 756 510 L 756 422', lx: 706, ly: 464, desc: 'Evento medicao.aprovada abate o saldo financeiro do contrato de obra no M2, autoriza a emissão da NF-e e libera o processo para pagamento.' },
     { id: 'e-m6-m2', from: 'm6', to: 'm2', label: 'carona & preços', path: 'M 476 510 L 476 422', lx: 526, ly: 440, desc: 'Converte adesões a ARPs (caronas) direto em contratos vivos no M2 e fornece lastro de preço de mercado para aditivos, reequilíbrios e prorrogações.' },
@@ -887,7 +887,7 @@
     // Zone 3 -> Zone 4 (Outputs & External Ecosystem)
     { id: 'e-m2-m5', from: 'm2', to: 'm5', label: 'atos & relatório art. 174', path: 'M 796 296 L 822 296 L 822 232 L 1244 232 L 1244 102 L 1280 102', lx: 1108, ly: 228, desc: 'Contratos, aditivos, apostilamentos e Relatório Final (Art. 174) seguem do M2 ao M5 para publicação no PNCP, pacote TCE-PI e extrato DOM.' },
     { id: 'e-m4-m5', from: 'm4', to: 'm5', label: 'avanço & fotos GPS', path: 'M 1202 554 L 1236 554 L 1236 144 L 1280 144', lx: 1236, ly: 274, desc: 'Medições aprovadas, percentual da Curva S e fotos georreferenciadas do RDO atualizam o Mapa Público de Obras via M5.' },
-    { id: 'e-m2-erp', from: 'm2', to: 'ext-erp', label: 'ponte NE / liquidação', path: 'M 600 422 L 600 492 L 1246 492 L 1246 487 L 1280 487', lx: 954, ly: 492, desc: 'Sincronização leve sem trocar o ERP: importa Notas de Empenho/status Pago e exporta liquidações atestadas (NF-e + certidões + Art. 140).' },
+    { id: 'e-m2-erp', from: 'm2', to: 'ext-erp', label: 'nf.atestada (download)', path: 'M 600 422 L 600 492 L 1246 492 L 1246 487 L 1280 487', lx: 954, ly: 492, desc: 'Encerra o fluxo no MVP: disponibiliza o dossiê atestado (NF-e + XML + certidões + Termo Art. 140) na Caixa de Entrada da Contabilidade para download em lote, sem fila nem digitação no ERP.' },
     { id: 'e-m4-caixa', from: 'm4', to: 'ext-caixa', label: 'dossiê convênio', path: 'M 1202 584 L 1280 584', lx: 1241, ly: 570, desc: 'Exporta pacote estruturado de prestação de contas (Boletim de Medição, RDO, fotos GPS, ARTs e Curva S) para Caixa, Transferegov e TCE-PI.' },
     { id: 'e-m5-pncp', from: 'm5', to: 'ext-pncp-tce', label: 'PNCP + XLSX/PDF TCE-PI', path: 'M 1552 112 L 1568 112 L 1568 375 L 1552 375', lx: 1502, ly: 318, desc: 'Publica via API credenciada no PNCP (eficácia Art. 94) e gera em 1 clique planilhas Excel/CSV (;) e PDFs pesquisáveis no layout exato do TCE-PI (Contratos Web, Obras Web e TCEnvia — IN 02/2026).' },
     { id: 'e-m5-dom', from: 'm5', to: 'm5-plus', label: 'DOM Fase 2 (1 clique)', path: 'M 1416 170 L 1416 196', lx: 1484, ly: 183, desc: 'Na Fase 2 (Plano Completo), os extratos gerados no M5 são publicados em 1 clique no DOM Próprio com assinatura ICP-Brasil e PDF/A.' },
@@ -907,11 +907,11 @@
       ]
     },
     execucao: {
-      name: '2. Execução, Saldo, Conferência & Pagamento',
+      name: '2. Saldo, Protocolo NF-e & Comunicações',
       steps: [
-        { nodes: ['act-prefeitura', 'gov-rules', 'm2', 'm3'], edges: ['e-pref-gov', 'e-gov-m2', 'e-m2-m3'], text: '1. A secretaria emite a OF/OS no M2 dentro da sua cota de saldo (of.emitida). O saldo é reservado automaticamente e o fornecedor recebe notificação acionável no Portal (M3) e WhatsApp.' },
-        { nodes: ['act-empresas', 'm3', 'm2', 'core-auth'], edges: ['e-emp-m3', 'e-m3-m2'], text: '2. O fornecedor envia XML da NF-e e certidões no M3 (nf.protocolada). O sistema cruza XML × OF, checa RFB/FGTS/CNDT/CEIS, aciona o atesto do fiscal (Art. 140) e fixa a posição na Ordem Cronológica (Art. 141).' },
-        { nodes: ['m2', 'ext-erp', 'm5', 'ext-pncp-tce'], edges: ['e-m2-erp', 'e-m2-m5', 'e-m5-pncp'], text: '3. A ponte leve sincroniza Empenho e Pagamento com o ERP sem trocá-lo, enquanto o M5 publica no PNCP e gera em 1 clique planilhas Excel/CSV (;) + PDFs pesquisáveis no layout exato do TCE-PI (IN 02/2026).' }
+        { nodes: ['act-prefeitura', 'gov-rules', 'm2', 'm3'], edges: ['e-pref-gov', 'e-gov-m2', 'e-m2-m3'], text: '1. A secretaria emite OF/OS no M2 (reservando cota) ou abre comunicação formal (ex.: aditivo, documentos ou esclarecimentos sobre merenda) notificando o Preposto no M3 e WhatsApp.' },
+        { nodes: ['act-empresas', 'm3', 'm2', 'core-auth'], edges: ['e-emp-m3', 'e-m3-m2'], text: '2. A empresa protocola XML/PDF da NF-e + certidões (empenho opcional) e recebe Recibo PDF (Status 1: Protocolada). Validação automática barra erros (Pendência/Devolvida); se OK, o Fiscal atesta (Art. 140) em 1 clique.' },
+        { nodes: ['m2', 'ext-erp', 'm5', 'ext-pncp-tce'], edges: ['e-m2-erp', 'e-m2-m5', 'e-m5-pncp'], text: '3. Status encerra em "Atestada — Encaminhada à Contabilidade" (sem fila): a Contabilidade apenas baixa os dossiês em lote (zero digitação), enquanto o M5 publica no PNCP e gera Excel/CSV + PDF pesquisável TCE-PI.' }
       ]
     },
     obras: {
