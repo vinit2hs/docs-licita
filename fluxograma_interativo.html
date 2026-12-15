@@ -497,12 +497,11 @@
   <!-- SUBBAR: COMMERCIAL PACKAGES -->
   <div class="subbar">
     <div class="subbar-left" id="pkgTabs">
-      <span class="subbar-label">Visualizar Pacote Comercial:</span>
+      <span class="subbar-label">Visualizar Plano Comercial:</span>
       <button class="pkg-btn active" data-pkg="none">Todos os Módulos</button>
-      <button class="pkg-btn" data-pkg="avulso">Avulso: Preços &amp; Atas (Fase 1)</button>
-      <button class="pkg-btn" data-pkg="essencial">Plano Essencial: Execução + Obras (Fase 1)</button>
-      <button class="pkg-btn" data-pkg="essencial_m6">Essencial + Combo M6 (Fase 1)</button>
-      <button class="pkg-btn" data-pkg="completo">Plano Completo: + DOM Próprio (Fase 2)</button>
+      <button class="pkg-btn" data-pkg="essencial">1. Plano Essencial (Core Contratos)</button>
+      <button class="pkg-btn" data-pkg="profissional">2. ★ Plano Profissional (+ Obras + Preços)</button>
+      <button class="pkg-btn" data-pkg="governanca">3. Plano Governança (+ BI, TCE, DOM F2)</button>
     </div>
     <div style="color:var(--text-muted); white-space:nowrap;">Clique em módulos, eventos ou serviços do Core</div>
   </div>
@@ -579,9 +578,9 @@
     <div class="legend">
       <span class="leg-item"><i class="leg-dot" style="background:#3B82F6;"></i> Ingestão (M1)</span>
       <span class="leg-item"><i class="leg-dot" style="background:#10B981;"></i> Core Saldo &amp; Portal (M2–M3)</span>
-      <span class="leg-item"><i class="leg-dot" style="background:#06B6D4;"></i> Obras no Essencial (M4)</span>
-      <span class="leg-item"><i class="leg-dot" style="background:#F59E0B;"></i> Preços &amp; Atas (M6)</span>
-      <span class="leg-item"><i class="leg-dot" style="background:#8B5CF6;"></i> Publicação &amp; DOM Fase 2 (M5)</span>
+      <span class="leg-item"><i class="leg-dot" style="background:#06B6D4;"></i> Obras — Profissional (M4)</span>
+      <span class="leg-item"><i class="leg-dot" style="background:#F59E0B;"></i> Preços &amp; Atas — Profissional (M6)</span>
+      <span class="leg-item"><i class="leg-dot" style="background:#8B5CF6;"></i> Publicação &amp; DOM Governança (M5)</span>
       <span class="leg-item"><i class="leg-dot" style="background:#0F766E;"></i> Platform Core (Camada 0)</span>
     </div>
     <div>Arraste para mover • Scroll para zoom • Clique nas setas para ver o evento • Tecla P recolhe painel</div>
@@ -597,7 +596,7 @@
     {
       id: 'src-externo', x: 56, y: 46, w: 246, h: 52, kind: 'actor', color: '#06B6D4',
       code: 'FONTES OFICIAIS (LEITURA)', title: 'PNCP, TCE-PI & SINAPI-PI', sub: 'Contratos, compras, atas e tabelas Caixa',
-      badge: 'b-cyan', pkg: ['avulso', 'essencial', 'essencial_m6', 'completo'],
+      badge: 'b-cyan', pkg: ['essencial', 'profissional', 'governanca'],
       desc: 'Fontes públicas oficiais consumidas em modo leitura: API pública do PNCP (contratos, compras/itens e atas), dados abertos/murais do TCE-PI (sem API de escrita) e tabelas mensais SINAPI-PI/SICRO.',
       ops: [
         'Leitura automática de contratos e licitações do CNPJ do município no PNCP',
@@ -609,7 +608,7 @@
     {
       id: 'act-legados', x: 320, y: 46, w: 246, h: 52, kind: 'actor', color: '#3B82F6',
       code: 'UPLOAD SEM DIGITAÇÃO', title: 'Legados (IA/OCR & .xlsx)', sub: 'Servidor sobe PDF e a IA preenche tudo',
-      badge: 'b-blue', pkg: ['essencial', 'essencial_m6', 'completo'],
+      badge: 'b-blue', pkg: ['essencial', 'profissional', 'governanca'],
       desc: 'Documentos de processos já em andamento na prefeitura: contratos assinados escaneados, termos aditivos, Notas de Empenho (NE) e planilhas orçamentárias de obras em Excel (.xlsx).',
       ops: [
         'Servidor faz apenas o upload do PDF: a IA lê e extrai partes, vigência, itens, quantidades e valores',
@@ -621,7 +620,7 @@
     {
       id: 'act-prefeitura', x: 596, y: 46, w: 294, h: 52, kind: 'actor', color: '#10B981',
       code: 'ATORES INTERNOS', title: 'Gestores, Fiscais & Engenheiros', sub: 'Secretarias, Obras, Finanças e Controladoria',
-      badge: 'b-emerald', pkg: ['avulso', 'essencial', 'essencial_m6', 'completo'],
+      badge: 'b-emerald', pkg: ['essencial', 'profissional', 'governanca'],
       desc: 'Operadores diários da execução municipal: gestores e fiscais de contrato, engenheiros fiscais de obra, secretários, tesouraria, compras e controladoria interna.',
       ops: [
         'Emissão de OF/OS, conferência de XML NF-e e atesto formal (Art. 140)',
@@ -633,7 +632,7 @@
     {
       id: 'act-empresas', x: 908, y: 46, w: 294, h: 52, kind: 'actor', color: '#10B981',
       code: 'ATORES EXTERNOS', title: 'Fornecedores & Construtoras', sub: 'Preposto Art. 118, NF-e, medições e caronas',
-      badge: 'b-emerald', pkg: ['essencial', 'essencial_m6', 'completo'],
+      badge: 'b-emerald', pkg: ['essencial', 'profissional', 'governanca'],
       desc: 'Empresas contratadas e construtoras que operam por acesso gratuito via CNPJ + Preposto formal, substituindo o caos de WhatsApp e notas em papel.',
       ops: [
         'Aceite formal de OF/OS, ofícios (prorrogação, desistência, reequilíbrio) e resposta a esclarecimentos',
@@ -649,7 +648,7 @@
       code: 'CAMADA ÚNICA DE COLETA & IA DE EXTRAÇÃO (FASE 1)',
       title: 'Pipeline PNCP + TCE-PI + SINAPI-PI + IA Documental',
       sub: 'IA leitora de PDFs (zero digitação), busca semântica e checagem matemática para M1, M4 e M6',
-      badge: 'b-cyan', pkg: ['avulso', 'essencial', 'essencial_m6', 'completo'],
+      badge: 'b-cyan', pkg: ['essencial', 'profissional', 'governanca'],
       desc: 'Motor único que coleta fontes oficiais e aplica IA de leitura documental (Document AI) para estruturar PDFs sem digitação manual — servindo simultaneamente M1 (Ingestão), M4 (Obras) e M6 (Preços & Atas).',
       ops: [
         'Cruza PNCP Contratos × Compras/Resultados para superar a ausência de itens no endpoint de contrato',
@@ -663,7 +662,7 @@
       code: 'TRAVAS LEGAIS EMBARCADAS — LEI Nº 14.133/2021 & LEI Nº 14.770/2023',
       title: 'Regras Preventivas de Execução, Obras & Adesão',
       sub: 'Teto 25%/50% sem compensação • Segregação Art. 7º • Certidões • Recebimento Art. 140 • Jogo de Planilha',
-      badge: 'b-amber', pkg: ['essencial', 'essencial_m6', 'completo'],
+      badge: 'b-amber', pkg: ['essencial', 'profissional', 'governanca'],
       desc: 'Camada leve de regras determinísticas aplicadas diretamente nas telas de execução, obras e adesão — sem burocracia de protocolo e sem IA gerando texto jurídico.',
       ops: [
         'Bloqueio de estouro de saldo/cota por secretaria e limite 25%/50% de aditivos sem compensação (TCU)',
@@ -677,7 +676,7 @@
     {
       id: 'm1', x: 56, y: 286, w: 310, h: 136, kind: 'ingest', color: '#3B82F6',
       code: 'M1 • INGESTÃO INTELIGENTE COM IA (FASE 1)', title: 'Onboarding Zero Digitação', sub: 'PNCP + TCE-PI + IA leitora de PDFs/NEs + .xlsx + Saneamento 3 passos',
-      badge: 'b-blue', pkg: ['essencial', 'essencial_m6', 'completo'],
+      badge: 'b-blue', pkg: ['essencial', 'profissional', 'governanca'],
       desc: 'Elimina o cadastro manual de contratos: importa a carteira vigente pelo CNPJ via PNCP + TCE-PI e usa IA de Leitura Documental para extrair automaticamente todos os campos de PDFs em andamento, aditivos e Notas de Empenho.',
       ops: [
         'Pipeline em 3 camadas: Capa PNCP/TCE-PI → Itens da Compra PNCP → IA Extratora de PDFs / .xlsx',
@@ -689,7 +688,7 @@
     {
       id: 'm2', x: 456, y: 286, w: 340, h: 136, kind: 'exec', color: '#10B981',
       code: 'M2 • CORE EXECUÇÃO (FASE 1)', title: 'Saldo, Conferência & Atesto', sub: 'Contratos, ARPs próprias, Art. 95, OF/OS, Aditivos, XML NF-e e Caixa Contab.',
-      badge: 'b-emerald', pkg: ['essencial', 'essencial_m6', 'completo'],
+      badge: 'b-emerald', pkg: ['essencial', 'profissional', 'governanca'],
       desc: 'Coração operacional da plataforma: controla saldos de Contratos, ARPs próprias e Art. 95 (NE/OF), valida entregas e NF-e (Art. 140 em 1 clique) e entrega dossiês prontos na Caixa de Entrada da Contabilidade — sem dupla digitação.',
       ops: [
         'Saldo global, por item e cotas por secretaria + emissão de OF/OS com pré-baixa de saldo',
@@ -702,7 +701,7 @@
     {
       id: 'm3', x: 886, y: 286, w: 316, h: 136, kind: 'exec', color: '#10B981',
       code: 'M3 • PORTAL DO FORNECEDOR (FASE 1)', title: 'Comunicação & Protocolo NF-e', sub: 'Protocolo NF-e (3 estados, sem fila) + Ofícios Mão Dupla (Aditivos, Esclarecimentos)',
-      badge: 'b-emerald', pkg: ['essencial', 'essencial_m6', 'completo'],
+      badge: 'b-emerald', pkg: ['essencial', 'profissional', 'governanca'],
       desc: 'Central oficial mão dupla (CNPJ + Preposto Art. 118) em 2 pilares: Protocolo Eletrônico de NF-e (NF-AAAA-NNNNNN com Recibo PDF e 3 estados, encerrando no Atesto) + Ofícios e Comunicações do Contrato (COM-AAAA-NNNNNN).',
       ops: [
         'Protocolo NF-e (empenho opcional): Protocolada → Pendência/Devolvida → Atestada/Encaminhada à Contabilidade (sem fila)',
@@ -713,10 +712,10 @@
     },
     {
       id: 'm6', x: 56, y: 510, w: 460, h: 146, kind: 'prices', color: '#F59E0B',
-      code: 'M6 • PREÇOS & ATAS / CARONA (FASE 1 • DUAL: AVULSO OU COMBO)',
+      code: 'M6 • PREÇOS & ATAS / CARONA (PLANO PROFISSIONAL • FASE 1)',
       title: 'Busca de Preços & Radar de Atas para Adesão',
       sub: 'PNCP + TCE-PI + SINAPI-PI/SICRO • Filtro Lei 14.770/23 • Vantajosidade em 1 clique + Ofício de Anuência',
-      badge: 'b-amber', pkg: ['avulso', 'essencial_m6', 'completo'],
+      badge: 'b-amber', pkg: ['profissional', 'governanca'],
       desc: 'Módulo unificado de inteligência regional (foco Piauí/Nordeste): resolve tanto a pesquisa de preços para aditivos, reequilíbrios, prorrogações e obras quanto a busca de Atas de terceiros prontas para carona.',
       ops: [
         'Busca híbrida (texto + semântica) com normalização de unidade e mediana saneada (outliers)',
@@ -724,29 +723,29 @@
         'Teto legal 50%/200%, comparativo de mercado automático (Art. 86 §2º) e disparo de anuência via M3',
         'Tabelas SINAPI-PI / SICRO integradas para justificar itens novos em aditivos de obras (M4)'
       ],
-      value: 'Vendável avulso como "Cavalo de Troia" de entrada rápida no Piauí ou incluso no Plano Completo.'
+      value: 'Junto com M4 Obras, forma o combo irresistível que concentra 70%+ das vendas no Plano Profissional.'
     },
     {
       id: 'm4', x: 616, y: 510, w: 586, h: 146, kind: 'obras', color: '#06B6D4',
-      code: 'M4 • OBRAS PÚBLICAS (FASE 1 — INCLUSO NO PLANO ESSENCIAL)',
+      code: 'M4 • OBRAS PÚBLICAS (PLANO PROFISSIONAL • FASE 1)',
       title: 'Fiscalização de Obras, Medições & Mapa Público',
       sub: 'Planilha .xlsx + SINAPI-PI/BDI • Trava Anti-Jogo de Planilha • Curva S • RDO Mobile Offline GPS • Convênios',
-      badge: 'b-cyan', pkg: ['essencial', 'essencial_m6', 'completo'],
-      desc: 'Vertical de engenharia 100% focada na execução e fiscalização (sem competir com orçamentação pré-obra) — ataca um dos maiores gargalos municipais diretamente dentro do Plano Essencial.',
+      badge: 'b-cyan', pkg: ['profissional', 'governanca'],
+      desc: 'Vertical de engenharia 100% focada na execução e fiscalização (sem competir com orçamentação pré-obra) — ataca um dos maiores gargalos municipais e lidera a conversão para o Plano Profissional.',
       ops: [
         'Importação exata de planilha .xlsx (precisão de centavos para Caixa) ou PDF/OCR + ART/RRT',
         'Diário de Obras (RDO) Mobile/PWA offline com fotos georreferenciadas (GPS + timestamp)',
         'Boletim de Medição vinculado à Curva S e ao saldo no M2 + trava anti-jogo de planilha (SINAPI-PI)',
         'Gestão de Convênios (Caixa/Transferegov), alerta de obra paralisada (Art. 115) e Mapa Público'
       ],
-      value: 'Maior gancho político para o Prefeito aprovar o Plano Essencial imediatamente.'
+      value: 'Maior gancho político para o Prefeito aprovar o Plano Profissional imediatamente.'
     },
 
     // ZONE 4: PUBLICATION, PHASE-2 DOM & EXTERNAL ECOSYSTEM
     {
       id: 'm5', x: 1280, y: 54, w: 272, h: 116, kind: 'pub', color: '#8B5CF6',
       code: 'M5 • PUBLICAÇÃO MVP (FASE 1)', title: 'PNCP, TCE-PI & Portal LGPD', sub: 'PNCP escrita • Gerador Excel/CSV + PDF Pesquisável TCE-PI • Extrato DOM',
-      badge: 'b-violet', pkg: ['essencial', 'essencial_m6', 'completo'],
+      badge: 'b-violet', pkg: ['essencial', 'profissional', 'governanca'],
       desc: 'Central de publicidade oficial da Fase 1: publica via API credenciada no PNCP, gera em 1 clique planilhas Excel/CSV (;) e PDFs pesquisáveis no layout exato do TCE-PI (Contratos Web, Obras Web e TCEnvia), monta extratos DOM-PI e alimenta o Portal Público.',
       ops: [
         'PNCP Escrita (API credenciada): contratos, aditivos, apostilamentos, PDFs e Relatório Art. 174',
@@ -757,9 +756,9 @@
     },
     {
       id: 'm5-plus', x: 1280, y: 196, w: 272, h: 104, kind: 'pub2', color: '#A855F7',
-      code: 'M5 PLUS • FASE 2 (PLANO COMPLETO)', title: 'DOM Próprio (ICP-Brasil)', sub: 'PDF/A, TSA, QR Code + Kit Projeto de Lei (Prefeitura e Câmara)',
-      badge: 'b-violet', pkg: ['completo'],
-      desc: 'Diário Oficial Municipal white-label lançado na Fase 2 como alavanca do Plano Completo: publica atos contratuais em 1 clique e todos os atos gerais (decretos, portarias, leis) da Prefeitura e Câmara.',
+      code: 'M5 PLUS • PLANO GOVERNANÇA (FASE 2)', title: 'DOM Próprio (ICP-Brasil)', sub: 'PDF/A, TSA, QR Code + Kit Projeto de Lei (Prefeitura e Câmara)',
+      badge: 'b-violet', pkg: ['governanca'],
+      desc: 'Diário Oficial Municipal white-label lançado na Fase 2 como alavanca do Plano Governança: publica atos contratuais em 1 clique e todos os atos gerais (decretos, portarias, leis) da Prefeitura e Câmara.',
       ops: [
         'Diagramação automática PDF/A 2 colunas + Assinatura Digital ICP-Brasil (A1/A3) + Carimbo TSA',
         'Hash SHA-256, QR Code de autenticidade e portal público com busca por palavra-chave',
@@ -770,7 +769,7 @@
     {
       id: 'ext-pncp-tce', x: 1280, y: 332, w: 272, h: 86, kind: 'ext', color: '#64748B',
       code: 'CONTROLE & EFICÁCIA', title: 'PNCP (Escrita) & TCE-PI', sub: 'Art. 94 • Contratos/Obras Web & TCEnvia',
-      badge: 'b-slate', pkg: ['essencial', 'essencial_m6', 'completo'],
+      badge: 'b-slate', pkg: ['essencial', 'profissional', 'governanca'],
       desc: 'Integração direta com API de escrita do PNCP (após credenciamento SERPRO) e exportação padronizada em Excel/CSV (;) + PDF pesquisável para upload sem rejeição no Contratos Web, Obras Web e TCEnvia.',
       ops: [
         'Envio autenticado JWT vinculado ao CNPJ de cada prefeitura autorizada no PNCP',
@@ -782,19 +781,19 @@
     {
       id: 'ext-erp', x: 1280, y: 444, w: 272, h: 86, kind: 'ext', color: '#64748B',
       code: 'ZERO RETRABALHO CONTÁBIL', title: 'Contabilidade & ERP (F2)', sub: 'MVP: Download em Lote • Fase 2: API/CSV ERP',
-      badge: 'b-slate', pkg: ['essencial', 'essencial_m6', 'completo'],
-      desc: 'No MVP, a Contabilidade recebe apenas uma Caixa de Entrada Documental somente leitura para baixar dossiês já atestados (sem fila e sem dupla digitação). Na Fase 2, conectores ERP (api/import) sincronizam empenho e pagamento nos sistemas dominantes do PI.',
+      badge: 'b-slate', pkg: ['essencial', 'profissional', 'governanca'],
+      desc: 'No MVP, a Contabilidade recebe apenas uma Caixa de Entrada Documental somente leitura para baixar dossiês já atestados (sem fila e sem dupla digitação). Na Fase 2 (Plano Governança), conectores ERP (api/import) sincronizam empenho e pagamento nos sistemas dominantes do PI.',
       ops: [
         'MVP (Fase 1): Caixa de Entrada com filtros e download em lote (.zip) de NF-e + XML + certidões + atesto',
         'Ordem cronológica, empenho, liquidação e pagamento permanecem 100% sob gestão do ERP contábil no MVP',
-        'Fase 2: Conectores opcionais nos 2–3 ERPs mais frequentes da base instalada'
+        'Fase 2 (Plano Governança): Conectores opcionais nos 2–3 ERPs mais frequentes da base instalada'
       ],
       value: 'Elimina o risco de abandono por parte de equipes contábeis enxutas.'
     },
     {
       id: 'ext-caixa', x: 1280, y: 556, w: 272, h: 56, kind: 'ext', color: '#06B6D4',
       code: 'CONVÊNIOS & REPASSES', title: 'Caixa / Transferegov / TCE', sub: 'Dossiês técnicos de obras e medições',
-      badge: 'b-cyan', pkg: ['essencial', 'essencial_m6', 'completo'],
+      badge: 'b-cyan', pkg: ['profissional', 'governanca'],
       desc: 'Exportação padronizada de Boletins de Medição, RDO, fotos GPS, ARTs e Curva S para prestação de contas de convênios federais e estaduais.',
       ops: [
         'Dossiê de medição em PDF/A pronto para Caixa, FNDE e Transferegov',
@@ -805,7 +804,7 @@
     {
       id: 'ext-cidadao', x: 1280, y: 626, w: 272, h: 56, kind: 'ext', color: '#8B5CF6',
       code: 'TRANSPARÊNCIA ATIVA', title: 'Cidadão & Mapa Público', sub: 'Contratos LGPD, Obras GPS e DOM',
-      badge: 'b-violet', pkg: ['essencial', 'essencial_m6', 'completo'],
+      badge: 'b-violet', pkg: ['essencial', 'profissional', 'governanca'],
       desc: 'Vitrine pública da prefeitura: consulta aberta de contratos/aditivos tarjados pela LGPD, Mapa Interativo de Obras com fotos e (na Fase 2) edições oficiais do DOM.',
       ops: [
         'Mapa georreferenciado de obras com avanço físico-financeiro e fotos de campo',
@@ -818,7 +817,7 @@
     {
       id: 'core-ssot', x: 46, y: 758, w: 288, h: 118, kind: 'core', color: '#10B981',
       code: 'CORE 01 • SSOT', title: 'Dados Mestres & Precisão', sub: 'Itens, cotas, fornecedores e cálculo exato',
-      badge: 'b-emerald', pkg: ['avulso', 'essencial', 'essencial_m6', 'completo'],
+      badge: 'b-emerald', pkg: ['essencial', 'profissional', 'governanca'],
       desc: 'Base única estruturada de itens, secretarias, cotas de saldo, fornecedores e convênios com precisão aritmética rigorosa (evita erros de centavos em medições Caixa).',
       ops: ['Estrutura única de contrato/ARP/Art. 95 e itens unitários', 'Motor matemático sem erro de arredondamento', 'Cadastro unificado de fornecedores e prepostos'],
       value: 'Garante integridade total entre ingestão, saldo, NF-e e medições de obra.'
@@ -826,7 +825,7 @@
     {
       id: 'core-rbac', x: 350, y: 758, w: 288, h: 118, kind: 'core', color: '#10B981',
       code: 'CORE 02 • GOVERNANÇA', title: 'RBAC, Portarias & Art. 7º', sub: 'Fiscais, gestores e segregação nativa',
-      badge: 'b-emerald', pkg: ['avulso', 'essencial', 'essencial_m6', 'completo'],
+      badge: 'b-emerald', pkg: ['essencial', 'profissional', 'governanca'],
       desc: 'Multi-tenant por município com controle de secretarias, cadastro de Portarias de Fiscais/Gestores (com alerta de vencimento) e travas de segregação de funções.',
       ops: ['Perfis granulares por secretaria e obra (usuários ilimitados)', 'Vínculo obrigatório de portaria de fiscal titular/suplente', 'Trava de conflito de funções (Art. 7º, §1º)'],
       value: 'Permite engajar 100% dos fiscais sem custo adicional por licença.'
@@ -834,7 +833,7 @@
     {
       id: 'core-auth', x: 654, y: 758, w: 288, h: 118, kind: 'core', color: '#10B981',
       code: 'CORE 03 • AUTENTICIDADE', title: 'Assinatura & PDF/A', sub: 'Atos internos, ICP/Gov.br e SHA-256',
-      badge: 'b-emerald', pkg: ['avulso', 'essencial', 'essencial_m6', 'completo'],
+      badge: 'b-emerald', pkg: ['essencial', 'profissional', 'governanca'],
       desc: 'Assinatura eletrônica ágil para atos internos de execução (OF/OS, recebimentos, RDO e medições), preservação em PDF/A e guarda de contratos assinados em ICP-Brasil/Gov.br.',
       ops: ['Assinatura rápida em lote para fiscais e gestores', 'Carimbo de data/hora e hash SHA-256 em cada peça', 'Validação pública por QR Code'],
       value: 'Validade jurídica sem a lentidão burocrática de sistemas de protocolo.'
@@ -842,7 +841,7 @@
     {
       id: 'core-alert', x: 958, y: 758, w: 288, h: 118, kind: 'core', color: '#10B981',
       code: 'CORE 04 • ORQUESTRAÇÃO', title: 'Eventos & WhatsApp', sub: 'Alertas de prazo com link acionável',
-      badge: 'b-emerald', pkg: ['avulso', 'essencial', 'essencial_m6', 'completo'],
+      badge: 'b-emerald', pkg: ['essencial', 'profissional', 'governanca'],
       desc: 'Barramento de eventos entre M1–M6 e motor de notificações acionáveis via WhatsApp/E-mail com links diretos (sem exigir que o servidor fique abrindo caixa de entrada).',
       ops: ['Régua automática de vigência (90/60/30 dias) e saldos críticos', 'Alertas de prazos PNCP (Art. 94) e TCE-PI (IN 02/2026)', 'Links seguros para atesto rápido do fiscal e aceite do fornecedor'],
       value: 'Garante adoção real no dia a dia de prefeituras com equipes enxutas.'
@@ -850,7 +849,7 @@
     {
       id: 'core-lgpd', x: 1262, y: 758, w: 288, h: 118, kind: 'core', color: '#10B981',
       code: 'CORE 05 • SEGURANÇA', title: 'Auditoria WORM & LGPD', sub: 'Logs imutáveis e tarjamento público',
-      badge: 'b-emerald', pkg: ['avulso', 'essencial', 'essencial_m6', 'completo'],
+      badge: 'b-emerald', pkg: ['essencial', 'profissional', 'governanca'],
       desc: 'Trilha forense imutável (quem alterou saldo, aprovou medição ou publicou ato) combinada com higienização automática de dados pessoais sensíveis na transparência.',
       ops: ['Log WORM completo (usuário, IP, timestamp, antes/depois)', 'Tarjamento automático de CPF/RG/telefone em anexos públicos', 'Segurança multi-tenant e backup contínuo'],
       value: 'Blindagem probatória em auditorias do TCE-PI e conformidade LGPD.'
@@ -890,7 +889,7 @@
     { id: 'e-m2-erp', from: 'm2', to: 'ext-erp', label: 'nf.atestada (download)', path: 'M 600 422 L 600 492 L 1246 492 L 1246 487 L 1280 487', lx: 954, ly: 492, desc: 'Encerra o fluxo no MVP: disponibiliza o dossiê atestado (NF-e + XML + certidões + Termo Art. 140) na Caixa de Entrada da Contabilidade para download em lote, sem fila nem digitação no ERP.' },
     { id: 'e-m4-caixa', from: 'm4', to: 'ext-caixa', label: 'dossiê convênio', path: 'M 1202 584 L 1280 584', lx: 1241, ly: 570, desc: 'Exporta pacote estruturado de prestação de contas (Boletim de Medição, RDO, fotos GPS, ARTs e Curva S) para Caixa, Transferegov e TCE-PI.' },
     { id: 'e-m5-pncp', from: 'm5', to: 'ext-pncp-tce', label: 'PNCP + XLSX/PDF TCE-PI', path: 'M 1552 112 L 1568 112 L 1568 375 L 1552 375', lx: 1502, ly: 318, desc: 'Publica via API credenciada no PNCP (eficácia Art. 94) e gera em 1 clique planilhas Excel/CSV (;) e PDFs pesquisáveis no layout exato do TCE-PI (Contratos Web, Obras Web e TCEnvia — IN 02/2026).' },
-    { id: 'e-m5-dom', from: 'm5', to: 'm5-plus', label: 'DOM Fase 2 (1 clique)', path: 'M 1416 170 L 1416 196', lx: 1484, ly: 183, desc: 'Na Fase 2 (Plano Completo), os extratos gerados no M5 são publicados em 1 clique no DOM Próprio com assinatura ICP-Brasil e PDF/A.' },
+    { id: 'e-m5-dom', from: 'm5', to: 'm5-plus', label: 'DOM Governança (F2)', path: 'M 1416 170 L 1416 196', lx: 1484, ly: 183, desc: 'Na Fase 2 (Plano Governança), os extratos gerados no M5 são publicados em 1 clique no DOM Próprio com assinatura ICP-Brasil e PDF/A.' },
     { id: 'e-m5-cid', from: 'm5-plus', to: 'ext-cidadao', label: 'Transparência & DOM', path: 'M 1552 250 L 1574 250 L 1574 654 L 1552 654', lx: 1504, ly: 616, desc: 'Expõe ao cidadão o Portal de Contratos LGPD, o Mapa Georreferenciado de Obras e (na Fase 2) as edições oficiais pesquisáveis do DOM Próprio.' }
   ];
 
@@ -915,7 +914,7 @@
       ]
     },
     obras: {
-      name: '3. Jornada de Obras Públicas (Plano Essencial)',
+      name: '3. Jornada de Obras Públicas (Plano Profissional)',
       steps: [
         { nodes: ['act-legados', 'm1', 'm4', 'm6'], edges: ['e-leg-hub', 'e-hub-m1', 'e-m1-m4', 'e-m6-m4'], text: '1. A planilha contratual da obra entra via Excel (.xlsx) ou OCR no M1 → M4 com precisão de centavos, vinculada à base SINAPI-PI/SICRO (M6), BDI, ART/RRT e Curva S.' },
         { nodes: ['act-empresas', 'm3', 'm4', 'gov-rules'], edges: ['e-emp-m3', 'e-m3-m4', 'e-gov-m4'], text: '2. A construtora envia a pré-medição pelo M3; o engenheiro fiscal registra o Diário de Obras (RDO) Mobile Offline com foto + GPS e valida o Boletim sob a trava anti-jogo de planilha.' },
@@ -934,10 +933,9 @@
 
   const PACKAGES = {
     none: { name: 'Todos os Módulos', desc: 'Arquitetura completa remodelada: 6 Módulos (Fase 1) + DOM Próprio M5 Plus (Fase 2) + Platform Core Enxuto.' },
-    avulso: { name: 'Avulso — Preços & Atas / Carona (Fase 1)', desc: 'Entrada rápida de baixo atrito no Piauí: Busca de Preços (PNCP + TCE-PI + SINAPI-PI) + Radar de Atas para Adesão (Lei 14.770/23). Porta de entrada para o Essencial.' },
-    essencial: { name: 'Plano Essencial — Execução + Obras (Fase 1)', desc: 'Carro-chefe da Fase 1: Onboarding com IA (M1) + Saldo & Conferência (M2) + Portal do Fornecedor (M3) + Obras Públicas (M4) + Publicação MVP (PNCP, Gerador Excel/CSV + PDF Pesquisável TCE-PI, Extrato DOM-PI e Mapa Público).' },
-    essencial_m6: { name: 'Plano Essencial + Combo M6 (Fase 1)', desc: 'Todos os 6 módulos da Fase 1 operando integrados: Execução, Obras, Portal, Publicação MVP + Inteligência de Preços & Caronas regionalizados no Piauí.' },
-    completo: { name: 'Plano Completo — Com DOM Próprio (Fase 2)', desc: 'Tudo da Fase 1 (incluindo M4 Obras e M6 Preços/Atas) + M5 Plus DOM Próprio (ICP-Brasil + Kit Projeto de Lei) substituindo ~R$ 4 mil/mês de diário terceirizado no PI.' }
+    essencial: { name: '1. Plano Essencial — Core Pós-Contrato', desc: 'Core completo desde o início: Onboarding com IA (M1) + Saldos & Conferência (M2) + Portal do Fornecedor (M3) + Publicação Contratos (PNCP, Gerador TCE-PI Contratos Web/TCEnvia, Extrato DOM-PI e Portal LGPD).' },
+    profissional: { name: '2. ★ Plano Profissional — Carro-Chefe (Foco 70%+)', desc: 'Tudo do Essencial + M4 Obras Públicas (RDO offline GPS, Medições, Curva S, SINAPI-PI, Convênios, TCE Obras Web e Mapa Público) + M6 Pesquisa de Preços & Carona em Atas (PNCP + TCE-PI + SINAPI-PI).' },
+    governanca: { name: '3. Plano Governança — Prefeitura Total & DOM', desc: 'Tudo do Profissional + Painel Executivo do Prefeito (BI + WhatsApp) + Dossiê 1 Clique ("Botão TCE/Caixa") + Multi-CNPJ (Fundos/Câmara) + na Fase 2: M5 Plus DOM Próprio (ICP-Brasil) e Conectores ERP.' }
   };
 
   // =========================================================================
@@ -1300,7 +1298,7 @@
             <li><strong>Clique em qualquer módulo ou pilar do Core</strong> para destacar entradas (ciano) e saídas (verde).</li>
             <li><strong>Clique nas setas/eventos</strong> para ver qual dado trafega em cada conexão.</li>
             <li><strong>Barra superior:</strong> simule 4 jornadas pós-contrato passo a passo.</li>
-            <li><strong>Subbarra de pacotes:</strong> filtre entre <em>Avulso M6</em>, <em>Plano Essencial (com Obras)</em> e <em>Plano Completo (com DOM Fase 2)</em>.</li>
+            <li><strong>Subbarra de pacotes:</strong> filtre entre <em>1. Essencial</em>, <em>2. ★ Profissional (+ Obras + Preços)</em> e <em>3. Governança (+ BI, Botão TCE &amp; DOM F2)</em>.</li>
           </ul>
         </div>
       </div>
@@ -1311,7 +1309,7 @@
           <span class="conn-dir dir-out">VER</span>
         </button>
         <button class="conn-chip" onclick="selectNode('m4')">
-          <div><span class="conn-name">M4 • Obras Públicas</span><span class="conn-label">No Plano Essencial: RDO GPS, Medição e Mapa</span></div>
+          <div><span class="conn-name">M4 • Obras Públicas</span><span class="conn-label">No Profissional: RDO GPS, Medição e Mapa</span></div>
           <span class="conn-dir dir-out">VER</span>
         </button>
         <button class="conn-chip" onclick="selectNode('m6')">
