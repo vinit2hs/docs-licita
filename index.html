@@ -18,6 +18,7 @@
       --blue: #3B82F6;
       --cyan: #06B6D4;
       --emerald: #10B981;
+      --violet: #8B5CF6;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -47,7 +48,7 @@
     }
     h1 { font-size: clamp(28px, 4vw, 42px); font-weight: 800; letter-spacing: -0.025em; line-height: 1.12; }
     .sub { font-size: 15px; color: var(--soft); line-height: 1.55; max-width: 780px; }
-    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
     .card {
       background: linear-gradient(180deg, rgba(16, 26, 48, 0.94), rgba(10, 17, 34, 0.96));
       border: 1px solid var(--border);
@@ -68,9 +69,11 @@
     }
     .card.emerald:hover { border-color: rgba(16, 185, 129, 0.55); }
     .card.cyan:hover { border-color: rgba(6, 182, 212, 0.55); }
+    .card.violet:hover { border-color: rgba(139, 92, 246, 0.55); }
     .tag { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #60A5FA; }
     .card.emerald .tag { color: #34D399; }
     .card.cyan .tag { color: #22D3EE; }
+    .card.violet .tag { color: #A78BFA; }
     .card h2 { font-size: 20px; font-weight: 800; margin-top: 6px; }
     .card p { font-size: 13.5px; color: var(--soft); line-height: 1.55; margin-top: 8px; }
     .cta {
@@ -79,6 +82,7 @@
     }
     .card.emerald .cta { background: var(--emerald); color: #04130D; }
     .card.cyan .cta { background: var(--cyan); color: #041318; }
+    .card.violet .cta { background: var(--violet); color: #fff; }
     .foot {
       border-top: 1px solid var(--border); padding-top: 16px;
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
@@ -124,6 +128,15 @@
           <p>Clique em qualquer módulo (M1–M6), pilar do Core ou seta para inspecionar eventos. Simule 4 jornadas passo a passo e filtre por pacote comercial.</p>
         </div>
         <span class="cta">Abrir Fluxograma →</span>
+      </a>
+
+      <a class="card violet" href="./demo-m1/index.html">
+        <div>
+          <span class="tag">Protótipo Funcional • Módulo M1 (Ingestão IA)</span>
+          <h2>Demo Interativa do M1</h2>
+          <p>Simule passo a passo a importação via Portais (PNCP + TCE-PI com filtros, capas e arquivos faltantes) ou Upload Manual com extração IA, revisão por arquivo e ativação no M2.</p>
+        </div>
+        <span class="cta">Abrir Demo M1 →</span>
       </a>
     </section>
 
