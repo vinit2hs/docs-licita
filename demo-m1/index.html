@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GovOps · Fluxo M1 — Ingestão Inteligente</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Clean Top Header (No Sidebar!) -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark">GO</div>
+        <div>
+          <div class="brand-title">GovOps · Fluxo M1</div>
+          <div class="brand-sub">Prefeitura de Demerval Lobão - PI · CNPJ 06.554.885/0001-57</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a class="btn btn-ghost btn-sm" href="../index.html" style="text-decoration:none;">← Voltar ao Hub</a>
+        <button class="btn btn-ghost btn-sm" id="btn-open-ai-config">⚙️ Modelos IA (<span id="cfg-ver-badge">v4</span>)</button>
+        <button class="btn btn-ghost btn-sm" id="btn-reset-demo">↺ Reiniciar fluxo</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Continuous 5-Step Progress Bar -->
+  <div class="progress-bar-wrap">
+    <nav class="progress-bar" id="progress-bar"></nav>
+  </div>
+
+  <!-- Single Page Guided Stage -->
+  <main class="page" id="stage-root"></main>
+
+  <div id="modal-root" class="modal-backdrop hidden"></div>
+  <div id="toast-root" class="toasts"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
