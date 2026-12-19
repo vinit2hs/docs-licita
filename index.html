@@ -19,6 +19,7 @@
       --cyan: #06B6D4;
       --emerald: #10B981;
       --violet: #8B5CF6;
+      --amber: #F59E0B;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -70,10 +71,12 @@
     .card.emerald:hover { border-color: rgba(16, 185, 129, 0.55); }
     .card.cyan:hover { border-color: rgba(6, 182, 212, 0.55); }
     .card.violet:hover { border-color: rgba(139, 92, 246, 0.55); }
+    .card.amber:hover { border-color: rgba(245, 158, 11, 0.55); }
     .tag { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #60A5FA; }
     .card.emerald .tag { color: #34D399; }
     .card.cyan .tag { color: #22D3EE; }
     .card.violet .tag { color: #A78BFA; }
+    .card.amber .tag { color: #FBBF24; }
     .card h2 { font-size: 20px; font-weight: 800; margin-top: 6px; }
     .card p { font-size: 13.5px; color: var(--soft); line-height: 1.55; margin-top: 8px; }
     .cta {
@@ -83,6 +86,7 @@
     .card.emerald .cta { background: var(--emerald); color: #04130D; }
     .card.cyan .cta { background: var(--cyan); color: #041318; }
     .card.violet .cta { background: var(--violet); color: #fff; }
+    .card.amber .cta { background: var(--amber); color: #1C1304; }
     .foot {
       border-top: 1px solid var(--border); padding-top: 16px;
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
@@ -132,11 +136,20 @@
 
       <a class="card violet" href="./demo-m1/index.html">
         <div>
-          <span class="tag">Protótipo Funcional • Módulo M1 (Ingestão IA)</span>
-          <h2>Demo Interativa do M1</h2>
+          <span class="tag">Protótipo v1 • Módulo M1 (Fluxo 7 Passos)</span>
+          <h2>Demo Interativa do M1 (v1)</h2>
           <p>Simule passo a passo a importação via Portais (PNCP + TCE-PI com filtros, capas e arquivos faltantes) ou Upload Manual com extração IA, revisão por arquivo e ativação no M2.</p>
         </div>
-        <span class="cta">Abrir Demo M1 →</span>
+        <span class="cta">Abrir Demo M1 v1 →</span>
+      </a>
+
+      <a class="card amber" href="./demo-m1-v2/index.html">
+        <div>
+          <span class="tag">Proposta v2 • Fila de Importação + Tela Única</span>
+          <h2>Demo M1 v2 (Orientado a Fila)</h2>
+          <p>Nova proposta de fluxo enxuto: enfileire 1 ou vários processos dos Portais/Upload Manual (extração em background) e revise divergências, itens e Portaria em 1 única tela com ativação contínua.</p>
+        </div>
+        <span class="cta">Abrir Demo M1 v2 →</span>
       </a>
     </section>
 

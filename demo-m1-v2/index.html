@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GovOps · M1 — Fluxo Orientado a Fila (Proposta v2)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark">GO</div>
+        <div>
+          <div class="brand-title">
+            GovOps · M1
+            <span class="version-pill">Proposta v2 · Fila</span>
+          </div>
+          <div class="brand-sub">Prefeitura de Demerval Lobão - PI · CNPJ 06.554.885/0001-57</div>
+        </div>
+      </div>
+
+      <nav class="top-nav" id="top-nav"></nav>
+
+      <div class="header-actions">
+        <a class="btn btn-ghost btn-sm" href="../demo-m1/index.html" style="text-decoration:none;" title="Abrir versão anterior de 7 passos para comparação">Comparar v1 (7 passos)</a>
+        <a class="btn btn-ghost btn-sm" href="../index.html" style="text-decoration:none;">← Hub</a>
+        <button class="btn btn-ghost btn-sm" id="btn-reset-demo">↺ Reiniciar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page" id="app-root"></main>
+
+  <div id="drawer-root" class="drawer-backdrop hidden"></div>
+  <div id="modal-root" class="modal-backdrop hidden"></div>
+  <div id="toast-root" class="toasts"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
