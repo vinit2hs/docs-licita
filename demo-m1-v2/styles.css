@@ -149,6 +149,11 @@ button, input, select, textarea { font-family: inherit; font-size: 14px; }
   color: var(--blue);
 }
 
+.nav-count-amber {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
 .header-actions {
   display: flex;
   align-items: center;
@@ -451,6 +456,71 @@ button, input, select, textarea { font-family: inherit; font-size: 14px; }
 .termo-row.is-admin {
   background: #fafafa;
   color: var(--muted);
+}
+
+/* Portarias & Linha do Tempo */
+.portaria-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 16px 20px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.portaria-card.is-expiring {
+  border-left: 3px solid var(--amber);
+  background: #fffdf7;
+}
+
+.portaria-card.is-closed {
+  opacity: 0.65;
+  background: #fafafa;
+}
+
+.dom-preview-card {
+  border: 1.5px solid #c4b5fd;
+  background: #faf7ff;
+  border-radius: var(--r-md);
+  padding: 16px 18px;
+  margin-top: 14px;
+}
+
+.timeline-mini {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+}
+
+.timeline-mini summary {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.timeline-mini-list {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.timeline-mini-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  padding: 7px 10px;
+  background: #fafbfc;
+  border: 1px solid var(--border);
+  border-radius: 6px;
 }
 
 .q-title-line {

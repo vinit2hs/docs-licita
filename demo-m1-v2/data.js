@@ -12,30 +12,85 @@ window.M1_V2_DATA = {
     dataBaseReajusteOmissa: "Data do Edital / Orçamento Estimado"
   },
 
-  // Cadastro reaproveitável de Portarias (Core 02)
+  // Cadastro temporal e por escopo de Portarias (Core 02 + M1.08)
   portariasCadastradas: [
     {
       id: "port-042",
       numero: "Portaria nº 042/2026",
       fiscal: "Gleyce Carolyne Moraes Lima",
+      escopo: "SECRETARIA",
+      escopoLabel: "Toda a Secretaria (Educação, Esporte & Adm.)",
+      secretaria: "Educação, Esporte e Administração",
       vigencia: "01/01/2026 a 31/12/2026",
+      dataInicio: "01/01/2026",
+      dataFim: "31/12/2026",
+      status: "VENCENDO",
+      diasRestantes: 12,
+      publicacaoDom: "DOM-PI Ed. 1102 (05/01/2026)",
       arquivo: "Portaria_042_2026_Designacao_Fiscal.pdf"
     },
     {
       id: "port-019",
       numero: "Portaria nº 019/2026",
       fiscal: "Genilza Macedo dos Santos",
-      vigencia: "01/01/2026 a 31/12/2026",
+      escopo: "SECRETARIA",
+      escopoLabel: "Toda a Secretaria (SEMA / Gestão)",
+      secretaria: "Administração / SEMA",
+      vigencia: "01/01/2026 a 31/12/2027",
+      dataInicio: "01/01/2026",
+      dataFim: "31/12/2027",
+      status: "VIGENTE",
+      diasRestantes: 377,
+      publicacaoDom: "DOM-PI Ed. 1105 (08/01/2026)",
       arquivo: "Portaria_019_2026_Gestora_Contratos.pdf"
     },
     {
       id: "port-058",
       numero: "Portaria nº 058/2026",
       fiscal: "Carlos Eduardo Mendes (Eng. Fiscal)",
-      vigencia: "01/02/2026 a 31/12/2026",
+      escopo: "MULTI_CONTRATO",
+      escopoLabel: "Multi-Contrato (Obras, Frota & Serviços)",
+      secretaria: "Infraestrutura e Serviços",
+      vigencia: "01/02/2026 a 31/12/2027",
+      dataInicio: "01/02/2026",
+      dataFim: "31/12/2027",
+      status: "VIGENTE",
+      diasRestantes: 377,
+      publicacaoDom: "DOP Ed. 1140 (03/02/2026)",
       arquivo: "Portaria_058_2026_Fiscal_Servicos.pdf"
+    },
+    {
+      id: "port-010-old",
+      numero: "Portaria nº 010/2024",
+      fiscal: "João Batista Silva (ex-servidor)",
+      escopo: "SECRETARIA",
+      escopoLabel: "Toda a Secretaria (SEMA / Gestão)",
+      secretaria: "Administração / SEMA",
+      vigencia: "01/01/2024 a 31/12/2025",
+      dataInicio: "01/01/2024",
+      dataFim: "31/12/2025",
+      status: "ENCERRADA",
+      diasRestantes: 0,
+      publicacaoDom: "DOM-PI Ed. 812 (04/01/2024) · Revogada pela Portaria 019/2026",
+      arquivo: "Portaria_010_2024_Historico.pdf"
     }
   ],
+
+  // Exemplo de leitura de recorte de Diário Oficial (DOM-PI / DOP · schema portaria@1)
+  domSampleExtraction: {
+    arquivo: "DOM_PI_ED_1420_PORTARIA_115_2026.pdf",
+    edicaoDom: "DOM-PI Ed. 1420 (18/12/2026) · 3 municípios na página (filtrado p/ Demerval Lobão)",
+    numeroPortaria: "Portaria nº 115/2026",
+    revogaPortariaId: "port-042",
+    revogaPortariaNumero: "Portaria nº 042/2026",
+    novoFiscal: "Maria Clara Alves",
+    escopo: "SECRETARIA",
+    escopoLabel: "Toda a Secretaria (Educação, Esporte & Adm.)",
+    secretaria: "Educação, Esporte e Administração",
+    dataInicio: "01/01/2027",
+    dataFim: "31/12/2027",
+    resumoIA: "Art. 1º Fica designada a servidora Maria Clara Alves como Fiscal dos contratos da Secretaria de Educação, Esporte e Administração para o exercício 2027, revogando-se a Portaria nº 042/2026 a partir de 01/01/2027."
+  },
 
   // Fila de Importação (Inbox) — mix realista incluindo contratos limpos, aditivados, apostilados e delta em contrato já no M2
   initialQueue: [
@@ -182,6 +237,13 @@ window.M1_V2_DATA = {
           valorGlobal: 23337469.53,
           fiscalSugerido: "Carlos Eduardo Mendes (Eng. Fiscal)",
           portariaId: "port-058",
+          fiscalHistorico: {
+            capaAntiga: "Roberto Carlos Nogueira (na assinatura em 08/2025 — mudou de secretaria)",
+            linhaTempo: [
+              { periodo: "08/2025 a 01/2026", fiscal: "Roberto Carlos Nogueira", portaria: "Portaria nº 014/2025 (encerrada)", status: "ENCERRADA" },
+              { periodo: "02/2026 a atual", fiscal: "Carlos Eduardo Mendes (Eng. Fiscal)", portaria: "Portaria nº 058/2026 (vigente)", status: "VIGENTE" }
+            ]
+          },
           temSaldoLegado: true,
           status: "PENDENTE",
           termosResumo: {
@@ -302,6 +364,13 @@ window.M1_V2_DATA = {
           valorGlobal: 1282507.00,
           fiscalSugerido: "Genilza Macedo dos Santos",
           portariaId: "port-019",
+          fiscalHistorico: {
+            capaAntiga: "João Batista Silva (na assinatura em 11/2024 — não atua mais na prefeitura)",
+            linhaTempo: [
+              { periodo: "11/2024 a 12/2025", fiscal: "João Batista Silva (ex-servidor)", portaria: "Portaria nº 010/2024 (revogada)", status: "ENCERRADA" },
+              { periodo: "01/2026 a atual", fiscal: "Genilza Macedo dos Santos", portaria: "Portaria nº 019/2026 (Escopo: Secretaria)", status: "VIGENTE" }
+            ]
+          },
           temSaldoLegado: false,
           status: "PENDENTE",
           termosResumo: {
@@ -675,6 +744,13 @@ window.M1_V2_DATA = {
           valorGlobal: 355100.42,
           fiscalSugerido: "Genilza Macedo dos Santos",
           portariaId: "port-019",
+          fiscalHistorico: {
+            capaAntiga: "João Batista Silva (na assinatura em 11/2024 — não atua mais na prefeitura)",
+            linhaTempo: [
+              { periodo: "11/2024 a 12/2025", fiscal: "João Batista Silva (ex-servidor)", portaria: "Portaria nº 010/2024 (revogada)", status: "ENCERRADA" },
+              { periodo: "01/2026 a atual", fiscal: "Genilza Macedo dos Santos", portaria: "Portaria nº 019/2026 (Escopo: Secretaria)", status: "VIGENTE" }
+            ]
+          },
           temSaldoLegado: false,
           status: "PENDENTE",
           divergencias: [],

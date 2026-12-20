@@ -12,12 +12,15 @@
   function createInitialState() {
     const initial = deepClone(window.M1_V2_DATA);
     return {
-      view: "queue", // "queue" | "add" | "review"
+      view: "queue", // "queue" | "add" | "review" | "portarias"
       queueFilter: "TODOS", // TODOS | PENDENCIAS | LIMPOS | DELTA | FALTA | PROCESSANDO | ATIVADOS
       selectedCleanIds: [],
       queue: initial.initialQueue,
       portalCatalog: initial.portalCatalog,
       portarias: initial.portariasCadastradas,
+      domSample: initial.domSampleExtraction,
+      domExtractedDraft: null,
+      domLoading: false,
 
       // Tela "Adicionar à Fila"
       addMode: "PORTAIS", // "PORTAIS" | "UPLOAD_DIRETO"
@@ -221,6 +224,88 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  function openPortarias() {
+    state.view = "portarias";
+    state.drawerOpen = false;
+    renderAll();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function countContractsByPortaria(portariaId) {
+    let total = 0;
+    [...state.queue, ...state.portalCatalog].forEach((p) => {
+      (p.instrumentos || []).forEach((inst) => {
+        if (inst.portariaId === portariaId) total += 1;
+      });
+    });
+    return total;
+  }
+
+  function applyMassPortariaSubstitution({ oldPortariaId, newNumero, newFiscal, newInicio, newFim, newDom, newArquivo, newEscopo, newEscopoLabel, newSecretaria }) {
+    const oldPt = state.portarias.find((pt) => pt.id === oldPortariaId);
+    const newId = "port-" + Date.now();
+    const created = {
+      id: newId,
+      numero: newNumero,
+      fiscal: newFiscal,
+      escopo: newEscopo || oldPt?.escopo || "SECRETARIA",
+      escopoLabel: newEscopoLabel || oldPt?.escopoLabel || "Toda a Secretaria",
+      secretaria: newSecretaria || oldPt?.secretaria || "Geral",
+      vigencia: `${newInicio} a ${newFim}`,
+      dataInicio: newInicio,
+      dataFim: newFim,
+      status: "VIGENTE",
+      diasRestantes: 365,
+      publicacaoDom: newDom || "Publicado no DOM-PI",
+      arquivo: newArquivo || `${newNumero.replace(/\W+/g, "_")}.pdf`
+    };
+
+    if (oldPt) {
+      oldPt.status = "ENCERRADA";
+      oldPt.diasRestantes = 0;
+      oldPt.publicacaoDom = `${oldPt.publicacaoDom} · Substituída por ${newNumero}`;
+    }
+    state.portarias.unshift(created);
+
+    let updatedCount = 0;
+    [...state.queue, ...state.portalCatalog].forEach((p) => {
+      (p.instrumentos || []).forEach((inst) => {
+        if (inst.portariaId !== oldPortariaId) return;
+        updatedCount += 1;
+        if (!inst.fiscalHistorico) {
+          inst.fiscalHistorico = {
+            capaAntiga: `${inst.fiscalSugerido} (${oldPt ? oldPt.numero : "designação anterior"})`,
+            linhaTempo: [
+              {
+                periodo: oldPt ? oldPt.vigencia : "Período anterior",
+                fiscal: inst.fiscalSugerido,
+                portaria: oldPt ? `${oldPt.numero} (encerrada)` : "Anterior",
+                status: "ENCERRADA"
+              }
+            ]
+          };
+        } else {
+          inst.fiscalHistorico.linhaTempo.forEach((row) => {
+            if (row.status === "VIGENTE") {
+              row.status = "ENCERRADA";
+              row.periodo = oldPt ? oldPt.vigencia : row.periodo;
+            }
+          });
+        }
+        inst.fiscalHistorico.linhaTempo.push({
+          periodo: `${newInicio} a atual`,
+          fiscal: newFiscal,
+          portaria: `${newNumero} (${created.escopoLabel})`,
+          status: "VIGENTE"
+        });
+        inst.portariaId = newId;
+        inst.fiscalSugerido = newFiscal;
+      });
+    });
+
+    return { created, updatedCount };
+  }
+
   function openReview(processoId, instrumentId) {
     const proc = state.queue.find((p) => p.processoId === processoId);
     if (!proc) return;
@@ -242,6 +327,7 @@
     const nav = document.getElementById("top-nav");
     if (!nav) return;
     const pendingCount = state.queue.filter((p) => p.queueState !== "ATIVADO").length;
+    const expiringPortarias = state.portarias.filter((pt) => pt.status === "VENCENDO").length;
 
     nav.innerHTML = `
       <button class="nav-pill ${state.view === "queue" || state.view === "review" ? "active" : ""}" id="nav-queue">
@@ -251,10 +337,15 @@
       <button class="nav-pill ${state.view === "add" ? "active" : ""}" id="nav-add">
         ➕ Adicionar à Fila
       </button>
+      <button class="nav-pill ${state.view === "portarias" ? "active" : ""}" id="nav-portarias">
+        📜 Portarias & DOM
+        ${expiringPortarias > 0 ? `<span class="nav-count nav-count-amber">${expiringPortarias} vencendo</span>` : ""}
+      </button>
     `;
 
     document.getElementById("nav-queue").addEventListener("click", openQueue);
     document.getElementById("nav-add").addEventListener("click", () => openAdd());
+    document.getElementById("nav-portarias").addEventListener("click", openPortarias);
   }
 
   // ==================== VIEW 1: FILA DE IMPORTAÇÃO (INBOX) ====================
@@ -289,6 +380,7 @@
       0
     );
     const totalContracts = state.queue.reduce((s, p) => s + p.instrumentos.length, 0);
+    const expiringPortaria = state.portarias.find((pt) => pt.status === "VENCENDO");
 
     root.innerHTML = `
       <div class="compare-strip">
@@ -298,6 +390,24 @@
         </div>
         <span class="tag tag-blue">${totalActivatedContracts}/${totalContracts} ativo(s) no M2</span>
       </div>
+
+      ${
+        expiringPortaria
+          ? `
+            <div class="notice notice-amber" style="margin-bottom:18px;">
+              <div class="notice-body">
+                <span>⏰</span>
+                <div>
+                  <strong>Radar de Portarias (Core 04):</strong> <strong>${esc(expiringPortaria.numero)}</strong> (${esc(expiringPortaria.fiscal)}) vence em <strong>${expiringPortaria.diasRestantes} dias (${esc(expiringPortaria.dataFim)})</strong> — afeta <strong>${countContractsByPortaria(expiringPortaria.id)} contrato(s)</strong>.
+                </div>
+              </div>
+              <div class="notice-actions">
+                <button class="btn btn-warning btn-xs" id="btn-go-renew-portaria">🔄 Renovar / Ler DOM em massa →</button>
+              </div>
+            </div>
+          `
+          : ""
+      }
 
       <div class="page-head">
         <div>
@@ -368,6 +478,8 @@
 
     document.getElementById("btn-quick-portals").addEventListener("click", () => openAdd("PORTAIS"));
     document.getElementById("btn-quick-upload").addEventListener("click", () => openAdd("UPLOAD_DIRETO"));
+    const btnRenew = document.getElementById("btn-go-renew-portaria");
+    if (btnRenew) btnRenew.addEventListener("click", openPortarias);
 
     root.querySelectorAll("[data-qfilter]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1372,12 +1484,13 @@
             <div class="field" style="margin-bottom:0;">
               <label>Portaria Vigente Cadastrada (Core 02)</label>
               <select class="input" id="sel-portaria" ${isActivated ? "disabled" : ""}>
-                <option value="">Selecione uma portaria...</option>
+                <option value="">Sem portaria vinculada (pode vincular depois)</option>
                 ${state.portarias
+                  .filter((pt) => pt.status !== "ENCERRADA" || pt.id === inst.portariaId)
                   .map(
                     (pt) => `
                       <option value="${esc(pt.id)}" ${inst.portariaId === pt.id ? "selected" : ""}>
-                        ${esc(pt.numero)} · ${esc(pt.fiscal)} (${esc(pt.arquivo)})
+                        ${esc(pt.numero)} · ${esc(pt.fiscal)} [${pt.status === "VENCENDO" ? `⚠ vence ${pt.dataFim}` : pt.escopoLabel}]
                       </option>
                     `
                   )
@@ -1387,6 +1500,35 @@
 
             <button class="btn btn-ghost" id="btn-new-portaria" ${isActivated ? "disabled" : ""}>+ Nova Portaria</button>
           </div>
+
+          ${
+            inst.fiscalHistorico
+              ? `
+                <details class="timeline-mini">
+                  <summary>
+                    🕒 Foco no HOJE · Na capa original constava <strong>${esc(inst.fiscalHistorico.capaAntiga)}</strong> — ver linha do tempo completa (Auditoria TCE-PI)
+                  </summary>
+                  <div class="timeline-mini-list">
+                    ${inst.fiscalHistorico.linhaTempo
+                      .map(
+                        (row) => `
+                          <div class="timeline-mini-item">
+                            <div>
+                              <strong>${esc(row.fiscal)}</strong> · <span style="color:var(--muted);">${esc(row.portaria)}</span>
+                            </div>
+                            <div style="display:flex; gap:8px; align-items:center;">
+                              <span style="color:var(--muted);">${esc(row.periodo)}</span>
+                              <span class="tag ${row.status === "VIGENTE" ? "tag-green" : "tag-neutral"}">${row.status === "VIGENTE" ? "Vigente hoje" : "Histórico"}</span>
+                            </div>
+                          </div>
+                        `
+                      )
+                      .join("")}
+                  </div>
+                </details>
+              `
+              : ""
+          }
         </div>
       </div>
 
@@ -1802,6 +1944,275 @@
     if (repOne && selectedDoc) repOne.addEventListener("click", () => openReprocessModal(proc, selectedDoc.nome));
   }
 
+  // ==================== VIEW 4: PORTARIAS TEMPORAIS, MASSA & LEITURA DE DOM-PI ====================
+
+  function renderPortarias(root) {
+    const vigentes = state.portarias.filter((pt) => pt.status !== "ENCERRADA");
+    const encerradas = state.portarias.filter((pt) => pt.status === "ENCERRADA");
+    const draft = state.domExtractedDraft;
+
+    root.innerHTML = `
+      <div class="page-head">
+        <div>
+          <div class="page-eyebrow">Core 02 + M1.08 · Gestão Temporal de Portarias</div>
+          <h1 class="page-title">Portarias, Substituição em Massa & Diários Oficiais</h1>
+          <p class="page-desc">Cadastre Portarias por Secretaria (herdadas automaticamente no M1), renove/substitua dezenas de contratos em 1 clique preservando o histórico, ou suba o PDF do DOM-PI/DOP para a IA aplicar sozinha.</p>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="btn-port-back">← Voltar à Fila</button>
+      </div>
+
+      <!-- CARD 1: LEITURA IA DE PORTARIA / DIÁRIO OFICIAL (DOM-PI / DOP) -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">📰 Importar Portaria ou Recorte do Diário Oficial (DOM-PI / DOP)</div>
+            <div class="card-sub">A IA (schema <code>portaria@1</code>) filtra o município na página multi-município, detecta revogações e aplica a troca em massa em 1 clique.</div>
+          </div>
+          <span class="tag tag-purple">Motor Python · portaria@1</span>
+        </div>
+        <div class="card-body">
+          <div class="dropzone" id="dz-dom" style="padding:20px;">
+            <div style="font-size:22px;">📰</div>
+            <div class="dropzone-title">Arraste o PDF da Portaria ou da página do Diário Oficial (DOM-PI / DOP)</div>
+            <div class="dropzone-sub">Suporta PDF real · a IA extrai nº da portaria, edição do DOM, revogação e secretarias/contratos atingidos</div>
+            <input type="file" id="inp-dom" accept=".pdf,.png,.jpg,.jpeg" class="hidden" />
+          </div>
+
+          <div style="margin-top:10px; display:flex; justify-content:flex-end;">
+            <button class="btn btn-ghost btn-xs" id="btn-sim-dom">
+              + Simular recorte DOM-PI Ed. 1420 (substitui Portaria 042/2026 em massa)
+            </button>
+          </div>
+
+          ${
+            state.domLoading
+              ? `<div class="notice notice-blue" style="margin-top:14px; margin-bottom:0;"><div class="notice-body"><span>⏳</span><div><strong>Extraindo ato do Diário Oficial (filtrando por Demerval Lobão - PI)...</strong></div></div></div>`
+              : draft
+              ? `
+                <div class="dom-preview-card">
+                  <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">
+                    <div>
+                      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                        <span class="tag tag-purple">🤖 Extraído do DOM-PI</span>
+                        <strong style="font-size:15px;">${esc(draft.numeroPortaria)}</strong>
+                        <span class="tag tag-blue">${esc(draft.escopoLabel)}</span>
+                      </div>
+                      <div style="font-size:12.5px; color:var(--muted); margin-top:4px;">${esc(draft.edicaoDom)} · Arquivo: ${esc(draft.arquivo)}</div>
+                    </div>
+                    <button class="btn btn-success btn-sm" id="btn-apply-dom-draft">
+                      ✓ Aplicar em massa (${countContractsByPortaria(draft.revogaPortariaId)} contrato(s))
+                    </button>
+                  </div>
+
+                  <div style="font-size:13px; color:var(--text-2); margin-top:10px; padding:10px 12px; background:#fff; border:1px solid var(--border); border-radius:8px;">
+                    "${esc(draft.resumoIA)}"
+                  </div>
+
+                  <div style="display:flex; gap:16px; flex-wrap:wrap; margin-top:10px; font-size:12.5px; color:var(--text-2);">
+                    <span><strong>Novo Fiscal:</strong> ${esc(draft.novoFiscal)}</span>
+                    <span><strong>Vigência:</strong> ${esc(draft.dataInicio)} a ${esc(draft.dataFim)}</span>
+                    <span><strong>Revoga:</strong> ${esc(draft.revogaPortariaNumero)} (preservando histórico!)</span>
+                  </div>
+                </div>
+              `
+              : ""
+          }
+        </div>
+      </div>
+
+      <!-- CARD 2: PORTARIAS VIGENTES (COM SUBSTITUIÇÃO EM MASSA) -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Portarias Vigentes (${vigentes.length})</div>
+            <div class="card-sub">Atue sobre a Portaria (e nunca em 40 contratos um por um). Contratos de cada secretaria herdam automaticamente no M1.</div>
+          </div>
+        </div>
+        <div class="card-body">
+          ${vigentes
+            .map((pt) => {
+              const cnt = countContractsByPortaria(pt.id);
+              const isExp = pt.status === "VENCENDO";
+              return `
+                <div class="portaria-card ${isExp ? "is-expiring" : ""}">
+                  <div style="flex:1; min-width:260px;">
+                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                      <strong style="font-size:14.5px;">${esc(pt.numero)}</strong>
+                      <span class="tag ${isExp ? "tag-amber" : "tag-green"}">${isExp ? `⚠️ Vence em ${pt.diasRestantes} dias` : "✓ Vigente"}</span>
+                      <span class="tag tag-blue">${esc(pt.escopoLabel)}</span>
+                      <span class="tag tag-neutral">${cnt} contrato(s) vinculado(s)</span>
+                    </div>
+                    <div style="font-size:13px; color:var(--text-2); margin-top:4px;">
+                      Fiscal: <strong>${esc(pt.fiscal)}</strong> · Vigência: <strong>${esc(pt.vigencia)}</strong>
+                    </div>
+                    <div style="font-size:12px; color:var(--muted); margin-top:3px;">
+                      Publicação: ${esc(pt.publicacaoDom)} · PDF: ${esc(pt.arquivo)}
+                    </div>
+                  </div>
+                  <button class="btn ${isExp ? "btn-warning" : "btn-ghost"} btn-sm" data-replace-port="${esc(pt.id)}">
+                    🔄 Substituir / Renovar em massa
+                  </button>
+                </div>
+              `;
+            })
+            .join("")}
+        </div>
+      </div>
+
+      <!-- CARD 3: HISTÓRICO DE PORTARIAS ENCERRADAS / REVOGADAS (AUDITORIA TCE-PI) -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Histórico de Portarias Encerradas / Revogadas (${encerradas.length})</div>
+            <div class="card-sub">Preservadas na trilha WORM para auditorias do TCE-PI sobre períodos anteriores.</div>
+          </div>
+        </div>
+        <div class="card-body">
+          ${encerradas
+            .map(
+              (pt) => `
+                <div class="portaria-card is-closed">
+                  <div>
+                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                      <strong>${esc(pt.numero)}</strong>
+                      <span class="tag tag-neutral">Encerrada</span>
+                      <span class="tag tag-neutral">${esc(pt.escopoLabel)}</span>
+                    </div>
+                    <div style="font-size:13px; color:var(--text-2); margin-top:4px;">
+                      Fiscal no período: <strong>${esc(pt.fiscal)}</strong> · Vigência: ${esc(pt.vigencia)}
+                    </div>
+                    <div style="font-size:12px; color:var(--muted); margin-top:2px;">${esc(pt.publicacaoDom)}</div>
+                  </div>
+                </div>
+              `
+            )
+            .join("")}
+        </div>
+      </div>
+    `;
+
+    document.getElementById("btn-port-back").addEventListener("click", openQueue);
+
+    const runDomExtract = (fileName) => {
+      state.domLoading = true;
+      state.domExtractedDraft = null;
+      renderPortarias(root);
+      setTimeout(() => {
+        state.domLoading = false;
+        const sample = deepClone(state.domSample);
+        if (fileName) sample.arquivo = fileName;
+        // Se port-042 já foi substituída, aponta para a primeira vigente
+        if (!state.portarias.some((p) => p.id === sample.revogaPortariaId && p.status !== "ENCERRADA")) {
+          const firstVig = state.portarias.find((p) => p.status !== "ENCERRADA");
+          if (firstVig) {
+            sample.revogaPortariaId = firstVig.id;
+            sample.revogaPortariaNumero = firstVig.numero;
+          }
+        }
+        state.domExtractedDraft = sample;
+        toast("🤖 Portaria extraída do recorte do DOM-PI! Confira e aplique em 1 clique.");
+        renderPortarias(root);
+      }, 650);
+    };
+
+    bindDropzone("dz-dom", "inp-dom", (files) => {
+      if (files[0]) runDomExtract(files[0].name);
+    });
+
+    document.getElementById("btn-sim-dom").addEventListener("click", () => runDomExtract(null));
+
+    const btnApplyDom = document.getElementById("btn-apply-dom-draft");
+    if (btnApplyDom && draft) {
+      btnApplyDom.addEventListener("click", () => {
+        const res = applyMassPortariaSubstitution({
+          oldPortariaId: draft.revogaPortariaId,
+          newNumero: draft.numeroPortaria,
+          newFiscal: draft.novoFiscal,
+          newInicio: draft.dataInicio,
+          newFim: draft.dataFim,
+          newDom: draft.edicaoDom,
+          newArquivo: draft.arquivo,
+          newEscopo: draft.escopo,
+          newEscopoLabel: draft.escopoLabel,
+          newSecretaria: draft.secretaria
+        });
+        state.domExtractedDraft = null;
+        toast(`✓ ${res.created.numero} aplicada em massa em ${res.updatedCount} contrato(s)! Histórico anterior preservado.`);
+        renderAll();
+      });
+    }
+
+    root.querySelectorAll("[data-replace-port]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const pt = state.portarias.find((x) => x.id === btn.getAttribute("data-replace-port"));
+        if (pt) openMassReplacePortariaModal(pt);
+      });
+    });
+  }
+
+  function openMassReplacePortariaModal(oldPt) {
+    const modal = document.getElementById("modal-root");
+    const affected = countContractsByPortaria(oldPt.id);
+    modal.classList.remove("hidden");
+
+    modal.innerHTML = `
+      <div class="modal-box">
+        <div class="card-head">
+          <div>
+            <div class="card-title">🔄 Substituir / Renovar ${esc(oldPt.numero)} em Massa</div>
+            <div class="card-sub">Atualiza <strong>${affected} contrato(s)</strong> de uma vez e preserva ${esc(oldPt.fiscal)} no histórico TCE-PI.</div>
+          </div>
+          <button class="btn btn-ghost btn-icon" id="btn-close-mrep">×</button>
+        </div>
+        <div class="card-body">
+          <div class="field">
+            <label>Nº da Nova Portaria</label>
+            <input class="input" id="mr-num" value="Portaria nº 120/2027" />
+          </div>
+          <div class="field">
+            <label>Novo Fiscal (ou manter o mesmo se for renovação)</label>
+            <input class="input" id="mr-fiscal" value="${esc(oldPt.fiscal)}" />
+          </div>
+          <div class="grid-2">
+            <div class="field" style="margin-bottom:0;">
+              <label>Início da Vigência</label>
+              <input class="input" id="mr-ini" value="01/01/2027" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label>Fim da Vigência</label>
+              <input class="input" id="mr-fim" value="31/12/2027" />
+            </div>
+          </div>
+          <div class="field" style="margin-top:14px; margin-bottom:0;">
+            <label>Publicação no Diário Oficial (DOM-PI / DOP)</label>
+            <input class="input" id="mr-dom" value="DOM-PI Ed. 1425 (02/01/2027)" />
+          </div>
+        </div>
+        <div class="card-head" style="border-top:1px solid var(--border); border-bottom:none; justify-content:flex-end;">
+          <button class="btn btn-ghost btn-sm" id="btn-cancel-mrep">Cancelar</button>
+          <button class="btn btn-success btn-sm" id="btn-confirm-mrep">✓ Aplicar em ${affected} contrato(s)</button>
+        </div>
+      </div>
+    `;
+
+    const close = () => modal.classList.add("hidden");
+    document.getElementById("btn-close-mrep").addEventListener("click", close);
+    document.getElementById("btn-cancel-mrep").addEventListener("click", close);
+    document.getElementById("btn-confirm-mrep").addEventListener("click", () => {
+      const res = applyMassPortariaSubstitution({
+        oldPortariaId: oldPt.id,
+        newNumero: document.getElementById("mr-num").value.trim() || "Portaria nº 120/2027",
+        newFiscal: document.getElementById("mr-fiscal").value.trim() || oldPt.fiscal,
+        newInicio: document.getElementById("mr-ini").value.trim() || "01/01/2027",
+        newFim: document.getElementById("mr-fim").value.trim() || "31/12/2027",
+        newDom: document.getElementById("mr-dom").value.trim() || "DOM-PI"
+      });
+      close();
+      toast(`✓ ${res.created.numero} aplicada em massa em ${res.updatedCount} contrato(s)! Histórico anterior preservado.`);
+      renderAll();
+    });
+  }
+
   // ==================== MODALS (DELTA 1-CLIQUE, NOVA PORTARIA & REPROCESSAR) ====================
 
   function openDeltaModal(proc) {
@@ -1903,7 +2314,15 @@
         id: "port-" + Date.now(),
         numero: num,
         fiscal,
-        vigencia: "2026",
+        escopo: "SECRETARIA",
+        escopoLabel: "Toda a Secretaria",
+        secretaria: "Geral",
+        vigencia: "01/01/2027 a 31/12/2027",
+        dataInicio: "01/01/2027",
+        dataFim: "31/12/2027",
+        status: "VIGENTE",
+        diasRestantes: 365,
+        publicacaoDom: "Cadastro manual",
         arquivo: fname
       };
       state.portarias.unshift(newPt);
@@ -2010,6 +2429,7 @@
 
     if (state.view === "queue") renderQueue(root);
     else if (state.view === "add") renderAdd(root);
+    else if (state.view === "portarias") renderPortarias(root);
     else renderReview(root);
 
     renderDrawer();
