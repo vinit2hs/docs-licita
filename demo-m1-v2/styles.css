@@ -355,6 +355,104 @@ button, input, select, textarea { font-family: inherit; font-size: 14px; }
   background: #fcfdfd;
 }
 
+.queue-row.is-delta {
+  background: #faf7ff;
+  border-color: #ddd6fe;
+}
+
+.queue-row-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.queue-row-check input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  accent-color: var(--green);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.quick-activate-bar {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: var(--r-md);
+  padding: 12px 18px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Termos Anteriores (Aditivos & Apostilamentos) */
+.termos-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  margin-bottom: 18px;
+  overflow: hidden;
+}
+
+.termos-summary {
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  cursor: pointer;
+  list-style: none;
+  background: #fafbfc;
+}
+
+.termos-summary::-webkit-details-marker { display: none; }
+
+.termos-gauges {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.gauge-pill {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-2);
+}
+
+.termos-list {
+  padding: 14px 20px 18px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.termo-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  font-size: 13px;
+}
+
+.termo-row.is-admin {
+  background: #fafafa;
+  color: var(--muted);
+}
+
 .q-title-line {
   display: flex;
   align-items: center;

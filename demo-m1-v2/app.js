@@ -13,7 +13,8 @@
     const initial = deepClone(window.M1_V2_DATA);
     return {
       view: "queue", // "queue" | "add" | "review"
-      queueFilter: "TODOS", // TODOS | PENDENCIAS | LIMPOS | FALTA | PROCESSANDO | ATIVADOS
+      queueFilter: "TODOS", // TODOS | PENDENCIAS | LIMPOS | DELTA | FALTA | PROCESSANDO | ATIVADOS
+      selectedCleanIds: [],
       queue: initial.initialQueue,
       portalCatalog: initial.portalCatalog,
       portarias: initial.portariasCadastradas,
@@ -103,22 +104,32 @@
     return (inst.divergencias || []).filter((d) => !d.escolhido).length;
   }
 
+  function countOpenCriticalDivergences(inst) {
+    return (inst.divergencias || []).filter((d) => !d.escolhido && d.critica !== false).length;
+  }
+
   function countProcessPendingDivergences(proc) {
     return (proc.instrumentos || []).reduce((s, inst) => {
       if (inst.status === "ATIVADO") return s;
-      return s + countOpenDivergences(inst);
+      return s + countOpenCriticalDivergences(inst);
     }, 0);
   }
 
   function recomputeProcessState(proc) {
     if (proc.queueState === "PROCESSANDO") return;
+    if (proc.isDelta) {
+      const done = proc.instrumentos.every((i) => i.status === "ATIVADO");
+      proc.queueState = done ? "ATIVADO" : "TERMO_DELTA";
+      proc.progressLabel = done ? "Termo aplicado ao contrato no M2" : "Pronto p/ aplicar em 1 clique";
+      return;
+    }
     const allActivated = proc.instrumentos.every((i) => i.status === "ATIVADO");
     if (allActivated) {
       proc.queueState = "ATIVADO";
       proc.progressLabel = "Todos os contratos ativados no M2";
       return;
     }
-    if (proc.missingDoc && proc.missingDoc.key === "edital_tr") {
+    if (proc.missingDoc && !proc.missingDoc.opcional && proc.missingDoc.key === "edital_tr") {
       proc.queueState = "FALTA_ARQUIVO";
       proc.progressLabel = "Extraído · falta Termo de Referência";
       return;
@@ -149,9 +160,9 @@
       const sibling = currProc.instrumentos.find((i) => i.status !== "ATIVADO" && i.id !== excludeInstId);
       if (sibling) return { proc: currProc, inst: sibling, sameProcess: true };
     }
-    // 2. Depois procura o próximo processo pronto na Fila
+    // 2. Depois procura o próximo processo pronto na Fila (pula deltas de 1 clique e itens em processamento)
     for (const p of state.queue) {
-      if (p.queueState === "PROCESSANDO" || p.queueState === "ATIVADO") continue;
+      if (p.queueState === "PROCESSANDO" || p.queueState === "ATIVADO" || p.isDelta) continue;
       const nextInst = p.instrumentos.find((i) => i.status !== "ATIVADO" && i.id !== excludeInstId);
       if (nextInst) return { proc: p, inst: nextInst, sameProcess: false };
     }
@@ -253,15 +264,20 @@
       TODOS: state.queue.length,
       PENDENCIAS: state.queue.filter((p) => p.queueState === "PRONTO_PENDENCIAS").length,
       LIMPOS: state.queue.filter((p) => p.queueState === "PRONTO_LIMPO").length,
+      DELTA: state.queue.filter((p) => p.queueState === "TERMO_DELTA").length,
       FALTA: state.queue.filter((p) => p.queueState === "FALTA_ARQUIVO").length,
       PROCESSANDO: state.queue.filter((p) => p.queueState === "PROCESSANDO").length,
       ATIVADOS: state.queue.filter((p) => p.queueState === "ATIVADO").length
     };
 
+    const cleanProcs = state.queue.filter((p) => p.queueState === "PRONTO_LIMPO");
+    state.selectedCleanIds = state.selectedCleanIds.filter((id) => cleanProcs.some((p) => p.processoId === id));
+
     const filtered = state.queue.filter((p) => {
       if (state.queueFilter === "TODOS") return true;
       if (state.queueFilter === "PENDENCIAS") return p.queueState === "PRONTO_PENDENCIAS";
       if (state.queueFilter === "LIMPOS") return p.queueState === "PRONTO_LIMPO";
+      if (state.queueFilter === "DELTA") return p.queueState === "TERMO_DELTA";
       if (state.queueFilter === "FALTA") return p.queueState === "FALTA_ARQUIVO";
       if (state.queueFilter === "PROCESSANDO") return p.queueState === "PROCESSANDO";
       if (state.queueFilter === "ATIVADOS") return p.queueState === "ATIVADO";
@@ -277,17 +293,17 @@
     root.innerHTML = `
       <div class="compare-strip">
         <div>
-          <strong>Proposta v2 (2 Momentos em vez de 7 Passos):</strong>
-          Capas PNCP×TCE-PI, download de PDFs e Extração IA rodam <strong>100% em background na Fila</strong>. Você só abre contratos prontos e revisa/ativa tudo em <strong>1 única tela</strong>.
+          <strong>Proposta v2 · Zero Burocracia:</strong>
+          a máquina resolve o óbvio em background (incluindo apostilamentos de dotação e padrões do município). Ative <strong>🟢 limpos em massa</strong>, aplique <strong>🟣 novos termos em 1 clique</strong> e abra a Tela Única <strong>só nas exceções reais</strong>.
         </div>
-        <span class="tag tag-blue">${totalActivatedContracts}/${totalContracts} contrato(s) ativado(s) no M2</span>
+        <span class="tag tag-blue">${totalActivatedContracts}/${totalContracts} ativo(s) no M2</span>
       </div>
 
       <div class="page-head">
         <div>
           <div class="page-eyebrow">Módulo M1 · Inbox Operacional</div>
           <h1 class="page-title">Fila de Importação</h1>
-          <p class="page-desc">Enfileire quantos processos quiser dos Portais ou via Upload Manual. A máquina extrai tudo em paralelo; você entra apenas para validar exceções e ativar no M2.</p>
+          <p class="page-desc">Enfileire quantos processos quiser dos Portais ou Upload Manual. Sem lotes, sem 7 passos e sem revisão manual do que já veio 100% convergente.</p>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="btn btn-ghost" id="btn-quick-upload">📄 Upload Manual</button>
@@ -298,8 +314,9 @@
       <div class="queue-filters">
         ${[
           { key: "TODOS", label: "Todos", num: counts.TODOS },
-          { key: "PENDENCIAS", label: "🟡 C/ Pendências", num: counts.PENDENCIAS },
           { key: "LIMPOS", label: "🟢 Prontos Limpos", num: counts.LIMPOS },
+          { key: "DELTA", label: "🟣 Novos Termos (1 clique)", num: counts.DELTA },
+          { key: "PENDENCIAS", label: "🟡 C/ Exceções", num: counts.PENDENCIAS },
           { key: "FALTA", label: "🟠 Falta Documento", num: counts.FALTA },
           { key: "PROCESSANDO", label: "🔵 Processando", num: counts.PROCESSANDO },
           { key: "ATIVADOS", label: "✓ Ativados", num: counts.ATIVADOS }
@@ -314,6 +331,25 @@
           )
           .join("")}
       </div>
+
+      ${
+        cleanProcs.length > 0 && state.queueFilter !== "ATIVADOS" && state.queueFilter !== "PROCESSANDO"
+          ? `
+            <div class="quick-activate-bar">
+              <div style="font-size:13px; color:#065f46;">
+                <strong>⚡ ${cleanProcs.length} processo(s) 🟢 100% convergente(s)</strong> (sem divergências, soma fechada ao centavo). Você não precisa abrir um por um!
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                ${
+                  state.selectedCleanIds.length > 0
+                    ? `<button class="btn btn-success btn-sm" id="btn-activate-selected-clean">✓ Ativar ${state.selectedCleanIds.length} selecionado(s) no M2</button>`
+                    : `<button class="btn btn-success btn-sm" id="btn-activate-all-clean">✓ Ativar todos os ${cleanProcs.length} limpos em 1 clique</button>`
+                }
+              </div>
+            </div>
+          `
+          : ""
+      }
 
       <div class="queue-list">
         ${
@@ -340,6 +376,59 @@
       });
     });
 
+    root.querySelectorAll("[data-clean-cb]").forEach((cb) => {
+      cb.addEventListener("change", () => {
+        const id = cb.getAttribute("data-clean-cb");
+        if (cb.checked) {
+          if (!state.selectedCleanIds.includes(id)) state.selectedCleanIds.push(id);
+        } else {
+          state.selectedCleanIds = state.selectedCleanIds.filter((x) => x !== id);
+        }
+        renderQueue(root);
+      });
+    });
+
+    const activateCleanList = (ids) => {
+      let countContracts = 0;
+      state.queue.forEach((p) => {
+        if (!ids.includes(p.processoId)) return;
+        p.instrumentos.forEach((i) => {
+          if (i.status !== "ATIVADO") {
+            i.status = "ATIVADO";
+            countContracts += 1;
+          }
+        });
+        recomputeProcessState(p);
+      });
+      state.selectedCleanIds = [];
+      toast(`⚡ ${countContracts} contrato(s) limpo(s) ativado(s) no M2 em 1 clique!`);
+      renderAll();
+    };
+
+    const btnAllClean = document.getElementById("btn-activate-all-clean");
+    if (btnAllClean) btnAllClean.addEventListener("click", () => activateCleanList(cleanProcs.map((p) => p.processoId)));
+
+    const btnSelClean = document.getElementById("btn-activate-selected-clean");
+    if (btnSelClean) btnSelClean.addEventListener("click", () => activateCleanList([...state.selectedCleanIds]));
+
+    root.querySelectorAll("[data-apply-delta]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const proc = state.queue.find((p) => p.processoId === btn.getAttribute("data-apply-delta"));
+        if (!proc) return;
+        proc.instrumentos.forEach((i) => (i.status = "ATIVADO"));
+        recomputeProcessState(proc);
+        toast(`✓ ${proc.deltaInfo?.tipoTermo || "Termo"} aplicado direto ao ${proc.deltaInfo?.contratoAlvo || "contrato"} no M2!`);
+        renderAll();
+      });
+    });
+
+    root.querySelectorAll("[data-view-delta]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const proc = state.queue.find((p) => p.processoId === btn.getAttribute("data-view-delta"));
+        if (proc) openDeltaModal(proc);
+      });
+    });
+
     root.querySelectorAll("[data-open-proc]").forEach((btn) => {
       btn.addEventListener("click", () => {
         openReview(btn.getAttribute("data-open-proc"));
@@ -351,12 +440,25 @@
     const instTotal = p.instrumentos.length;
     const instDone = p.instrumentos.filter((i) => i.status === "ATIVADO").length;
     const openDivs = countProcessPendingDivergences(p);
+    const hasTermos = p.instrumentos.some((i) => i.termosResumo);
+    const isClean = p.queueState === "PRONTO_LIMPO";
+    const isChecked = state.selectedCleanIds.includes(p.processoId);
 
     let statusBadge = "";
     let actionBtn = "";
     let rowClass = "";
 
-    if (p.queueState === "PROCESSANDO") {
+    if (p.queueState === "TERMO_DELTA") {
+      rowClass = "is-delta";
+      statusBadge = `
+        <span class="tag tag-purple">🟣 Novo Termo · Contrato já no M2</span>
+        <span style="font-size:11.5px; color:var(--muted);">Vigência até 03/07/2027 · 0% teto Art. 125</span>
+      `;
+      actionBtn = `
+        <button class="btn btn-ghost btn-sm" data-view-delta="${esc(p.processoId)}">Ver delta</button>
+        <button class="btn btn-success btn-sm" data-apply-delta="${esc(p.processoId)}">✓ Aplicar em 1 clique</button>
+      `;
+    } else if (p.queueState === "PROCESSANDO") {
       rowClass = "is-processing";
       statusBadge = `
         <span class="tag tag-blue">🔵 Extraindo IA · ${p.progress}%</span>
@@ -372,23 +474,25 @@
       actionBtn = `<button class="btn btn-warning btn-sm" data-open-proc="${esc(p.processoId)}">Anexar & Revisar →</button>`;
     } else if (p.queueState === "PRONTO_PENDENCIAS") {
       statusBadge = `
-        <span class="tag tag-red">🟡 ${openDivs} pendência(s)</span>
+        <span class="tag tag-red">🟡 ${openDivs} exceção(ões) real(is)</span>
         <span style="font-size:11.5px; color:var(--muted);">${instDone}/${instTotal} contrato(s) ativado(s)</span>
       `;
       actionBtn = `<button class="btn btn-primary btn-sm" data-open-proc="${esc(p.processoId)}">Revisar & Ativar →</button>`;
     } else if (p.queueState === "PRONTO_LIMPO") {
       statusBadge = `
-        <span class="tag tag-green">🟢 Pronto · Sem pendências</span>
-        <span style="font-size:11.5px; color:var(--muted);">Convergente · ativação rápida</span>
+        <span class="tag tag-green">🟢 Pronto · Sem exceções</span>
+        <span style="font-size:11.5px; color:var(--muted);">${esc(p.progressLabel)}</span>
       `;
-      actionBtn = `<button class="btn btn-success btn-sm" data-open-proc="${esc(p.processoId)}">Conferir & Ativar →</button>`;
+      actionBtn = `<button class="btn btn-ghost btn-sm" data-open-proc="${esc(p.processoId)}">Conferir →</button>`;
     } else {
       rowClass = "is-done";
       statusBadge = `
         <span class="tag tag-green">✓ Ativado no M2</span>
-        <span style="font-size:11.5px; color:var(--muted);">${instDone}/${instTotal} contrato(s) ativo(s)</span>
+        <span style="font-size:11.5px; color:var(--muted);">${p.isDelta ? "Termo aplicado ao contrato" : `${instDone}/${instTotal} contrato(s) ativo(s)`}</span>
       `;
-      actionBtn = `<button class="btn btn-ghost btn-sm" data-open-proc="${esc(p.processoId)}">Ver resumo</button>`;
+      actionBtn = p.isDelta
+        ? `<button class="btn btn-ghost btn-sm" data-view-delta="${esc(p.processoId)}">Ver registro</button>`
+        : `<button class="btn btn-ghost btn-sm" data-open-proc="${esc(p.processoId)}">Ver resumo</button>`;
     }
 
     const originTag =
@@ -398,18 +502,22 @@
 
     return `
       <div class="queue-row ${rowClass}">
-        <div>
-          <div class="q-title-line">
-            <span class="q-title">${esc(p.certame)}</span>
-            ${originTag}
-            <span class="tag tag-neutral">${instTotal} contrato${instTotal > 1 ? "s" : ""}</span>
-          </div>
-          <div class="q-obj">${esc(p.objeto)}</div>
-          <div class="q-meta">
-            <span>PA ${esc(p.pa)}</span>
-            <span>Valor: <strong>${brl(p.valorHomologado)}</strong></span>
-            ${p.tceLw ? `<span>TCE-PI: ${esc(p.tceLw)}</span>` : `<span>Sem vínculo portal</span>`}
-            <span>${p.arquivos.length} PDF(s)</span>
+        <div class="queue-row-check">
+          ${isClean ? `<input type="checkbox" data-clean-cb="${esc(p.processoId)}" ${isChecked ? "checked" : ""} title="Selecionar para ativação rápida" />` : ""}
+          <div style="min-width:0; flex:1;">
+            <div class="q-title-line">
+              <span class="q-title">${esc(p.certame)}</span>
+              ${originTag}
+              ${!p.isDelta ? `<span class="tag tag-neutral">${instTotal} contrato${instTotal > 1 ? "s" : ""}</span>` : ""}
+              ${hasTermos ? `<span class="tag tag-purple">Aditivado / Apostilado</span>` : ""}
+            </div>
+            <div class="q-obj">${esc(p.objeto)}</div>
+            <div class="q-meta">
+              <span>PA ${esc(p.pa)}</span>
+              <span>Valor Vigente: <strong>${brl(p.valorHomologado)}</strong></span>
+              ${p.tceLw ? `<span>Chave: ${esc(p.tceLw)}</span>` : `<span>Sem vínculo portal</span>`}
+              ${p.arquivos.length > 0 ? `<span>${p.arquivos.length} PDF(s)</span>` : ""}
+            </div>
           </div>
         </div>
 
@@ -850,16 +958,15 @@
     if (!proc || !inst) return openQueue();
 
     const math = calcInstrumentMath(inst);
-    const openDivs = countOpenDivergences(inst);
+    const openDivs = countOpenCriticalDivergences(inst);
     const hasPortaria = Boolean(inst.portariaId);
     const isActivated = inst.status === "ATIVADO";
     const nextTarget = findNextPendingTarget(inst.id);
 
-    // Bloqueios objetivos (Hard Block)
+    // Hard Block SOMENTE para erro matemático ou exceção crítica (Portaria vira aviso leve — não trava!)
     let blocker = null;
-    if (openDivs > 0) blocker = { targetId: "sec-divergencias", label: `⚠️ Resolver ${openDivs} pendência(s)` };
+    if (openDivs > 0) blocker = { targetId: "sec-divergencias", label: `⚠️ Resolver ${openDivs} exceção(ões)` };
     else if (!math.ok) blocker = { targetId: "sec-itens", label: `⚠️ Corrigir diferença (${brl(math.diff)})` };
-    else if (!hasPortaria) blocker = { targetId: "sec-fiscal", label: `⚠️ Vincular Portaria` };
 
     if (inst.evidencias.length > 0 && (!state.activeBboxId || !inst.evidencias.find((e) => e.id === state.activeBboxId))) {
       state.activeBboxId = inst.evidencias[0].id;
@@ -988,9 +1095,9 @@
           <div class="s-metric-sub">${esc(proc.convenio)}</div>
         </div>
         <div>
-          <div class="s-metric-label">Valor Global</div>
+          <div class="s-metric-label">${inst.valorInicial ? "Valor Vigente Atual" : "Valor Global"}</div>
           <div class="s-metric-val" style="font-size:15px;">${brl(inst.valorGlobal)}</div>
-          <div class="s-metric-sub">${proc.fontesRecurso.join(" · ")}</div>
+          <div class="s-metric-sub">${inst.valorInicial ? `Inicial: ${brl(inst.valorInicial)}` : proc.fontesRecurso.join(" · ")}</div>
         </div>
         <div>
           <div class="s-metric-label">Validação Matemática</div>
@@ -1000,6 +1107,70 @@
           <div class="s-metric-sub">Soma: ${brl(math.sum)}</div>
         </div>
       </div>
+
+      <!-- BLOCO CONDICIONAL: HISTÓRICO DE TERMOS (ADITIVOS & APOSTILAMENTOS — RECOLHIDO POR PADRÃO!) -->
+      ${
+        inst.termosResumo
+          ? `
+            <details class="termos-box">
+              <summary class="termos-summary">
+                <div>
+                  <div style="font-weight:700; font-size:14px;">
+                    📜 Histórico Consolidado na Posição Atual (${inst.termosResumo.itens.length} registro(s) · clique para expandir)
+                  </div>
+                  <div style="font-size:12px; color:var(--muted); margin-top:2px;">
+                    ${
+                      inst.termosResumo.apostilamentosAdminOcultos > 0
+                        ? `${inst.termosResumo.apostilamentosAdminOcultos} apostilamentos de dotação/cadastrais auto-registrados sem exigir revisão manual.`
+                        : "Ordenado por data de assinatura · grade de itens abaixo já reflete o valor vigente hoje."
+                    }
+                  </div>
+                </div>
+                <div class="termos-gauges">
+                  <span class="gauge-pill">Acréscimos Art. 125: <strong>${inst.termosResumo.acrescimoPct.toFixed(2).replace(".", ",")}% / ${inst.termosResumo.limitePct}%</strong></span>
+                  <span class="gauge-pill">Supressões: <strong>${inst.termosResumo.supressaoPct.toFixed(2).replace(".", ",")}% / 25%</strong></span>
+                </div>
+              </summary>
+              <div class="termos-list">
+                ${inst.termosResumo.itens
+                  .map(
+                    (t) => `
+                      <div class="termo-row ${t.adminOnly ? "is-admin" : ""}">
+                        <div>
+                          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                            <span class="tag ${t.tipo === "ADITIVO" ? "tag-blue" : "tag-neutral"}">${esc(t.tipo)}</span>
+                            <strong>${esc(t.numero)}</strong>
+                            <span style="font-size:12px; color:var(--muted);">${esc(t.data)}</span>
+                          </div>
+                          <div style="margin-top:4px;">${esc(t.resumo)}</div>
+                        </div>
+                        <span class="tag tag-neutral">${esc(t.impactoTeto)}</span>
+                      </div>
+                    `
+                  )
+                  .join("")}
+              </div>
+            </details>
+          `
+          : ""
+      }
+
+      <!-- MEMÓRIA DO MUNICÍPIO (Regras repetidas auto-resolvidas sem clique!) -->
+      ${
+        inst.autoResolvidosMunicipio && inst.autoResolvidosMunicipio.length > 0
+          ? `
+            <div class="notice notice-blue">
+              <div class="notice-body">
+                <span>🧠</span>
+                <div>
+                  <strong>${inst.autoResolvidosMunicipio.length} pendência(s) repetida(s) da minuta resolvida(s) automaticamente pelo padrão do município:</strong>
+                  <div style="font-size:12px; margin-top:3px;">${inst.autoResolvidosMunicipio.map((x) => `• ${esc(x)}`).join("<br/>")}</div>
+                </div>
+              </div>
+            </div>
+          `
+          : ""
+      }
 
       <!-- SEÇÃO 1: PENDÊNCIAS & DIVERGÊNCIAS (Gestão por Exceção) -->
       <div id="sec-divergencias" style="margin-bottom:18px;">
@@ -1173,8 +1344,11 @@
       <div class="card" id="sec-fiscal">
         <div class="card-head">
           <div>
-            <div class="card-title">${inst.divergencias.length > 0 ? "3." : "2."} Fiscal & Portaria de Designação (Art. 7º)</div>
-            <div class="card-sub">Selecione uma Portaria já cadastrada no Core (sem precisar reenviar o mesmo PDF 50 vezes).</div>
+            <div class="card-title">
+              ${inst.divergencias.length > 0 ? "3." : "2."} Fiscal & Portaria de Designação (Art. 7º)
+              ${!hasPortaria ? `<span class="tag tag-amber">Opcional agora · não bloqueia ativação</span>` : `<span class="tag tag-green">✓ Portaria vinculada</span>`}
+            </div>
+            <div class="card-sub">Selecione uma Portaria já cadastrada no Core (ou ative agora e vincule a portaria depois no painel de pendências).</div>
           </div>
           ${
             proc.instrumentos.length > 1 && !isActivated
@@ -1628,7 +1802,60 @@
     if (repOne && selectedDoc) repOne.addEventListener("click", () => openReprocessModal(proc, selectedDoc.nome));
   }
 
-  // ==================== MODALS (NOVA PORTARIA & REPROCESSAR) ====================
+  // ==================== MODALS (DELTA 1-CLIQUE, NOVA PORTARIA & REPROCESSAR) ====================
+
+  function openDeltaModal(proc) {
+    const modal = document.getElementById("modal-root");
+    const d = proc.deltaInfo;
+    if (!d) return;
+    const isDone = proc.queueState === "ATIVADO";
+    modal.classList.remove("hidden");
+
+    modal.innerHTML = `
+      <div class="modal-box">
+        <div class="card-head">
+          <div>
+            <div class="card-title">🟣 ${esc(d.tipoTermo)} → ${esc(d.contratoAlvo)}</div>
+            <div class="card-sub">Detectado automaticamente nos portais para um contrato que já está ativo no M2</div>
+          </div>
+          <button class="btn btn-ghost btn-icon" id="btn-close-delta">×</button>
+        </div>
+        <div class="card-body">
+          <div class="kv-list">
+            <div class="kv-row"><span class="kv-key">Fornecedor</span><span class="kv-val">${esc(d.fornecedor)}</span></div>
+            <div class="kv-row"><span class="kv-key">Efeito Classificado (IA)</span><span class="kv-val"><strong>${esc(d.efeito)}</strong></span></div>
+            <div class="kv-row"><span class="kv-key">Vigência</span><span class="kv-val">${esc(d.vigenciaAnterior)} → <strong>${esc(d.vigenciaNova)}</strong></span></div>
+            <div class="kv-row"><span class="kv-key">Valor do Ciclo</span><span class="kv-val">${brl(d.valorCicloAnterior)} → <strong>${brl(d.valorNovoCiclo)}</strong></span></div>
+          </div>
+          <div class="notice notice-blue" style="margin-top:14px; margin-bottom:0;">
+            <div class="notice-body"><span>🤖</span><div>${esc(d.notaTce)}</div></div>
+          </div>
+        </div>
+        <div class="card-head" style="border-top:1px solid var(--border); border-bottom:none; justify-content:flex-end;">
+          <button class="btn btn-ghost btn-sm" id="btn-cancel-delta">Fechar</button>
+          ${
+            !isDone
+              ? `<button class="btn btn-success btn-sm" id="btn-confirm-delta">✓ Aplicar termo ao contrato no M2</button>`
+              : `<span class="tag tag-green">✓ Já aplicado ao M2</span>`
+          }
+        </div>
+      </div>
+    `;
+
+    const close = () => modal.classList.add("hidden");
+    document.getElementById("btn-close-delta").addEventListener("click", close);
+    document.getElementById("btn-cancel-delta").addEventListener("click", close);
+    const btnApply = document.getElementById("btn-confirm-delta");
+    if (btnApply) {
+      btnApply.addEventListener("click", () => {
+        proc.instrumentos.forEach((i) => (i.status = "ATIVADO"));
+        recomputeProcessState(proc);
+        close();
+        toast(`✓ ${d.tipoTermo} aplicado ao ${d.contratoAlvo} no M2!`);
+        renderAll();
+      });
+    }
+  }
 
   function openNewPortariaModal(proc, inst) {
     const modal = document.getElementById("modal-root");
