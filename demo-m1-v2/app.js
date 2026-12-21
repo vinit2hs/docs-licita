@@ -31,6 +31,9 @@
         palavra: ""
       },
       selectedPortalIds: [],
+      manualProfileId: "PREGAO_CONTRATO",
+      manualSlotFiles: {},
+      manualBlockedAlert: null,
       manualFiles: [],
 
       // Tela Única de Revisão
@@ -89,6 +92,15 @@
       return { key: "cnd_dop", label: "Certidão / DOP" };
     }
     if (lower.includes("ata") || lower.includes("arp")) return { key: "ata", label: "Ata de Registro de Preços" };
+    if (
+      lower.includes("empenho") ||
+      lower.includes("autorizacao") ||
+      lower.includes("autorização") ||
+      lower.includes("art95") ||
+      /(^|[\s._-])(ne|ac|of)([\s._-]|$)/.test(lower)
+    ) {
+      return { key: "art95", label: "Instrumento Substitutivo (Art. 95)" };
+    }
     if (lower.includes("contrato") || lower.includes("ct")) return { key: "contrato", label: "Contrato Assinado" };
     return { key: "outro", label: "Documento Complementar" };
   }
@@ -612,6 +624,14 @@
         ? `<span class="tag tag-blue">PNCP + TCE-PI</span>`
         : `<span class="tag tag-purple">Upload Direto</span>`;
 
+    const isArt95Proc = p.instrumentos.length === 1 && p.instrumentos[0].tipo === "ART95";
+    const art95Sub = isArt95Proc ? (p.instrumentos[0].art95?.subtipo || "Nota de Empenho") : "";
+    const instCountTag = p.isDelta
+      ? ""
+      : isArt95Proc
+      ? `<span class="tag tag-teal">Art. 95 · ${esc(art95Sub)}</span>`
+      : `<span class="tag tag-neutral">${instTotal} contrato${instTotal > 1 ? "s" : ""}</span>`;
+
     return `
       <div class="queue-row ${rowClass}">
         <div class="queue-row-check">
@@ -620,7 +640,7 @@
             <div class="q-title-line">
               <span class="q-title">${esc(p.certame)}</span>
               ${originTag}
-              ${!p.isDelta ? `<span class="tag tag-neutral">${instTotal} contrato${instTotal > 1 ? "s" : ""}</span>` : ""}
+              ${instCountTag}
               ${hasTermos ? `<span class="tag tag-purple">Aditivado / Apostilado</span>` : ""}
             </div>
             <div class="q-obj">${esc(p.objeto)}</div>
@@ -877,60 +897,404 @@
     }
   }
 
+  const UPLOAD_PROFILES = {
+    PREGAO_CONTRATO: {
+      id: "PREGAO_CONTRATO",
+      icon: "⚖️",
+      shortTitle: "Pregão / Concorrência",
+      badge: "Contrato 1:N",
+      desc: "1 certame gerando 1 ou vários contratos de compras ou serviços",
+      modalidade: "PREGAO",
+      modalidadeLabel: "Upload Direto · Pregão/Concorrência",
+      slots: [
+        {
+          key: "contrato",
+          label: "Contrato(s) Assinado(s)",
+          level: "OBRIGATORIO",
+          multiple: true,
+          accept: ".pdf",
+          schema: "contrato@1",
+          hint: "Único documento obrigatório · pode subir 1 ou vários contratos do mesmo certame (1:N)"
+        },
+        {
+          key: "edital_tr",
+          label: "Edital Retificado / Termo de Referência (TR)",
+          level: "RECOMENDADO",
+          multiple: false,
+          accept: ".pdf",
+          schema: "termo_referencia@1",
+          hint: "Máx. 1 PDF · traz especificações, unidades e prazos de recebimento (E6 descarta minuta em branco)"
+        },
+        {
+          key: "homologacao",
+          label: "Termo de Homologação",
+          level: "RECOMENDADO",
+          multiple: false,
+          accept: ".pdf",
+          schema: "termo_homologacao@1",
+          hint: "Máx. 1 PDF · extrai e-mail/telefone p/ o M3 e confere marcas homologadas"
+        },
+        {
+          key: "aditivo",
+          label: "Termo(s) Aditivo(s) / Apostilamento(s)",
+          level: "OPCIONAL",
+          multiple: true,
+          accept: ".pdf",
+          schema: "aditivo@1",
+          hint: "Somente se o contrato já estiver em andamento com alterações vigentes"
+        },
+        {
+          key: "complementar",
+          label: "Anexo de Itens / Recibo TCE (LW/CW) / Extrato DOP",
+          level: "OPCIONAL",
+          multiple: true,
+          accept: ".pdf",
+          schema: "extrato_diario_oficial@1",
+          hint: "Opcional · chaves TCE-PI, tabela de itens anexa ou recorte de publicação"
+        }
+      ],
+      blockedNote: "Bloqueados: DFD, ETP avulso, cotações, atas de lances, habilitação/empresas, diligências, parecer jurídico e .zip/.docx."
+    },
+    DISPENSA_CONTRATO: {
+      id: "DISPENSA_CONTRATO",
+      icon: "📋",
+      shortTitle: "Dispensa / Inexigibilidade",
+      badge: "Contrato 1:1",
+      desc: "Contratação direta formalizada por Termo de Contrato",
+      modalidade: "DISPENSA",
+      modalidadeLabel: "Upload Direto · Dispensa/Inexigibilidade",
+      slots: [
+        {
+          key: "contrato",
+          label: "Contrato Assinado",
+          level: "OBRIGATORIO",
+          multiple: false,
+          accept: ".pdf",
+          schema: "contrato@1",
+          hint: "Único documento obrigatório · 1 PDF do instrumento contratual"
+        },
+        {
+          key: "edital_tr",
+          label: "Termo de Referência (TR) / Aviso",
+          level: "RECOMENDADO",
+          multiple: false,
+          accept: ".pdf",
+          schema: "termo_referencia@1",
+          hint: "Máx. 1 PDF · complementa unidades de medida e prazos de recebimento"
+        },
+        {
+          key: "aditivo",
+          label: "Termo(s) Aditivo(s) / Apostilamento(s)",
+          level: "OPCIONAL",
+          multiple: true,
+          accept: ".pdf",
+          schema: "aditivo@1",
+          hint: "Somente se já houver alterações vigentes no contrato"
+        },
+        {
+          key: "complementar",
+          label: "Recibo TCE (CW) / Extrato DOP",
+          level: "OPCIONAL",
+          multiple: true,
+          accept: ".pdf",
+          schema: "extrato_diario_oficial@1",
+          hint: "Sem slot de Termo de Homologação nesta modalidade"
+        }
+      ],
+      blockedNote: "Bloqueados: DFD, ETP, cotações perdedoras, parecer jurídico, habilitação e .zip/.docx."
+    },
+    ARP_SRP: {
+      id: "ARP_SRP",
+      icon: "📑",
+      shortTitle: "Ata de Registro (SRP)",
+      badge: "ARP Própria",
+      desc: "Ata de Registro de Preços própria do município (A01)",
+      modalidade: "SRP",
+      modalidadeLabel: "Upload Direto · ARP / SRP",
+      slots: [
+        {
+          key: "ata",
+          label: "Ata de Registro de Preços (ARP) Assinada",
+          level: "OBRIGATORIO",
+          multiple: true,
+          accept: ".pdf",
+          schema: "arp@1",
+          hint: "Único documento obrigatório · pode anexar 1 ou várias ARPs do mesmo pregão SRP"
+        },
+        {
+          key: "edital_tr",
+          label: "Edital Retificado / Termo de Referência (TR)",
+          level: "RECOMENDADO",
+          multiple: false,
+          accept: ".pdf",
+          schema: "termo_referencia@1",
+          hint: "Máx. 1 PDF · regras de adesão (carona) e especificações dos itens"
+        },
+        {
+          key: "homologacao",
+          label: "Termo de Homologação",
+          level: "RECOMENDADO",
+          multiple: false,
+          accept: ".pdf",
+          schema: "termo_homologacao@1",
+          hint: "Máx. 1 PDF · extrai contatos do fornecedor e cadastro de reserva"
+        },
+        {
+          key: "aditivo",
+          label: "Termo de Prorrogação / Aditivo da ARP",
+          level: "OPCIONAL",
+          multiple: true,
+          accept: ".pdf",
+          schema: "aditivo@1",
+          hint: "Opcional · renovação de vigência/saldo da Ata (Lei 14.133 Art. 84)"
+        }
+      ],
+      blockedNote: "Bloqueados: DFD, ETP, cotações, atas de disputa, habilitação, parecer e .zip/.docx."
+    },
+    ART95: {
+      id: "ART95",
+      icon: "⚡",
+      shortTitle: "Art. 95 (Empenho / AC)",
+      badge: "Modo Enxuto",
+      desc: "Nota de Empenho, Autorização de Compra, OS ou Carta-Contrato",
+      modalidade: "ART95",
+      modalidadeLabel: "Upload Direto · Art. 95",
+      slots: [
+        {
+          key: "art95",
+          label: "Nota de Empenho (NE) / Autorização de Compra / OS / Carta-Contrato",
+          level: "OBRIGATORIO",
+          multiple: false,
+          accept: ".pdf",
+          schema: "empenho@1",
+          hint: "Único documento obrigatório · NE sintética gera 1 item consolidado automaticamente"
+        },
+        {
+          key: "edital_tr",
+          label: "Proposta Vencedora ou Termo de Referência (TR)",
+          level: "OPCIONAL",
+          multiple: false,
+          accept: ".pdf",
+          schema: "termo_referencia@1",
+          hint: "Opcional · anexe somente se a NE for sintética e você quiser detalhar os itens"
+        }
+      ],
+      blockedNote: "Fluxo enxuto Art. 95 (A02) · bloqueados DFD, cotações perdedoras, parecer e .zip/.docx."
+    },
+    OBRA: {
+      id: "OBRA",
+      icon: "🏗️",
+      shortTitle: "Obras e Engenharia",
+      badge: "Onda 1 + Onda 2",
+      desc: "Contrato de obra em PDF + Planilha Orçamentária .xlsx (SINAPI-PI)",
+      modalidade: "OBRA",
+      modalidadeLabel: "Upload Direto · Obra Pública",
+      slots: [
+        {
+          key: "contrato",
+          label: "Contrato de Obra Assinado",
+          level: "OBRIGATORIO",
+          multiple: false,
+          accept: ".pdf",
+          schema: "contrato@1",
+          hint: "Único documento obrigatório na Onda 1 · PDF do contrato assinado"
+        },
+        {
+          key: "planilha_obra",
+          label: "Planilha Orçamentária (.xlsx — SINAPI-PI / Caixa / OrçaFascio)",
+          level: "RECOMENDADO",
+          multiple: false,
+          accept: ".xlsx",
+          schema: "obra_xlsx@1",
+          hint: "Parser determinístico (Onda 2 · TRUNC_CAIXA / BDI) — sem custo de OCR/LLM"
+        },
+        {
+          key: "aditivo",
+          label: "Aditivo(s) / Planilha Readequada / ART",
+          level: "OPCIONAL",
+          multiple: true,
+          accept: ".pdf,.xlsx",
+          schema: "aditivo@1",
+          hint: "Opcional · termos aditivos de obra ou planilha readequada"
+        }
+      ],
+      blockedNote: "Bloqueados: projetos CAD/DWG, .zip/.rar, DFD/ETP pré-obra e documentos de habilitação."
+    }
+  };
+
+  function validateUploadFile(file, slot) {
+    const name = (file.name || "").trim();
+    const lower = name.toLowerCase();
+    const ext = lower.includes(".") ? "." + lower.split(".").pop() : "";
+    const allowedExts = slot.accept.split(",").map((s) => s.trim().toLowerCase());
+
+    if (!allowedExts.includes(ext)) {
+      return `Arquivo "${name}" bloqueado: este slot aceita somente ${allowedExts.join(" / ").toUpperCase()} (formatos .zip, .rar, .docx e imagens soltas não entram no motor IA).`;
+    }
+
+    const blockedRules = [
+      { re: /(^|[\s._-])dfd([\s._-]|$)/, reason: "DFD (Documento de Formalização da Demanda) é fase preparatória pré-licitação." },
+      { re: /(^|[\s._-])etp([\s._-]|$)|estudo.?tecnico/, reason: "ETP avulso é fase preparatória e não entra na execução pós-contrato." },
+      { re: /cotac|orcamento.?estim|planilha.?media/, reason: "Cotações / pesquisa de preços pré-licitatória não entram no M1." },
+      { re: /parecer.?jurid|despacho/, reason: "Parecer jurídico / despachos internos são descartados para evitar custo e ruído de IA." },
+      { re: /habilitac|balanco|contrato.?social|diligencia|atestado|cnh/, reason: "Documentos de habilitação/diligência (~95% do ruído em Pregões) não entram no M1." },
+      { re: /ata.?de.?lances|ata.?pregao|ata.?sessao|ata.?propostas/, reason: "Ata de sessão/lances é fase de disputa — use o Termo de Homologação." }
+    ];
+
+    for (const rule of blockedRules) {
+      if (rule.re.test(lower)) {
+        return `Arquivo "${name}" bloqueado automaticamente: ${rule.reason}`;
+      }
+    }
+    return null;
+  }
+
+  function getActiveManualProfile() {
+    return UPLOAD_PROFILES[state.manualProfileId] || UPLOAD_PROFILES.PREGAO_CONTRATO;
+  }
+
+  function getAllManualSlotFiles() {
+    const profile = getActiveManualProfile();
+    const list = [];
+    profile.slots.forEach((slot) => {
+      const files = state.manualSlotFiles[slot.key] || [];
+      files.forEach((f) => list.push({ ...f, slotKey: slot.key, slotLabel: slot.label, schema: slot.schema }));
+    });
+    return list;
+  }
+
   function renderAddManualHTML() {
-    const count = state.manualFiles.length;
+    const profile = getActiveManualProfile();
+    const allFiles = getAllManualSlotFiles();
+    const requiredSlot = profile.slots.find((s) => s.level === "OBRIGATORIO");
+    const hasRequired = requiredSlot && (state.manualSlotFiles[requiredSlot.key] || []).length > 0;
+
+    const levelTag = (level) => {
+      if (level === "OBRIGATORIO") return `<span class="tag tag-blue">Obrigatório</span>`;
+      if (level === "RECOMENDADO") return `<span class="tag tag-green">Recomendado</span>`;
+      return `<span class="tag tag-neutral">Opcional</span>`;
+    };
+
     return `
       <div class="card">
         <div class="card-head">
           <div>
-            <div class="card-title">Upload Direto de PDFs (Zero Digitação)</div>
-            <div class="card-sub">Use apenas quando o processo não existe no PNCP nem no TCE-PI. Anexe Contrato/ARP + Edital/TR (ou Homologação) e envie para a fila.</div>
+            <div class="card-title">Upload Direto Guiado por Modalidade + Tipo (Zero Digitação)</div>
+            <div class="card-sub">Selecione o perfil do processo para exibir <strong>somente os documentos úteis ao pós-contrato</strong> — elimina 85%–95% de ruído, reduz custo de IA e já envia <code>tipo_esperado</code> ao Motor Python.</div>
           </div>
-          <span class="tag ${count > 0 ? "tag-blue" : "tag-neutral"}">${count} arquivo(s)</span>
+          <span class="tag ${allFiles.length > 0 ? "tag-blue" : "tag-neutral"}">${allFiles.length} arquivo(s)</span>
         </div>
 
         <div class="card-body">
-          <div class="dropzone" id="dz-manual">
-            <div style="font-size:26px;">📄</div>
-            <div class="dropzone-title">Arraste os PDFs deste processo ou clique para selecionar</div>
-            <div class="dropzone-sub">Suporta upload real de arquivos PDF/JPG/PNG · Extração IA rodará em background na fila</div>
-            <input type="file" id="inp-manual" multiple accept=".pdf,.png,.jpg,.jpeg" class="hidden" />
+          <div style="font-size:12px; font-weight:700; color:var(--text-2); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:8px;">
+            1. Escolha o perfil (Modalidade + Tipo de Instrumento)
           </div>
 
-          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; align-items:center;">
-            <span style="font-size:12px; color:var(--muted);">Atalhos rápidos para testar:</span>
-            <button class="btn btn-ghost btn-xs" id="btn-demo-man-incomplete">+ Só Contrato (testa alerta de falta)</button>
-            <button class="btn btn-ghost btn-xs" id="btn-demo-man-complete">+ Contrato + Termo de Referência (completo)</button>
+          <div class="profile-grid">
+            ${Object.values(UPLOAD_PROFILES)
+              .map(
+                (p) => `
+                  <button type="button" class="profile-card ${p.id === profile.id ? "active" : ""}" data-select-profile="${p.id}">
+                    <div class="profile-card-top">
+                      <span class="profile-card-icon">${p.icon}</span>
+                      <span class="tag ${p.id === profile.id ? "tag-blue" : "tag-neutral"}" style="font-size:10.5px;">${esc(p.badge)}</span>
+                    </div>
+                    <div class="profile-card-title">${esc(p.shortTitle)}</div>
+                    <div class="profile-card-sub">${esc(p.desc)}</div>
+                  </button>
+                `
+              )
+              .join("")}
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+            <div style="font-size:12px; font-weight:700; color:var(--text-2); text-transform:uppercase; letter-spacing:0.04em;">
+              2. Anexe apenas os documentos permitidos para ${esc(profile.shortTitle)}
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-ghost btn-xs" id="btn-demo-profile-full">+ Simular pacote completo</button>
+              ${profile.id === "PREGAO_CONTRATO" || profile.id === "DISPENSA_CONTRATO" ? `<button type="button" class="btn btn-ghost btn-xs" id="btn-demo-profile-only-ct">+ Só Contrato (testa alerta TR)</button>` : ""}
+              <button type="button" class="btn btn-ghost btn-xs" id="btn-demo-profile-blocked">🧪 Testar bloqueio (DFD / .zip)</button>
+            </div>
+          </div>
+
+          <div class="slot-list">
+            ${profile.slots
+              .map((slot) => {
+                const files = state.manualSlotFiles[slot.key] || [];
+                const canAddMore = slot.multiple || files.length === 0;
+                return `
+                  <div class="slot-row ${slot.level === "OBRIGATORIO" ? "required-slot" : ""} ${files.length > 0 ? "has-files" : ""}" data-slot-drop="${slot.key}">
+                    <div class="slot-head">
+                      <div class="slot-title-wrap">
+                        <div class="slot-title-line">
+                          <span class="slot-title">${esc(slot.label)}</span>
+                          ${levelTag(slot.level)}
+                          <span class="tag tag-neutral" style="font-size:10.5px;">${esc(slot.accept.toUpperCase())}</span>
+                          <span style="font-size:11px; color:var(--muted);"><code>${esc(slot.schema)}</code></span>
+                        </div>
+                        <div class="slot-hint">${esc(slot.hint)}</div>
+                      </div>
+                      <div style="display:flex; align-items:center; gap:8px;">
+                        <input type="file" id="inp-slot-${slot.key}" ${slot.multiple ? "multiple" : ""} accept="${slot.accept}" class="hidden" />
+                        <button type="button" class="btn ${slot.level === "OBRIGATORIO" && files.length === 0 ? "btn-primary" : "btn-ghost"} btn-sm" data-pick-slot="${slot.key}">
+                          ${files.length === 0 ? "📎 Selecionar" : canAddMore ? "+ Adicionar outro" : "↻ Substituir"}
+                        </button>
+                      </div>
+                    </div>
+
+                    ${
+                      files.length > 0
+                        ? `
+                          <div class="slot-files">
+                            ${files
+                              .map(
+                                (f, idx) => `
+                                  <div class="file-row">
+                                    <div class="file-info">
+                                      <div class="file-name">📄 ${esc(f.name)}</div>
+                                      <div class="file-meta">tipo_esperado: <code>${esc(slot.key)}</code> (${esc(slot.schema)}) · ${formatBytes(f.size)}</div>
+                                    </div>
+                                    <button type="button" class="btn btn-ghost btn-icon" data-rm-slot="${slot.key}" data-rm-idx="${idx}">×</button>
+                                  </div>
+                                `
+                              )
+                              .join("")}
+                          </div>
+                        `
+                        : ""
+                    }
+                  </div>
+                `;
+              })
+              .join("")}
           </div>
 
           ${
-            count > 0
+            state.manualBlockedAlert
               ? `
-                <div class="file-list" style="margin-top:16px;">
-                  ${state.manualFiles
-                    .map((f, idx) => {
-                      const cls = classifyFilename(f.name);
-                      return `
-                        <div class="file-row">
-                          <div class="file-info">
-                            <div class="file-name">📄 ${esc(f.name)}</div>
-                            <div class="file-meta">${esc(cls.label)} · ${formatBytes(f.size)}</div>
-                          </div>
-                          <button class="btn btn-ghost btn-icon" data-rm-man="${idx}">×</button>
-                        </div>
-                      `;
-                    })
-                    .join("")}
+                <div class="blocked-banner">
+                  <div><strong>🚫 Arquivo bloqueado na entrada:</strong> ${esc(state.manualBlockedAlert)}</div>
+                  <button type="button" class="btn btn-ghost btn-xs" id="btn-dismiss-blocked">Ok</button>
                 </div>
               `
               : ""
           }
 
-          <div style="margin-top:20px; padding-top:16px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+          <div class="guardrail-strip">
+            <span><strong>🛡 Trava anti-ruído:</strong> ${esc(profile.blockedNote)}</span>
+            <button type="button" class="btn btn-ghost btn-xs" id="btn-go-portarias-from-upload">📜 Portarias &amp; DOM-PI têm aba própria →</button>
+          </div>
+
+          <div style="margin-top:18px; padding-top:16px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
             <span style="font-size:12.5px; color:var(--muted);">
-              ${count === 0 ? "Anexe pelo menos 1 arquivo para enfileirar." : "Se a IA detectar falta de TR ou Contrato, o processo ficará sinalizado na fila para complemento."}
+              ${
+                !hasRequired
+                  ? `Anexe o documento obrigatório (<strong>${esc(requiredSlot.label)}</strong>) para liberar o envio à fila.`
+                  : `Pronto para enfileirar (${allFiles.length} arquivo(s) tipados) · E6 valida automaticamente caso algum arquivo tenha sido colocado no slot errado.`
+              }
             </span>
-            <button class="btn btn-primary" id="btn-enqueue-manual" ${count === 0 ? "disabled" : ""}>
+            <button type="button" class="btn btn-primary" id="btn-enqueue-manual" ${!hasRequired ? "disabled" : ""}>
               ➕ Adicionar à Fila de Importação →
             </button>
           </div>
@@ -939,125 +1303,424 @@
     `;
   }
 
-  function bindAddManual(root) {
-    bindDropzone("dz-manual", "inp-manual", (files) => {
-      files.forEach((file) => {
-        state.manualFiles.push({
-          id: "man-" + Date.now() + "-" + Math.random().toString(16).slice(2, 6),
+  function addFilesToSlot(slot, fileList, root) {
+    const incoming = Array.from(fileList || []);
+    if (!incoming.length) return;
+    state.manualBlockedAlert = null;
+    if (!state.manualSlotFiles[slot.key]) state.manualSlotFiles[slot.key] = [];
+
+    const valid = [];
+    for (const file of incoming) {
+      const err = validateUploadFile(file, slot);
+      if (err) {
+        state.manualBlockedAlert = err;
+        toast("Arquivo bloqueado pela política de documentos.");
+      } else {
+        valid.push({
+          id: "man-" + slot.key + "-" + Date.now() + "-" + Math.random().toString(16).slice(2, 6),
           name: file.name,
           size: file.size,
-          mimeType: file.type || "application/pdf",
-          objectUrl: URL.createObjectURL(file)
+          mimeType: file.type || (file.name.toLowerCase().endsWith(".xlsx") ? "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" : "application/pdf"),
+          objectUrl: file instanceof File ? URL.createObjectURL(file) : null
         });
-      });
-      renderAdd(root);
-    });
+      }
+    }
 
-    document.getElementById("btn-demo-man-incomplete").addEventListener("click", () => {
-      state.manualFiles = [
-        { id: "m-c1", name: "CONTRATO_140_2026_LIMPEZA.pdf", size: 410000, mimeType: "application/pdf", objectUrl: null }
-      ];
-      renderAdd(root);
-    });
+    if (valid.length > 0) {
+      if (slot.multiple) state.manualSlotFiles[slot.key].push(...valid);
+      else state.manualSlotFiles[slot.key] = [valid[0]];
+    }
+    renderAdd(root);
+  }
 
-    document.getElementById("btn-demo-man-complete").addEventListener("click", () => {
-      state.manualFiles = [
-        { id: "m-c1", name: "CONTRATO_140_2026_LIMPEZA.pdf", size: 410000, mimeType: "application/pdf", objectUrl: null },
-        { id: "m-tr1", name: "TERMO_DE_REFERENCIA_140_2026.pdf", size: 680000, mimeType: "application/pdf", objectUrl: null }
-      ];
-      renderAdd(root);
-    });
+  function bindAddManual(root) {
+    const profile = getActiveManualProfile();
 
-    root.querySelectorAll("[data-rm-man]").forEach((btn) => {
+    root.querySelectorAll("[data-select-profile]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        state.manualFiles.splice(Number(btn.getAttribute("data-rm-man")), 1);
+        const nextId = btn.getAttribute("data-select-profile");
+        if (nextId === state.manualProfileId) return;
+        state.manualProfileId = nextId;
+        state.manualSlotFiles = {};
+        state.manualBlockedAlert = null;
         renderAdd(root);
       });
     });
 
-    document.getElementById("btn-enqueue-manual").addEventListener("click", () => {
-      const hasTR = state.manualFiles.some((f) => classifyFilename(f.name).key === "edital_tr");
-      const uid = "proc-manual-" + Date.now().toString().slice(-4);
-      const docs = state.manualFiles.map((f) => {
-        const cls = classifyFilename(f.name);
-        return {
-          docId: f.id,
-          nome: f.name,
-          fonte: "UPLOAD_DIRETO",
-          fonteLabel: "Upload Direto",
-          tipo: cls.label,
-          paginas: 10,
-          confianca: "95%",
-          resumo: `Documento (${cls.label}) extraído via pypdfium2 + OCR seletivo.`,
-          campos: [{ campo: "Arquivo", valor: `${f.name} (${formatBytes(f.size)})` }],
-          objectUrl: f.objectUrl,
-          mimeType: f.mimeType
-        };
-      });
+    profile.slots.forEach((slot) => {
+      const input = document.getElementById(`inp-slot-${slot.key}`);
+      const pickBtn = root.querySelector(`[data-pick-slot="${slot.key}"]`);
+      const dropZone = root.querySelector(`[data-slot-drop="${slot.key}"]`);
 
-      const newProc = {
-        processoId: uid,
-        originMode: "UPLOAD_DIRETO",
-        modalidade: "MANUAL",
-        modalidadeLabel: "Upload Direto",
-        ano: "2026",
-        numero: "140/2026",
-        certame: "Contrato 140/2026 (Upload Direto)",
-        pa: "140/2026",
-        objeto: "Serviços contínuos de limpeza, conservação e apoio operacional em prédios públicos municipais",
-        pncpControle: null,
-        tceLw: null,
-        valorEstimado: 96000.00,
-        valorHomologado: 88800.00,
-        convenio: "Recursos Próprios",
-        fontesRecurso: ["500 — Recursos Próprios"],
-        queueState: "PROCESSANDO",
-        targetStateAfterDone: hasTR ? "PRONTO_LIMPO" : "FALTA_ARQUIVO",
-        progress: 22,
-        progressLabel: "Validando PDFs (ClamAV + pikepdf)...",
-        versao: 1,
-        custoIaBrl: "0,24",
-        triagemResumo: "14 págs nativas (pypdfium2) · 2 págs OCR",
-        capasPortais: null,
-        missingDoc: hasTR
-          ? null
-          : {
-              key: "edital_tr",
-              titulo: "Termo de Referência não encontrado no pacote",
-              motivo: "Anexe o Termo de Referência para preencher automaticamente unidades e prazos de recebimento, ou confirme para seguir.",
-              demoFile: "TERMO_DE_REFERENCIA_140_2026.pdf"
-            },
-        arquivos: docs,
-        instrumentos: [
-          {
-            id: "inst-" + uid,
-            numero: "Contrato 140/2026",
-            tipo: "CONTRATO",
-            regime: "Serviço Contínuo",
-            tceCw: "Pendente M5",
-            fornecedor: "LIMPA BEM SERVICOS TERCEIRIZADOS LTDA",
-            cnpj: "22.345.678/0001-91",
-            email: "contratos@limpabem.com.br",
-            vigencia: "01/12/2026 a 01/12/2027",
-            valorGlobal: 88800.00,
-            fiscalSugerido: "Genilza Macedo dos Santos",
-            portariaId: "port-019",
-            temSaldoLegado: false,
-            status: "PENDENTE",
-            divergencias: [],
-            itens: [
-              { num: 1, desc: "Posto de auxiliar de serviços gerais 44h semanais", und: hasTR ? "MÊS" : "?", marca: "-", qtd: 12, unit: 4800.00, saldoLegado: 0, nota: hasTR ? "" : "⚠ Unidade ausente (falta TR)" },
-              { num: 2, desc: "Insumos e materiais de limpeza mensal", und: hasTR ? "MÊS" : "?", marca: "-", qtd: 12, unit: 2600.00, saldoLegado: 0, nota: "" }
-            ],
-            evidencias: []
-          }
-        ]
-      };
+      if (pickBtn && input) {
+        pickBtn.addEventListener("click", () => input.click());
+        input.addEventListener("change", (e) => {
+          addFilesToSlot(slot, e.target.files, root);
+          input.value = "";
+        });
+      }
+
+      if (dropZone) {
+        dropZone.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          dropZone.classList.add("drag-over");
+        });
+        dropZone.addEventListener("dragleave", () => dropZone.classList.remove("drag-over"));
+        dropZone.addEventListener("drop", (e) => {
+          e.preventDefault();
+          dropZone.classList.remove("drag-over");
+          addFilesToSlot(slot, e.dataTransfer?.files, root);
+        });
+      }
+    });
+
+    root.querySelectorAll("[data-rm-slot]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-rm-slot");
+        const idx = Number(btn.getAttribute("data-rm-idx"));
+        if (state.manualSlotFiles[key]) state.manualSlotFiles[key].splice(idx, 1);
+        renderAdd(root);
+      });
+    });
+
+    const btnDismiss = document.getElementById("btn-dismiss-blocked");
+    if (btnDismiss) {
+      btnDismiss.addEventListener("click", () => {
+        state.manualBlockedAlert = null;
+        renderAdd(root);
+      });
+    }
+
+    const btnGoPortarias = document.getElementById("btn-go-portarias-from-upload");
+    if (btnGoPortarias) btnGoPortarias.addEventListener("click", openPortarias);
+
+    document.getElementById("btn-demo-profile-full").addEventListener("click", () => {
+      state.manualBlockedAlert = null;
+      if (profile.id === "PREGAO_CONTRATO") {
+        state.manualSlotFiles = {
+          contrato: [
+            { id: "m-ct1", name: "CONTRATO_140_2026_LIMPA_BEM.pdf", size: 420000, mimeType: "application/pdf", objectUrl: null },
+            { id: "m-ct2", name: "CONTRATO_141_2026_APOIO_SUL.pdf", size: 395000, mimeType: "application/pdf", objectUrl: null }
+          ],
+          edital_tr: [{ id: "m-tr1", name: "EDITAL_RETIFICADO_PE042_2026_TR.pdf", size: 980000, mimeType: "application/pdf", objectUrl: null }],
+          homologacao: [{ id: "m-hm1", name: "TERMO_DE_HOMOLOGACAO_PE042_2026.pdf", size: 185000, mimeType: "application/pdf", objectUrl: null }]
+        };
+      } else if (profile.id === "DISPENSA_CONTRATO") {
+        state.manualSlotFiles = {
+          contrato: [{ id: "m-c1", name: "CONTRATO_140_2026_DISPENSA_LIMPEZA.pdf", size: 410000, mimeType: "application/pdf", objectUrl: null }],
+          edital_tr: [{ id: "m-tr1", name: "TERMO_DE_REFERENCIA_DISPENSA_044_2026.pdf", size: 680000, mimeType: "application/pdf", objectUrl: null }]
+        };
+      } else if (profile.id === "ARP_SRP") {
+        state.manualSlotFiles = {
+          ata: [{ id: "m-arp1", name: "ATA_RP_018_2026_MATERIAL_EXPEDIENTE.pdf", size: 510000, mimeType: "application/pdf", objectUrl: null }],
+          edital_tr: [{ id: "m-tr1", name: "EDITAL_PE025_2026_SRP_TR.pdf", size: 840000, mimeType: "application/pdf", objectUrl: null }],
+          homologacao: [{ id: "m-hm1", name: "TERMO_DE_HOMOLOGACAO_PE025_2026.pdf", size: 190000, mimeType: "application/pdf", objectUrl: null }]
+        };
+      } else if (profile.id === "ART95") {
+        state.manualSlotFiles = {
+          art95: [{ id: "m-ne1", name: "NE_488_2026_COMPRA_DIRETA_ART95.pdf", size: 145000, mimeType: "application/pdf", objectUrl: null }]
+        };
+      } else if (profile.id === "OBRA") {
+        state.manualSlotFiles = {
+          contrato: [{ id: "m-ob1", name: "CONTRATO_OBRA_022_2026_PAVIMENTACAO.pdf", size: 640000, mimeType: "application/pdf", objectUrl: null }],
+          planilha_obra: [{ id: "m-xl1", name: "PLANILHA_SINAPI_PI_PAVIMENTACAO_BDI.xlsx", size: 215000, mimeType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", objectUrl: null }]
+        };
+      }
+      renderAdd(root);
+    });
+
+    const btnOnlyCt = document.getElementById("btn-demo-profile-only-ct");
+    if (btnOnlyCt) {
+      btnOnlyCt.addEventListener("click", () => {
+        state.manualBlockedAlert = null;
+        state.manualSlotFiles = {
+          contrato: [{ id: "m-c1", name: "CONTRATO_140_2026_LIMPEZA.pdf", size: 410000, mimeType: "application/pdf", objectUrl: null }]
+        };
+        renderAdd(root);
+      });
+    }
+
+    document.getElementById("btn-demo-profile-blocked").addEventListener("click", () => {
+      const sampleBad =
+        profile.id === "OBRA"
+          ? { name: "PROJETOS_CAD_E_HABILITACAO.zip", size: 4200000 }
+          : { name: "01_DFD_E_COTACOES_PERDEDORAS.pdf", size: 890000 };
+      const firstSlot = profile.slots[0];
+      state.manualBlockedAlert = validateUploadFile(sampleBad, firstSlot);
+      toast("Bloqueio demonstrado: arquivo pré-licitatório / formato não permitido.");
+      renderAdd(root);
+    });
+
+    document.getElementById("btn-enqueue-manual").addEventListener("click", () => {
+      const allFiles = getAllManualSlotFiles();
+      const hasTR = (state.manualSlotFiles.edital_tr || []).length > 0;
+      const uid = "proc-manual-" + Date.now().toString().slice(-4);
+      const docs = allFiles.map((f) => ({
+        docId: f.id,
+        nome: f.name,
+        fonte: "UPLOAD_DIRETO",
+        fonteLabel: "Upload Direto",
+        tipo: `${f.slotLabel} (${f.schema})`,
+        paginas: f.slotKey === "art95" ? 2 : f.slotKey === "planilha_obra" ? 1 : 10,
+        confianca: f.slotKey === "planilha_obra" ? "100% determinístico" : f.slotKey === "art95" ? "98%" : "96%",
+        resumo:
+          f.slotKey === "art95"
+            ? `Instrumento Substitutivo (Art. 95) extraído via schema empenho@1. NE sintética sem tabela de itens → gerado 1 item consolidado automaticamente.`
+            : f.slotKey === "planilha_obra"
+            ? `Planilha de Obra (.xlsx) validada via POST /v1/planilhas-obra (openpyxl + Decimal · TRUNC_CAIXA) sem custo de OCR/LLM.`
+            : `Documento tipado na entrada (${f.slotKey} → ${f.schema}) extraído via pypdfium2 + OCR seletivo.`,
+        campos: [
+          { campo: "Perfil", valor: `${profile.shortTitle} (${profile.badge})` },
+          { campo: "Arquivo", valor: `${f.name} (${formatBytes(f.size)})` }
+        ],
+        objectUrl: f.objectUrl,
+        mimeType: f.mimeType
+      }));
+
+      let newProc;
+      if (profile.id === "ART95") {
+        newProc = {
+          processoId: uid,
+          originMode: "UPLOAD_DIRETO",
+          modalidade: "DISPENSA",
+          modalidadeLabel: "Upload Direto · Art. 95",
+          ano: "2026",
+          numero: "NE 488/2026",
+          certame: "Nota de Empenho nº 488/2026 (Upload Direto · Art. 95)",
+          pa: "148/2026",
+          objeto: "Aquisição direta com entrega imediata de materiais elétricos para manutenção de prédios públicos (NE sintética)",
+          pncpControle: null,
+          tceLw: null,
+          valorEstimado: 18500.00,
+          valorHomologado: 17850.00,
+          convenio: "Recursos Próprios · Infraestrutura",
+          fontesRecurso: ["500 — Recursos Próprios", "Dotação 15.451.0008.2033"],
+          queueState: "PROCESSANDO",
+          targetStateAfterDone: "PRONTO_LIMPO",
+          progress: 28,
+          progressLabel: "Extraindo Nota de Empenho (schema empenho@1)...",
+          versao: 1,
+          custoIaBrl: "0,08",
+          triagemResumo: "2 págs nativas (empenho@1) · 0 págs OCR",
+          capasPortais: null,
+          missingDoc: null,
+          arquivos: docs,
+          instrumentos: [
+            {
+              id: "inst-" + uid,
+              numero: "NE 488/2026",
+              tipo: "ART95",
+              regime: "Instrumento Substitutivo · Art. 95, I e II",
+              art95: {
+                subtipo: "Nota de Empenho",
+                baseLegal: "Art. 95, I (Dispensa ≤ R$ 65.492,11) + Inc. II (Entrega Imediata ≤ 30d)",
+                modoEntrega: "UNICA_IMEDIATA",
+                prazoEntregaDias: 15,
+                exigeOfExtra: false,
+                recebimentoSimplificado: true,
+                empenhoNumero: "488/2026",
+                neSintetica: true
+              },
+              tceCw: "Publicação M5 (Art. 94)",
+              fornecedor: "ELETRO PIAUI MATERIAIS ELETRICOS LTDA",
+              cnpj: "29.418.770/0001-63",
+              email: "vendas@eletropiaui.com.br",
+              vigencia: "Entrega imediata (até 15 dias)",
+              valorGlobal: 17850.00,
+              fiscalSugerido: "Carlos Eduardo Mendes (Eng. Fiscal)",
+              portariaId: "port-058",
+              temSaldoLegado: false,
+              status: "PENDENTE",
+              divergencias: [],
+              itens: [
+                {
+                  num: 1,
+                  desc: "Fornecimento consolidado conforme Nota de Empenho nº 488/2026 (materiais elétricos — entrega única)",
+                  und: "UN",
+                  marca: "-",
+                  qtd: 1,
+                  unit: 17850.00,
+                  saldoLegado: 0,
+                  nota: "NE sintética (sem tabela de itens no PDF)"
+                }
+              ],
+              evidencias: []
+            }
+          ]
+        };
+      } else if (profile.id === "ARP_SRP") {
+        newProc = {
+          processoId: uid,
+          originMode: "UPLOAD_DIRETO",
+          modalidade: "PREGAO",
+          modalidadeLabel: "Upload Direto · ARP / SRP",
+          ano: "2026",
+          numero: "ARP 018/2026",
+          certame: "Ata de Registro de Preços nº 018/2026 (PE 025/2026 · SRP)",
+          pa: "112/2026",
+          objeto: "Registro de preços para eventual aquisição de material de expediente e suprimentos de informática",
+          pncpControle: null,
+          tceLw: null,
+          valorEstimado: 142000.00,
+          valorHomologado: 118500.00,
+          convenio: "Recursos Próprios · Educação & Administração",
+          fontesRecurso: ["500 — Recursos Próprios", "540 — FUNDEB"],
+          queueState: "PROCESSANDO",
+          targetStateAfterDone: "PRONTO_LIMPO",
+          progress: 26,
+          progressLabel: "Extraindo ARP (schema arp@1) + Homologação...",
+          versao: 1,
+          custoIaBrl: "0,19",
+          triagemResumo: "12 págs nativas (arp@1 + homologacao@1) · 0 págs OCR",
+          capasPortais: null,
+          missingDoc: null,
+          arquivos: docs,
+          instrumentos: [
+            {
+              id: "inst-" + uid,
+              numero: "ARP 018/2026",
+              tipo: "ARP",
+              regime: "Ata de Registro de Preços (Art. 82–86 · Permite Carona)",
+              tceCw: "Pendente M5",
+              fornecedor: "PAPELARIA CENTRAL DO PIAUI LTDA",
+              cnpj: "14.229.881/0001-42",
+              email: "licitacoes@papelariacentralpi.com.br",
+              vigencia: "10/12/2026 a 10/12/2027 (prorrogável +12m)",
+              valorGlobal: 118500.00,
+              fiscalSugerido: "Gleyce Carolyne Moraes Lima",
+              portariaId: "port-019",
+              temSaldoLegado: false,
+              status: "PENDENTE",
+              divergencias: [],
+              itens: [
+                { num: 1, desc: "Papel sulfite A4 75g/m² caixa c/ 10 resmas", und: "CX", marca: "Report", qtd: 250, unit: 294.00, saldoLegado: 0, nota: "" },
+                { num: 2, desc: "Toner laser compatível alto rendimento", und: "UN", marca: "Chinamate", qtd: 180, unit: 250.00, saldoLegado: 0, nota: "" }
+              ],
+              evidencias: []
+            }
+          ]
+        };
+      } else if (profile.id === "OBRA") {
+        newProc = {
+          processoId: uid,
+          originMode: "UPLOAD_DIRETO",
+          modalidade: "CONCORRENCIA",
+          modalidadeLabel: "Upload Direto · Obra Pública",
+          ano: "2026",
+          numero: "Obra 022/2026",
+          certame: "Contrato de Obra nº 022/2026 — Pavimentação em Paralelepípedo",
+          pa: "131/2026",
+          objeto: "Execução de pavimentação em paralelepípedo com drenagem superficial em vias urbanas (SINAPI-PI + BDI 24,80%)",
+          pncpControle: null,
+          tceLw: null,
+          valorEstimado: 485000.00,
+          valorHomologado: 462800.00,
+          convenio: "Convênio Caixa / Transferegov · Obra Pública",
+          fontesRecurso: ["700 — Convênios União", "500 — Contrapartida Municipal"],
+          queueState: "PROCESSANDO",
+          targetStateAfterDone: "PRONTO_LIMPO",
+          progress: 30,
+          progressLabel: "Validando Contrato (PDF) + Planilha SINAPI-PI (.xlsx TRUNC_CAIXA)...",
+          versao: 1,
+          custoIaBrl: "0,14",
+          triagemResumo: "Contrato PDF (contrato@1) + Planilha .xlsx determinística (Onda 2)",
+          capasPortais: null,
+          missingDoc: null,
+          arquivos: docs,
+          instrumentos: [
+            {
+              id: "inst-" + uid,
+              numero: "Contrato Obra 022/2026",
+              tipo: "CONTRATO",
+              regime: "Obra Pública · Empreitada por Preço Unitário (M4)",
+              tceCw: "Pendente M5 / ObrasWeb",
+              fornecedor: "CONSTRUTORA SERTAO ENGENHARIA LTDA",
+              cnpj: "31.908.412/0001-19",
+              email: "engenharia@sertaoeng.com.br",
+              vigencia: "15/12/2026 a 15/06/2027 (180 dias)",
+              valorGlobal: 462800.00,
+              fiscalSugerido: "Carlos Eduardo Mendes (Eng. Fiscal)",
+              portariaId: "port-058",
+              temSaldoLegado: false,
+              status: "PENDENTE",
+              divergencias: [],
+              itens: [
+                { num: 1, desc: "1.1 — Serviços Preliminares e Mobilização de Canteiro (SINAPI-PI)", und: "VB", marca: "BDI 24,8%", qtd: 1, unit: 28800.00, saldoLegado: 0, nota: "TRUNC_CAIXA validado" },
+                { num: 2, desc: "2.1 — Pavimentação em Paralelepípedo sobre colchão de areia", und: "M²", marca: "BDI 24,8%", qtd: 2800, unit: 155.00, saldoLegado: 0, nota: "TRUNC_CAIXA validado" }
+              ],
+              evidencias: []
+            }
+          ]
+        };
+      } else {
+        newProc = {
+          processoId: uid,
+          originMode: "UPLOAD_DIRETO",
+          modalidade: profile.modalidade,
+          modalidadeLabel: profile.modalidadeLabel,
+          ano: "2026",
+          numero: "140/2026",
+          certame:
+            profile.id === "PREGAO_CONTRATO"
+              ? "Pregão 042/2026 — Contrato 140/2026 (Upload Direto)"
+              : "Dispensa 044/2026 — Contrato 140/2026 (Upload Direto)",
+          pa: "140/2026",
+          objeto: "Serviços contínuos de limpeza, conservação e apoio operacional em prédios públicos municipais",
+          pncpControle: null,
+          tceLw: null,
+          valorEstimado: 96000.00,
+          valorHomologado: 88800.00,
+          convenio: "Recursos Próprios",
+          fontesRecurso: ["500 — Recursos Próprios"],
+          queueState: "PROCESSANDO",
+          targetStateAfterDone: hasTR ? "PRONTO_LIMPO" : "FALTA_ARQUIVO",
+          progress: 22,
+          progressLabel: `Validando PDFs tipados (${profile.shortTitle})...`,
+          versao: 1,
+          custoIaBrl: "0,24",
+          triagemResumo: "14 págs nativas (pypdfium2) · 2 págs OCR",
+          capasPortais: null,
+          missingDoc: hasTR
+            ? null
+            : {
+                key: "edital_tr",
+                titulo: "Termo de Referência não encontrado no pacote",
+                motivo: "Anexe o Termo de Referência para preencher automaticamente unidades e prazos de recebimento, ou confirme para seguir.",
+                demoFile: "TERMO_DE_REFERENCIA_140_2026.pdf"
+              },
+          arquivos: docs,
+          instrumentos: [
+            {
+              id: "inst-" + uid,
+              numero: "Contrato 140/2026",
+              tipo: "CONTRATO",
+              regime: "Serviço Contínuo",
+              tceCw: "Pendente M5",
+              fornecedor: "LIMPA BEM SERVICOS TERCEIRIZADOS LTDA",
+              cnpj: "22.345.678/0001-91",
+              email: "contratos@limpabem.com.br",
+              vigencia: "01/12/2026 a 01/12/2027",
+              valorGlobal: 88800.00,
+              fiscalSugerido: "Genilza Macedo dos Santos",
+              portariaId: "port-019",
+              temSaldoLegado: false,
+              status: "PENDENTE",
+              divergencias: [],
+              itens: [
+                { num: 1, desc: "Posto de auxiliar de serviços gerais 44h semanais", und: hasTR ? "MÊS" : "?", marca: "-", qtd: 12, unit: 4800.00, saldoLegado: 0, nota: hasTR ? "" : "⚠ Unidade ausente (falta TR)" },
+                { num: 2, desc: "Insumos e materiais de limpeza mensal", und: hasTR ? "MÊS" : "?", marca: "-", qtd: 12, unit: 2600.00, saldoLegado: 0, nota: "" }
+              ],
+              evidencias: []
+            }
+          ]
+        };
+      }
 
       state.queue.unshift(newProc);
-      state.manualFiles = [];
+      state.manualSlotFiles = {};
+      state.manualBlockedAlert = null;
       state.queueFilter = "TODOS";
-      toast("Processo enviado para a Fila de Importação (extração IA em background).");
+      toast(`Processo (${profile.shortTitle}) enviado para a Fila de Importação!`);
       openQueue();
     });
   }
@@ -1087,10 +1750,13 @@
     const totalCertameContracts = proc.instrumentos.reduce((s, i) => s + Number(i.valorGlobal || 0), 0);
     const certameCloses = Math.abs(totalCertameContracts - Number(proc.valorHomologado || 0)) < 0.02;
 
+    const isArt95 = inst.tipo === "ART95";
     const ctaLabel = isActivated
       ? "✓ Já ativado no M2"
       : nextTarget
       ? `✓ Ativar e abrir próximo →`
+      : isArt95
+      ? `✓ Ativar Art. 95 no M2`
       : `✓ Ativar contrato no M2`;
 
     root.innerHTML = `
@@ -1102,6 +1768,7 @@
             <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
               <strong style="font-size:15px;">${esc(proc.certame)}</strong>
               <span class="tag ${proc.originMode === "PORTAIS" ? "tag-blue" : "tag-purple"}">${proc.originMode === "PORTAIS" ? "PNCP + TCE-PI" : "Upload Direto"}</span>
+              ${isArt95 ? `<span class="tag tag-teal">Art. 95 · ${esc(inst.art95?.subtipo || "Substitutivo")}</span>` : ""}
               <span class="tag tag-neutral">IA v${proc.versao}</span>
               ${isActivated ? `<span class="tag tag-green">✓ Ativado no M2</span>` : ""}
             </div>
@@ -1197,7 +1864,7 @@
           <div class="s-metric-sub">${esc(inst.cnpj)} · ${esc(inst.email)}</div>
         </div>
         <div>
-          <div class="s-metric-label">Vigência & Regime</div>
+          <div class="s-metric-label">${isArt95 ? "Prazo & Enquadramento (Art. 95)" : "Vigência & Regime"}</div>
           <div class="s-metric-val">${esc(inst.vigencia)}</div>
           <div class="s-metric-sub">${esc(inst.regime)}</div>
         </div>
@@ -1219,6 +1886,37 @@
           <div class="s-metric-sub">Soma: ${brl(math.sum)}</div>
         </div>
       </div>
+
+      <!-- BLOCO CONDICIONAL: INSTRUMENTO SUBSTITUTIVO ART. 95 (MODO ENXUTO NO M2) -->
+      ${
+        isArt95 && inst.art95
+          ? `
+            <div class="art95-box">
+              <div class="art95-box-head">
+                <div>
+                  <div style="font-weight:700; font-size:14px; color:#115e59;">
+                    ⚡ Instrumento Substitutivo de Contrato — ${esc(inst.art95.subtipo)} (Modo Enxuto no M2)
+                  </div>
+                  <div style="font-size:12px; color:#0f766e; margin-top:2px;">
+                    ${esc(inst.art95.baseLegal)} · Mesmo motor de entrega, recebimento (Art. 140) e Caixa Documental da Contabilidade — sem burocracia de contrato formal.
+                  </div>
+                </div>
+                <span class="tag tag-teal">${inst.art95.neSintetica ? "NE sintética (1 item consolidado)" : "Entrega imediata · sem contrato formal"}</span>
+              </div>
+              <div class="art95-toggles">
+                <label class="art95-toggle">
+                  <input type="checkbox" id="chk-art95-no-of" ${!inst.art95.exigeOfExtra ? "checked" : ""} ${isActivated ? "disabled" : ""} />
+                  Própria ${esc(inst.art95.subtipo)} já vale como pedido (não exigir OF extra no M2)
+                </label>
+                <label class="art95-toggle">
+                  <input type="checkbox" id="chk-art95-fast-receipt" ${inst.art95.recebimentoSimplificado ? "checked" : ""} ${isActivated ? "disabled" : ""} />
+                  Recebimento direto em 1 clique no M2 (TRP + TRD consolidados)
+                </label>
+              </div>
+            </div>
+          `
+          : ""
+      }
 
       <!-- BLOCO CONDICIONAL: HISTÓRICO DE TERMOS (ADITIVOS & APOSTILAMENTOS — RECOLHIDO POR PADRÃO!) -->
       ${
@@ -1667,6 +2365,21 @@
       inst.temSaldoLegado = e.target.checked;
       renderAll();
     });
+
+    const chkArt95NoOf = document.getElementById("chk-art95-no-of");
+    if (chkArt95NoOf && inst.art95) {
+      chkArt95NoOf.addEventListener("change", (e) => {
+        inst.art95.exigeOfExtra = !e.target.checked;
+        toast(inst.art95.exigeOfExtra ? "Modo parcelado: exigirá OFs parciais contra o saldo da NE no M2." : "Modo enxuto: própria NE/AC já vale como pedido único no M2.");
+      });
+    }
+
+    const chkArt95Fast = document.getElementById("chk-art95-fast-receipt");
+    if (chkArt95Fast && inst.art95) {
+      chkArt95Fast.addEventListener("change", (e) => {
+        inst.art95.recebimentoSimplificado = e.target.checked;
+      });
+    }
 
     root.querySelectorAll("[data-it-field]").forEach((inp) => {
       inp.addEventListener("change", () => {

@@ -1,0 +1,2043 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fluxograma Interativo — Módulo M1: Ingestão Inteligente IA (v2.3) | GovOps Municipal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070C18;
+      --bg-panel: #0C1426;
+      --bg-card: #121E36;
+      --border: rgba(148, 163, 184, 0.18);
+      --border-strong: rgba(59, 130, 246, 0.55);
+      --text: #F8FAFC;
+      --text-soft: #CBD5E1;
+      --text-muted: #94A3B8;
+
+      --blue: #3B82F6;
+      --cyan: #06B6D4;
+      --emerald: #10B981;
+      --amber: #F59E0B;
+      --violet: #8B5CF6;
+      --rose: #F43F5E;
+      --teal: #0F766E;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      display: grid;
+      grid-template-rows: 62px 44px 1fr 40px;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    /* Topbar */
+    .topbar {
+      background: rgba(12, 20, 38, 0.97);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      gap: 12px;
+      z-index: 25;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+      color: #fff;
+      box-shadow: 0 0 18px rgba(59, 130, 246, 0.45);
+    }
+
+    .brand h1 { font-size: 14px; font-weight: 800; letter-spacing: -0.015em; }
+    .brand span { font-size: 11px; color: var(--text-muted); display: block; }
+
+    .tabs-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 0;
+    }
+
+    .pill-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s;
+      font-family: inherit;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: rgba(59, 130, 246, 0.14);
+    }
+
+    .pill-btn.active {
+      background: var(--blue);
+      border-color: #60A5FA;
+      color: #fff;
+      box-shadow: 0 0 16px rgba(59, 130, 246, 0.42);
+    }
+
+    .zoom-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text);
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .icon-btn:hover {
+      background: rgba(59, 130, 246, 0.2);
+      border-color: var(--border-strong);
+    }
+
+    .icon-btn.demo-btn {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #FDE68A;
+    }
+    .icon-btn.demo-btn:hover { background: rgba(245, 158, 11, 0.28); }
+
+    /* Subbar */
+    .subbar {
+      background: rgba(9, 15, 30, 0.96);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      gap: 12px;
+      font-size: 11.5px;
+      overflow-x: auto;
+    }
+
+    .subbar-left, .subbar-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+
+    .subbar-label {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .wave-btn {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+
+    .wave-btn:hover { border-color: rgba(16, 185, 129, 0.5); color: #fff; }
+    .wave-btn.active {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: #34D399;
+      color: #6EE7B7;
+    }
+    .wave-btn.warn-btn.active {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: #FBBF24;
+      color: #FDE68A;
+    }
+
+    .lens-toggle {
+      display: inline-flex;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .lens-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .lens-btn.active { background: rgba(59,130,246,0.28); color: #fff; }
+    .lens-btn[data-lens="lic"].active { background: rgba(16,185,129,0.28); color: #A7F3D0; }
+    .lens-btn[data-lens="ti"].active { background: rgba(139,92,246,0.32); color: #DDD6FE; }
+
+    /* Main Workspace */
+    .workspace {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 430px;
+      min-width: 0;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .workspace.panel-hidden { grid-template-columns: minmax(0, 1fr) 0px; }
+
+    .sidebar-shell {
+      position: relative;
+      width: 430px;
+      min-width: 0;
+      height: 100%;
+      overflow: hidden;
+      z-index: 25;
+    }
+    .workspace.panel-hidden .sidebar-shell { width: 0; pointer-events: none; }
+
+    .sidebar-handle {
+      position: absolute;
+      right: 430px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 26px;
+      height: 66px;
+      background: var(--bg-panel);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-right: none;
+      border-radius: 10px 0 0 10px;
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: -6px 0 18px rgba(0, 0, 0, 0.45);
+      transition: background 0.15s, border-color 0.15s;
+      z-index: 40;
+    }
+    .workspace.panel-hidden .sidebar-handle {
+      right: 0;
+      border-color: rgba(59, 130, 246, 0.6);
+      background: #132240;
+    }
+    .sidebar-handle:hover { background: #1B2E54; border-color: #60A5FA; }
+    .sidebar-handle svg { width: 15px; height: 15px; transition: transform 0.2s ease; }
+    .workspace.panel-hidden .sidebar-handle svg { transform: rotate(180deg); }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      min-height: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(59, 130, 246, 0.10), transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.08), transparent 40%),
+        var(--bg);
+      cursor: grab;
+      user-select: none;
+    }
+    .canvas-wrap:active { cursor: grabbing; }
+    #diagramSvg { width: 100%; height: 100%; display: block; }
+
+    /* Stepper */
+    .flow-stepper {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(12, 20, 38, 0.96);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(59, 130, 246, 0.58);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: none;
+      align-items: center;
+      gap: 14px;
+      max-width: 820px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      z-index: 20;
+    }
+    .flow-stepper.visible { display: flex; }
+
+    .stepper-info { display: flex; flex-direction: column; gap: 3px; min-width: 340px; }
+    .stepper-top { display: flex; align-items: center; gap: 8px; }
+    .stepper-badge { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #60A5FA; }
+    .stepper-aud { font-size: 10px; font-weight: 700; color: #6EE7B7; }
+    .stepper-text { font-size: 12.5px; color: var(--text); line-height: 1.4; }
+    .stepper-btns { display: flex; gap: 6px; flex-shrink: 0; }
+
+    /* SVG Zones */
+    .zone-box {
+      fill: rgba(15, 23, 42, 0.45);
+      stroke: rgba(148, 163, 184, 0.16);
+      stroke-width: 1;
+      rx: 14;
+    }
+    .zone-title {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      fill: #94A3B8;
+      pointer-events: none;
+    }
+
+    /* SVG Nodes */
+    .node-group { cursor: pointer; transition: opacity 0.22s ease, filter 0.22s ease; }
+    .node-group:hover .node-rect { filter: brightness(1.16); }
+    .node-group.dimmed { opacity: 0.18; }
+
+    .node-group.selected .node-rect {
+      stroke: #60A5FA !important;
+      stroke-width: 3 !important;
+      filter: drop-shadow(0 0 14px rgba(59, 130, 246, 0.65));
+    }
+    .node-group.step-active .node-rect {
+      stroke: #F59E0B !important;
+      stroke-width: 3.2 !important;
+      filter: drop-shadow(0 0 18px rgba(245, 158, 11, 0.7));
+    }
+    .node-group.wave-active .node-rect {
+      stroke: #34D399 !important;
+      stroke-width: 2.8 !important;
+      filter: drop-shadow(0 0 14px rgba(16, 185, 129, 0.55));
+    }
+    .node-group.open-active .node-rect {
+      stroke: #FBBF24 !important;
+      stroke-width: 3 !important;
+      filter: drop-shadow(0 0 16px rgba(245, 158, 11, 0.65));
+    }
+
+    .node-code { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; pointer-events: none; }
+    .node-title { font-size: 13.5px; font-weight: 700; fill: #F8FAFC; pointer-events: none; }
+    .node-sub { font-size: 10.6px; fill: #CBD5E1; pointer-events: none; }
+    .node-sub2 { font-size: 10px; fill: #94A3B8; pointer-events: none; }
+
+    /* SVG Edges */
+    .edge-group { cursor: pointer; transition: opacity 0.22s ease; }
+    .edge-path { fill: none; stroke: #475569; stroke-width: 1.7; transition: stroke 0.2s, stroke-width 0.2s; }
+    .edge-hit { fill: none; stroke: transparent; stroke-width: 14; }
+    .edge-label-bg { fill: #070C18; stroke: rgba(148, 163, 184, 0.26); stroke-width: 0.85; rx: 5; }
+    .edge-label { fill: #CBD5E1; font-size: 10px; font-weight: 600; text-anchor: middle; pointer-events: none; }
+
+    .edge-group:hover .edge-path { stroke: #60A5FA; stroke-width: 2.7; }
+    .edge-group:hover .edge-label { fill: #fff; }
+    .edge-group.dimmed { opacity: 0.11; }
+
+    .edge-group.highlight-in .edge-path { stroke: #22D3EE; stroke-width: 2.6; }
+    .edge-group.highlight-in .edge-label { fill: #67E8F9; }
+
+    .edge-group.highlight-out .edge-path { stroke: #34D399; stroke-width: 2.6; }
+    .edge-group.highlight-out .edge-label { fill: #6EE7B7; }
+
+    .edge-group.selected .edge-path,
+    .edge-group.step-active .edge-path {
+      stroke: #F59E0B;
+      stroke-width: 3.2;
+      stroke-dasharray: 8 5;
+      animation: dashFlow 0.7s linear infinite;
+    }
+    .edge-group.selected .edge-label,
+    .edge-group.step-active .edge-label { fill: #FDE68A; font-weight: 700; }
+
+    @keyframes dashFlow {
+      from { stroke-dashoffset: 26; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Side Inspector */
+    .inspector {
+      width: 100%;
+      height: 100%;
+      background: var(--bg-panel);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 18px 20px;
+      gap: 14px;
+    }
+
+    .insp-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .badge-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+    .b-blue { background: rgba(59, 130, 246, 0.2); color: #93C5FD; border: 1px solid rgba(59, 130, 246, 0.4); }
+    .b-cyan { background: rgba(6, 182, 212, 0.18); color: #67E8F9; border: 1px solid rgba(6, 182, 212, 0.4); }
+    .b-emerald { background: rgba(16, 185, 129, 0.18); color: #6EE7B7; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .b-amber { background: rgba(245, 158, 11, 0.2); color: #FCD34D; border: 1px solid rgba(245, 158, 11, 0.45); }
+    .b-violet { background: rgba(139, 92, 246, 0.2); color: #C4B5FD; border: 1px solid rgba(139, 92, 246, 0.4); }
+    .b-rose { background: rgba(244, 63, 94, 0.18); color: #FDA4AF; border: 1px solid rgba(244, 63, 94, 0.4); }
+    .b-slate { background: rgba(148, 163, 184, 0.14); color: #E2E8F0; border: 1px solid rgba(148, 163, 184, 0.35); }
+
+    .insp-title { font-size: 18px; font-weight: 800; line-height: 1.22; }
+    .insp-sub { font-size: 12.5px; color: var(--text-muted); line-height: 1.48; }
+
+    .insp-section { display: flex; flex-direction: column; gap: 7px; }
+    .insp-section-title { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
+
+    .insp-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 12.5px;
+      color: var(--text-soft);
+      line-height: 1.5;
+    }
+    .insp-card.lic-box {
+      border-left: 3px solid var(--emerald);
+      background: rgba(16, 185, 129, 0.08);
+    }
+    .insp-card.ti-box {
+      border-left: 3px solid var(--violet);
+      background: rgba(139, 92, 246, 0.09);
+    }
+    .insp-card.open-box {
+      border-left: 3px solid var(--amber);
+      background: rgba(245, 158, 11, 0.10);
+    }
+    .insp-card strong { color: var(--text); }
+
+    .insp-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .insp-list li { position: relative; padding-left: 14px; font-size: 12.3px; color: var(--text-soft); line-height: 1.45; }
+    .insp-list li::before { content: "•"; position: absolute; left: 1px; color: #38BDF8; font-weight: 800; }
+    .insp-list li strong { color: var(--text); }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      background: rgba(148, 163, 184, 0.15);
+      color: #E2E8F0;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .conn-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-align: left;
+      width: 100%;
+      font-family: inherit;
+    }
+    .conn-chip:hover { background: rgba(59, 130, 246, 0.14); border-color: var(--border-strong); }
+    .conn-name { font-size: 12px; font-weight: 700; color: var(--text); display: block; }
+    .conn-label { font-size: 11px; color: var(--text-muted); }
+    .conn-dir { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
+    .dir-in { background: rgba(6, 182, 212, 0.16); color: #67E8F9; }
+    .dir-out { background: rgba(16, 185, 129, 0.16); color: #6EE7B7; }
+
+    /* Footer */
+    .footer {
+      background: rgba(12, 20, 38, 0.96);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      font-size: 11px;
+      color: var(--text-muted);
+      gap: 12px;
+      overflow-x: auto;
+    }
+
+    .legend { display: flex; align-items: center; gap: 14px; white-space: nowrap; }
+    .leg-item { display: inline-flex; align-items: center; gap: 6px; }
+    .leg-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+    @media (max-width: 1100px) {
+      .workspace { grid-template-columns: 1fr; grid-template-rows: 1fr 330px; }
+      .sidebar-shell { width: 100%; }
+      .sidebar-handle { display: none; }
+      .inspector { border-left: none; border-top: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app">
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">M1</div>
+      <div>
+        <h1>Módulo M1 — Ingestão Inteligente IA (v2.3 Oficial)</h1>
+        <span>Fluxograma Interativo de Arquitetura &amp; Operação • Equipe Licitações + TI</span>
+      </div>
+    </div>
+
+    <div class="tabs-group" id="flowTabs">
+      <button class="pill-btn active" data-flow="all">Visão Completa</button>
+      <button class="pill-btn" data-flow="portais">1. Portais Limpo (🟢)</button>
+      <button class="pill-btn" data-flow="pregao">2. Pregão 1:N &amp; Exceções (🟡)</button>
+      <button class="pill-btn" data-flow="aditivos">3. Aditivos &amp; Delta (🟣)</button>
+      <button class="pill-btn" data-flow="direto">4. Upload Direto &amp; Art. 95</button>
+      <button class="pill-btn" data-flow="portarias">5. Portarias &amp; DOM-PI</button>
+    </div>
+
+    <div class="zoom-controls">
+      <a class="icon-btn demo-btn" href="./demo-m1-v2/index.html" target="_blank" rel="noopener">▶ Demo M1 v2</a>
+      <button class="icon-btn" id="btnZoomOut" title="Reduzir zoom">−</button>
+      <button class="icon-btn" id="btnResetView" title="Ajustar tela">Reset</button>
+      <button class="icon-btn" id="btnZoomIn" title="Aumentar zoom">+</button>
+    </div>
+  </header>
+
+  <!-- SUBBAR: WAVES & AUDIENCE LENS -->
+  <div class="subbar">
+    <div class="subbar-left" id="waveTabs">
+      <span class="subbar-label">Destacar Onda:</span>
+      <button class="wave-btn active" data-wave="all">Tudo (v2.3)</button>
+      <button class="wave-btn" data-wave="1A">Onda 1A · Coleta &amp; Fila</button>
+      <button class="wave-btn" data-wave="1B">Onda 1B · Motor IA</button>
+      <button class="wave-btn" data-wave="1C">Onda 1C · Tela Única</button>
+      <button class="wave-btn" data-wave="2">Onda 2 · Obras .xlsx</button>
+      <button class="wave-btn warn-btn" data-wave="open">🟡 Pontos em Aberto / Sprint 0</button>
+    </div>
+
+    <div class="subbar-right">
+      <span class="subbar-label">Lente do Painel:</span>
+      <div class="lens-toggle" id="lensToggle">
+        <button class="lens-btn active" data-lens="both">🏛️ + 💻 Ambos</button>
+        <button class="lens-btn" data-lens="lic">🏛️ Licitações</button>
+        <button class="lens-btn" data-lens="ti">💻 TI</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WORKSPACE -->
+  <main class="workspace" id="workspace">
+    <div class="canvas-wrap" id="canvasWrap">
+      <svg id="diagramSvg" viewBox="0 0 1660 950" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <marker id="arr-def" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569" />
+          </marker>
+          <marker id="arr-in" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#22D3EE" />
+          </marker>
+          <marker id="arr-out" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34D399" />
+          </marker>
+          <marker id="arr-act" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#F59E0B" />
+          </marker>
+        </defs>
+
+        <g id="viewport">
+          <!-- ZONA 1: FONTES & ENTRADAS -->
+          <rect class="zone-box" x="24" y="16" width="1612" height="122" style="fill:rgba(6,78,99,0.12); stroke:rgba(6,182,212,0.28);" />
+          <text class="zone-title" x="42" y="36" style="fill:#67E8F9;">ZONA 1 — MOMENTO 1: FONTES OFICIAIS &amp; ENTRADAS NA FILA (2 MODOS: PORTAIS OU UPLOAD DIRETO)</text>
+
+          <!-- ZONA 2: COLETA, FILA & STORAGE -->
+          <rect class="zone-box" x="24" y="156" width="1612" height="156" style="fill:rgba(30,58,138,0.12); stroke:rgba(59,130,246,0.28);" />
+          <text class="zone-title" x="42" y="176" style="fill:#93C5FD;">ZONA 2 — COLETA (DATA-HUB), FILA OPERACIONAL (SEM LOTES) &amp; ARMAZENAMENTO PURO (ONDA 1A + SANDBOX)</text>
+
+          <!-- ZONA 3: MOTOR PYTHON -->
+          <rect class="zone-box" x="24" y="330" width="1612" height="176" style="fill:rgba(76,29,149,0.13); stroke:rgba(139,92,246,0.32);" />
+          <text class="zone-title" x="42" y="350" style="fill:#C4B5FD;">ZONA 3 — NÚCLEO UNIVERSAL DE EXTRAÇÃO: SERVICO-EXTRACAO (PYTHON · DBOS TRANSACT · LITELLM · ONDA 1B)</text>
+
+          <!-- ZONA 4: CONSOLIDAÇÃO & TELA ÚNICA -->
+          <rect class="zone-box" x="24" y="524" width="1612" height="176" style="fill:rgba(120,53,15,0.11); stroke:rgba(245,158,11,0.30);" />
+          <text class="zone-title" x="42" y="544" style="fill:#FCD34D;">ZONA 4 — MOMENTO 2: TRIANGULAÇÃO 1:N, MOTOR MATEMÁTICO, INBOX DA FILA &amp; TELA ÚNICA (ONDA 1C)</text>
+
+          <!-- ZONA 5: DESTINOS CONSUMIDORES -->
+          <rect class="zone-box" x="24" y="718" width="1612" height="148" style="fill:rgba(6,78,59,0.15); stroke:rgba(16,185,129,0.34);" />
+          <text class="zone-title" x="42" y="738" style="fill:#6EE7B7;">ZONA 5 — EVENTOS DE DOMÍNIO &amp; MÓDULOS CONSUMIDORES (EXECUÇÃO PÓS-CONTRATO + CORE)</text>
+
+          <!-- BARRA INFERIOR: TRAVAS TRANSVERSAIS -->
+          <rect class="zone-box" x="24" y="882" width="1612" height="52" style="fill:rgba(15,23,42,0.75); stroke:rgba(148,163,184,0.22);" />
+          <text class="zone-title" x="42" y="912" style="fill:#CBD5E1; letter-spacing:0.06em;">
+            PREMISSAS TRANSVERSAIS v2.3:  ① ZERO LOTES (FILA ÚNICA)   •   ② PROVENIÊNCIA POR PORTAL + BBOX   •   ③ DECIMAL 18,4/18,2 (ZERO FLOAT)   •   ④ CNPJ ALFANUMÉRICO   •   ⑤ HARD BLOCK MÍNIMO
+          </text>
+
+          <g id="edgesLayer"></g>
+          <g id="nodesLayer"></g>
+        </g>
+      </svg>
+
+      <!-- Floating Stepper -->
+      <div class="flow-stepper" id="flowStepper">
+        <div class="stepper-info">
+          <div class="stepper-top">
+            <span class="stepper-badge" id="stepperBadge">PASSO 1</span>
+            <span class="stepper-aud" id="stepperAud">🏛️ Licitações + 💻 TI</span>
+          </div>
+          <span class="stepper-text" id="stepperText">Descrição do passo</span>
+        </div>
+        <div class="stepper-btns">
+          <button class="icon-btn" id="btnStepPrev">← Anterior</button>
+          <button class="icon-btn" id="btnStepNext" style="background:var(--blue); border-color:#60A5FA;">Próximo →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIDEBAR HANDLE -->
+    <button class="sidebar-handle" id="btnSidebarHandle" title="Recolher / Expandir painel (P)" aria-label="Recolher ou expandir painel lateral">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+
+    <!-- SIDE INSPECTOR -->
+    <div class="sidebar-shell">
+      <aside class="inspector" id="inspector"></aside>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="legend">
+      <span class="leg-item"><i class="leg-dot" style="background:#06B6D4;"></i> Entradas &amp; Portais</span>
+      <span class="leg-item"><i class="leg-dot" style="background:#3B82F6;"></i> Onda 1A (Coleta, Fila, S3)</span>
+      <span class="leg-item"><i class="leg-dot" style="background:#8B5CF6;"></i> Onda 1B (Motor Python IA)</span>
+      <span class="leg-item"><i class="leg-dot" style="background:#F59E0B;"></i> Onda 1C (Triangulação &amp; UX)</span>
+      <span class="leg-item"><i class="leg-dot" style="background:#10B981;"></i> Destinos (M2 / M3 / M4 / M5 / Core)</span>
+      <span class="leg-item"><i class="leg-dot" style="background:#F43F5E;"></i> Atenção / Sprint 0</span>
+    </div>
+    <div>Arraste para mover • Scroll para zoom • Clique em blocos ou setas • Tecla P recolhe painel</div>
+  </footer>
+</div>
+
+<script>
+  // =========================================================================
+  // 1. NODES — ARQUITETURA OFICIAL M1 v2.3 (M1.01–M1.08 + A02 + A03 + R01)
+  // =========================================================================
+  const NODES = [
+    // ---------- ZONA 1: FONTES & ENTRADAS ----------
+    {
+      id: 'pncp',
+      x: 44, y: 48, w: 290, h: 78,
+      code: 'CANAL A • M1.02',
+      title: 'PNCP Leitura Pública',
+      sub: 'www.pncp.gov.br · /consulta + /pncp',
+      sub2: 'Contratos, Atas, Itens, /termos, PDFs, Empenhos',
+      color: '#06B6D4', wave: '1A', open: false,
+      docRef: 'M1.02 · M1.07',
+      summary: 'Fonte nacional oficial (GET público sem JWT). Traz capas de contratos/atas, itens homologados, empenhos e quase 100% dos PDFs de termos aditivos e apostilamentos.',
+      lic: [
+        'Elimina redigitação de contratos já publicados no PNCP (inclusive contratos derivados de ARP e Empenhos Art. 95 — tipoContrato 7).',
+        'A capa do PNCP quase nunca atualiza após aditivos — por isso o sistema consulta sempre a lista de /termos e os PDFs de cada aditivo.',
+        'Atas (ARPs) não trazem o CNPJ do fornecedor na listagem: o M1 baixa o PDF da Ata e cruza com os itens da compra automaticamente.'
+      ],
+      ti: [
+        'Usar obrigatoriamente https://www.pncp.gov.br (sem www falhou TLS em 19/12).',
+        'Janelas > 365d retornam 422 → fatiar sempre em blocos de 30 dias (15d para capitais).',
+        'GET /api/consulta/v1 (capas, paginação objeto) vs. GET /api/pncp/v1 (/itens, /resultados, /arquivos, /termos, /empenhos — array direto e 204 vazio).',
+        'Atenção ao CamelCase (numeroControlePncpCompra) e ordenar /termos por dataAssinatura (nunca por sequencialTermoContrato).'
+      ],
+      sprint0: 'Validar suporte da API pública do PNCP para CNPJ alfanumérico (vigente jul/2026).'
+    },
+    {
+      id: 'tcepi',
+      x: 364, y: 48, w: 300, h: 78,
+      code: 'CANAL B • M1.03',
+      title: 'TCE-PI 100% API REST',
+      sub: 'MURALIC + MURALCON /contratos/{id}',
+      sub2: 'PDFs diretos · Web Scraping só fallback',
+      color: '#06B6D4', wave: '1A', open: true,
+      docRef: 'M1.03 · M1.07',
+      summary: 'Coleta principal 100% via APIs públicas REST do TCE-PI (sem cookies nem ViewState). Entrega chaves oficiais CW/LW, itens vencedores, fiscais, incidentes e PDFs originais.',
+      lic: [
+        'Cobre contratos municipais do Piauí que ainda não foram ao PNCP e já traz os códigos obrigatórios CW (ContratosWeb) e LW (LicitaçõesWeb) usados nas remessas da IN TCE-PI nº 02/2026.',
+        'Atenção empírica (M1.07): o TCE-PI raramente tem os PDFs dos aditivos (traz só o contrato original) e soma prorrogações anuais / dotação em valorContratadoAtualizado — o M1 blinda isso.'
+      ],
+      ti: [
+        'Swaggers 2.0 ativos: muralcon v3.0.1 e muralic v3.0.0; parâmetros case-sensitive (codibge, idug) e limit ≤ 100 (acima dá timeout).',
+        'Rota /muralcon/api/contratos/{id} (não listada no Swagger, validada ao vivo) retorna fiscais[], itens[], incidentes[] e download binário /arquivos/{idarq}.',
+        'Tratar HTTP 404 HTML como lista vazia, forçar UTF-8, limpar ponto antes do DV no CNPJ (/ugs/{idug}) e sanitizar URLs com porta :-1.',
+        'Web Scraping (detalheContrato.xhtml) fica desativado no fluxo principal, acionado só como fallback de contingência.'
+      ],
+      sprint0: 'Sprint 0: Testar carga concorrente (3–5 reqs paralelas com retry/backoff) em /muralcon/api/contratos/{id} e definir critério de fallback.'
+    },
+    {
+      id: 'upload-direto',
+      x: 694, y: 48, w: 290, h: 78,
+      code: 'MODO 2 • UPLOAD DIRETO',
+      title: 'Upload Direto de PDFs',
+      sub: 'Contratos locais, Legado & Art. 95 (NE)',
+      sub2: 'Zero digitação · Sem confronto de portais',
+      color: '#06B6D4', wave: '1A', open: false,
+      docRef: 'M1.01 · M1.04 · A02',
+      summary: 'Entrada direta quando o processo ainda não existe no PNCP nem no TCE-PI: contratos recém-assinados (aguardando M5), legados antigos e Notas de Empenho / AC / OS / Carta-Contrato (Art. 95).',
+      lic: [
+        'O servidor apenas arrasta os PDFs (contrato, TR, aditivo ou Nota de Empenho) — zero preenchimento manual de formulários.',
+        'Para Notas de Empenho sintéticas emitidas por ERPs (que não trazem lista de itens), o M1 cria automaticamente 1 item consolidado ou vincula os itens da ARP/Dispensa.'
+      ],
+      ti: [
+        'Usa exatamente o mesmo protocolo POST /v1/processos, porém com modo_entrada = "UPLOAD_DIRETO", referencia_portais = null e fonte_origem = "UPLOAD_DIRETO".',
+        'Pula automaticamente a regra VAL-16 (conferência de portais) e executa VAL-18 (duplicidade interna por tenant + SHA-256).'
+      ]
+    },
+    {
+      id: 'portaria-dom',
+      x: 1014, y: 48, w: 295, h: 78,
+      code: 'PORTARIAS & DIÁRIOS • M1.08',
+      title: 'Portarias & DOM-PI / DOP',
+      sub: 'Fase 1: Upload PDF (portaria@1)',
+      sub2: 'Evolução: Coletor diário automático DOM',
+      color: '#06B6D4', wave: '1C', open: false,
+      docRef: 'M1.08 · M1.05',
+      summary: 'Ingestão inteligente de Portarias de designação/substituição de fiscais e recortes de Diários Oficiais (DOM-PI e DOP) onde prefeituras publicam trocas de fiscais e aditivos.',
+      lic: [
+        'Na virada do ano ou saída de servidor, basta arrastar o PDF da nova Portaria ou a página do DOM-PI/DOP (mesmo com vários municípios na mesma página).',
+        'A IA lê nº da portaria, portaria revogada, novo fiscal e secretarias/contratos citados e mostra 1 card na Fila: "Aplicar em massa em 18 contratos".'
+      ],
+      ti: [
+        'Velocidade 1 (Fase 1): schema portaria@1 + filtro estrito por contexto_municipio (ignora atos de outros municípios na mesma página do DOP).',
+        'Velocidade 2 (Evolução no data-hub): 1 coletor diário varrendo DOM-PI/APPM e DOP (~222 municípios do PI) buscando palavras-chave de portarias e aditivos.'
+      ]
+    },
+    {
+      id: 'upload-xlsx',
+      x: 1338, y: 48, w: 278, h: 78,
+      code: 'CANAL D • ONDA 2 (M4)',
+      title: 'Planilha de Obras (.xlsx)',
+      sub: 'SINAPI-PI / SICRO / Caixa / OrçaFascio',
+      sub2: 'Acoplado ao Marco 1B (M4 Obras)',
+      color: '#64748B', wave: '2', open: false,
+      docRef: 'M1.01 · M1.04 §6',
+      summary: 'Entrada dedicada para planilhas orçamentárias de engenharia em Excel (.xlsx). Fica na Onda 2, entregue junto ao módulo M4 Obras Públicas.',
+      lic: [
+        'Engenheiro fiscal sobe a planilha da obra sem redigitar centenas de composições, preservando etapas (1, 1.1, 1.1.1), códigos SINAPI-PI e BDI.',
+        'Garante precisão de centavos padrão Caixa (evita glosa em boletins de medição).'
+      ],
+      ti: [
+        'Desacoplado do pipeline de PDF/IA (sem OCR, sem LLM): vai direto para a rota POST /v1/planilhas-obra na Onda 2.'
+      ]
+    },
+
+    // ---------- ZONA 2: COLETA, FILA & STORAGE ----------
+    {
+      id: 'data-hub',
+      x: 44, y: 190, w: 350, h: 106,
+      code: 'ONDA 1A • DB CENTRAL  [🟡 STAND-BY #1]',
+      title: 'Camada Única de Coleta (data-hub)',
+      sub: 'Ponte: CNPJ ↔ codIBGE ↔ idug ↔ idMun',
+      sub2: 'Coleta PNCP + TCE-PI + Cache Estadual (M1 & M6)',
+      color: '#3B82F6', wave: '1A', open: true,
+      docRef: 'M1.01 §8 · M1.02 · M1.03',
+      summary: 'Camada compartilhada no banco central que unifica a resolução de entidades do município e coleta capas + PDFs oficiais simultaneamente no PNCP e TCE-PI.',
+      lic: [
+        'O servidor nunca precisa escolher "só PNCP" ou "só TCE-PI": o sistema consulta ambos automaticamente, junta os arquivos e já alimenta também a base de preços/atas do M6.',
+        'Suporta Multi-CNPJ (Prefeitura + Fundos FMS/FUNDEB + Câmara) resolvendo automaticamente cada unidade gestora.'
+      ],
+      ti: [
+        'Mantém tcepi_entity_bridge (cnpj_orgao [0-9A-Z] ↔ cod_ibge_mun ↔ tce_id_ug[]) e índice/cache estadual para isolar instabilidades dos portais.',
+        'Controle de concorrência: 3–5 coletas simultâneas no TCE-PI com retry e backoff exponencial.',
+        'Decisão técnica pendente (único Stand-by de M1.01): rodar coletores REST em workers Python unificados (Opção B — recomendada) ou em Laravel Horizon + só scraper em Python (Opção A).'
+      ],
+      sprint0: '🟡 Stand-by #1 (Definir hoje com TI): Unificar 100% do data-hub em workers Python (recomendado) ou dividir REST em Laravel + Scraper em Python.'
+    },
+    {
+      id: 'fila-m1',
+      x: 426, y: 190, w: 345, h: 106,
+      code: 'ONDA 1A • LARAVEL HORIZON (REDIS)',
+      title: 'Fila de Importação (Sem Lotes)',
+      sub: 'import_queue_items · 1 item = 1 processo',
+      sub2: 'Deduplicação na entrada + Upload Complementar',
+      color: '#3B82F6', wave: '1A', open: false,
+      docRef: 'M1.06 · M1.01',
+      summary: 'Substitui o antigo conceito de Lotes/Wizard. Cada processo enfileirado é independente, roda em background via Laravel Horizon e nunca bloqueia a tela do operador.',
+      lic: [
+        'Se importar 50 processos de uma vez e o processo #17 tiver PDF com senha ou erro no TCE-PI, os outros 49 terminam normalmente sem travar ninguém.',
+        'Evita duplicidade já na entrada: contratos já importados ou ativos no M2 aparecem marcados como "✓ Já na fila" / "✓ Já no GovOps".',
+        'Se faltar algum arquivo nos portais, o servidor anexa o PDF faltante direto no item (Upload Complementar) sem recomeçar do zero.'
+      ],
+      ti: [
+        'Entidade lote_importacao descartada na v2.3. Cada processo vive em import_queue_items no Tenant DB.',
+        'Fan-out assíncrono no Horizon: baixa PDFs → grava no S3 → chama POST /v1/processos com Idempotency-Key.',
+        'Upload complementar posterior chama POST /v1/processos/{id}/documentos (extração incremental: processa só os PDFs novos e gera versao + 1).'
+      ]
+    },
+    {
+      id: 's3-puro',
+      x: 804, y: 190, w: 270, h: 106,
+      code: 'ONDA 1A • AWS S3 (SA-EAST-1)',
+      title: 'Amazon S3 (Storage Puro)',
+      sub: 'processos/ | sanitizados/ | paginas/',
+      sub2: 'Sem gatilho S3→SQS · Proveniência explícita',
+      color: '#3B82F6', wave: '1A', open: true,
+      docRef: 'M1.04 §2–3',
+      summary: 'Repositório imutável dos PDFs originais, PDFs sanitizados e imagens normalizadas para prova visual (bbox). Cada arquivo carrega sua fonte_origem exata.',
+      lic: [
+        'Todo documento original (do PNCP, TCE-PI ou enviado pela prefeitura) fica guardado de forma imutável para auditoria e consulta rápida na gaveta lateral.'
+      ],
+      ti: [
+        'S3 atua apenas como storage puro (sem evento S3 → SQS), eliminando disparos parciais/duplicados: só o Laravel dispara o Python depois que todos os PDFs estão salvos.',
+        'Todo arquivo registra sha256 e fonte_origem: PNCP_API | TCEPI_MURALIC_API | TCEPI_MURALCON_API | TCEPI_MURALCON_SCRAPER | UPLOAD_COMPLEMENTAR | UPLOAD_DIRETO.'
+      ],
+      sprint0: '🟡 D14/P5: Confirmar região AWS sa-east-1 e Lifecycle Rule dos PNGs 300 DPI (ex.: expirar após 30 dias da ativação no M2, mantendo PDF sanitizado).'
+    },
+    {
+      id: 'sandbox',
+      x: 1106, y: 190, w: 245, h: 106,
+      code: 'ONDA 1A • COMERCIAL',
+      title: 'Ambiente Sandbox Clonado',
+      sub: 'Substitui "Modo Demo 10 min"',
+      sub2: 'APP_ENV=sandbox · Reset rápido',
+      color: '#3B82F6', wave: '1A', open: false,
+      docRef: 'M1.06 §5 · M1.01',
+      summary: 'Ambiente clonado dedicado a demonstrações comerciais para prefeitos e equipes de licitação, sem depender de estabilidade ao vivo do PNCP/TCE-PI.',
+      lic: [
+        'Permite testar importação, exceções e portarias livremente com a prefeitura sem nenhum risco de enviar dados reais para PNCP, WhatsApp ou e-mail.'
+      ],
+      ti: [
+        '3 salvaguardas obrigatórias: (1) kill-switch de saídas (APP_ENV=sandbox); (2) sanitização LGPD + snapshot de reset imediato; (3) processos pré-extraídos + cache SHA-256 para controlar custo de IA.'
+      ]
+    },
+    {
+      id: 'parser-xlsx',
+      x: 1382, y: 190, w: 234, h: 106,
+      code: 'ONDA 2 • PYTHON DETERMINÍSTICO',
+      title: 'Parser .xlsx de Obras',
+      sub: 'POST /v1/planilhas-obra',
+      sub2: 'openpyxl + Decimal (1–3s, sem IA)',
+      color: '#64748B', wave: '2', open: false,
+      docRef: 'M1.04 §6',
+      summary: 'Módulo determinístico dentro do mesmo repositório Python (extracao/planilhas/), sem OCR/LLM, para validar planilhas de obras em 1–3 segundos.',
+      lic: [
+        'Detecta abas, cabeçalho, hierarquia WBS, BDI padrão/diferenciado e confere se os totais fecham no padrão da Caixa.'
+      ],
+      ti: [
+        'Suporta políticas TRUNC_CAIXA (TRUNC 2 casas no unitário c/ BDI e total da linha) e ROUND_HALF_UP. Validado contra 5 planilhas reais de convênios na Onda 2.'
+      ]
+    },
+
+    // ---------- ZONA 3: MOTOR PYTHON (SERVICO-EXTRACAO) ----------
+    {
+      id: 'py-api',
+      x: 44, y: 368, w: 280, h: 120,
+      code: 'ONDA 1B • FASTAPI + DBOS',
+      title: 'API & Orquestração Durável',
+      sub: 'POST /v1/processos (1..N PDFs)',
+      sub2: 'DBOS 3 níveis · Postgres Dedicado (RLS)',
+      color: '#8B5CF6', wave: '1B', open: true,
+      docRef: 'M1.04 §2–4',
+      summary: 'Porta única do serviço Python (servico-extracao). Orquestra 1..N PDFs de forma durável em 3 níveis (Processo → Documento → Página) com banco totalmente isolado do Laravel.',
+      lic: [
+        'Mesmo que um processo tenha vários PDFs grandes (Edital 52 págs + Homologação + 3 Contratos) e o servidor reinicie no meio, o sistema retoma exatamente da página onde parou sem perder nada.'
+      ],
+      ti: [
+        'Python 3.12 + FastAPI + Pydantic v2 + DBOS Transact + PostgreSQL 16 dedicado (schemas extracao + dbos, RLS por cliente_id, UUIDv7). Erros em RFC 9457.',
+        'Workflows isolados atrás da interface Orquestrador. Suporta reprocessar páginas/docs específicos (POST /reprocessar → versao + 1) sem perder histórico.'
+      ],
+      sprint0: 'Sprint 0 (Abertura Onda 1B): PoC do DBOS Transact com 200 páginas testando queda de worker, retomada sem re-OCR, pausa humana (E6) e reprocessamento parcial.'
+    },
+    {
+      id: 'py-triagem',
+      x: 356, y: 368, w: 295, h: 120,
+      code: 'ONDA 1B • ETAPAS E1 A E5',
+      title: 'Segurança, Triagem & Escada OCR',
+      sub: 'ClamAV + pikepdf + doc-router + pypdfium2',
+      sub2: 'OCR seletivo: GLM → DeepSeek → Mistral',
+      color: '#8B5CF6', wave: '1B', open: true,
+      docRef: 'M1.04 §4 · M1.05',
+      summary: 'Valida segurança do PDF, limpa anexos/JS e decide página a página se o texto nativo já basta ou se precisa escalar na escada de OCR (economizando custo onde há texto digital).',
+      lic: [
+        'PDFs digitais limpos são lidos instantaneamente sem custo de OCR; páginas escaneadas tortas ou com marca d’água forte sobem automaticamente para OCR mais potente.',
+        'Se 1 arquivo tiver senha (ARQ-05), o processo devolve status parcial permitindo trocar só aquele PDF.'
+      ],
+      ti: [
+        'E1: ARQ-01..08 + ClamAV (quarentena) + pikepdf (sem PyMuPDF AGPL).',
+        'E1b: doc-router (Rust local) roteia página a página para pypdfium2 (nativo c/ bbox) ou E2 (raster 300 DPI + deskew) + E3/E4/E5 (score OCR-01..08 sem LLM).'
+      ],
+      sprint0: 'Sprint 0: Hardening de tabelas reais (M1.05) — texto vertical 90°, header vazio, tabelas multi-página sem header repetido e descarte de páginas só com timbrado/marca d’água.'
+    },
+    {
+      id: 'py-extracao',
+      x: 682, y: 368, w: 325, h: 120,
+      code: 'ONDA 1B • ETAPAS E6 A E9',
+      title: 'Segmentação, Schemas & VAL-01..19',
+      sub: 'Descarta minuta_contrato · Grounding bbox',
+      sub2: 'contrato, homologação, TR, aditivo, empenho, portaria',
+      color: '#8B5CF6', wave: '1B', open: false,
+      docRef: 'M1.04 §4–5 · M1.05',
+      summary: 'Separa PDFs misturados (ex.: Edital com 5 documentos dentro), extrai campos estruturados com temperatura 0 e valida matemática, extenso, portais e provas visuais.',
+      lic: [
+        'Descarta automaticamente a "Minuta de Contrato em branco" que vem no final do Edital e separa preços estimados (TR) de preços contratados.',
+        'Extrai o que as APIs não têm: cláusula de reajuste/índice, garantia, preposto, convênio federal + múltiplas fontes, contatos da Homologação e texto real de aditivos/portarias.'
+      ],
+      ti: [
+        'E6: segmentação + pausa DBOS.recv (72h) só se confiança < 0,80. Prioriza Edital Retificado marcando anterior como superseded.',
+        'E7: schemas Pydantic v2 (contrato@1, termo_referencia@1, termo_homologacao@1, aditivo@1, apostilamento@1, empenho@1, portaria@1, arp@1, extrato_diario_oficial@1).',
+        'E8–E9: VAL-01..19 (VAL-08 extenso, VAL-12/13 grounding por bloco_id, VAL-16 confronto PNCP/TCE só no Modo Portais, VAL-17 CNPJs autorizados) + consenso < 0,85.'
+      ]
+    },
+    {
+      id: 'litellm',
+      x: 1038, y: 368, w: 270, h: 120,
+      code: 'ONDA 1B • GATEWAY  [🟡 D14/P5]',
+      title: 'LiteLLM + Painel de Modelos',
+      sub: 'config_roteamento versionada + rollback',
+      sub2: 'Z.ai GLM-OCR / vLLM · Custo oficial R$',
+      color: '#8B5CF6', wave: '1B', open: true,
+      docRef: 'M1.04 §7 & §9',
+      summary: 'Gateway unificado de modelos IA com controle de privacidade, rastreamento exato de custo em R$ por cliente e configuração dinâmica sem deploy.',
+      lic: [
+        'Permite restrições por município (LGPD: ex. rodar só modelos hospedados no Brasil) e garante previsibilidade de custo por contrato importado.'
+      ],
+      ti: [
+        'LiteLLM (ghcr.io/berriai/litellm ≥ 1.83 / 1.106.4) + CustomLLM zai_glm_ocr.py; chaves só no cofre; turn_off_message_logging=true.',
+        'Painel Admin (/v1/config/...) define modelos por etapa, ordem da escada de qualidade e fallbacks técnicos separados. Cada processo fixa sua versao_config.'
+      ],
+      sprint0: '🟡 D14/P5 + Sprint 0: Calibrar teto_documento_brl por faixa IBGE, janela Z.ai → GPU vLLM, validar zai_glm_ocr.py ao vivo e alinhar se UI do Painel entra na 1B ou 1C.'
+    },
+    {
+      id: 'sqs-volta',
+      x: 1338, y: 368, w: 278, h: 120,
+      code: 'ONDA 1B • MENSAGERIA DE VOLTA',
+      title: 'Outbox → SQS FIFO & Feedback',
+      sub: 'extracao-eventos (pronto | parcial | erro)',
+      sub2: 'GET /resultado · POST /feedback (Golden Set)',
+      color: '#8B5CF6', wave: '1B', open: false,
+      docRef: 'M1.04 §3.3',
+      summary: 'Entrega confiável e ordenada do resultado da extração de volta ao Laravel via padrão Outbox → Amazon SQS FIFO, além do loop de melhoria contínua (Golden Set).',
+      lic: [
+        'Quando o gestor corrige algum campo na Tela Única e ativa o contrato, essa correção melhora a precisão futura da IA (sem expor dados entre prefeituras).'
+      ],
+      ti: [
+        'MessageGroupId = processo_id, MessageDeduplicationId = evento_id (+ DLQ). Laravel ignora eventos com versão antiga.',
+        'Laravel busca o JSON completo em GET /v1/processos/{id}/resultado e grava o snapshot PDF_EXTRATOR no Staging 1:N.'
+      ]
+    },
+
+    // ---------- ZONA 4: CONSOLIDAÇÃO & TELA ÚNICA ----------
+    {
+      id: 'triangulacao',
+      x: 44, y: 562, w: 355, h: 120,
+      code: 'ONDA 1C • STAGING 1:N',
+      title: 'Deduplicação 1:N & Triangulação',
+      sub: 'staged_procurements → staged_instruments',
+      sub2: 'PNCP × TCE-PI × PDF + TR × Homologação × Contrato',
+      color: '#F59E0B', wave: '1C', open: false,
+      docRef: 'M1.01 §4 · M1.05 · M1.07',
+      summary: 'Preserva snapshots imutáveis de cada fonte (nunca sobrescreve), agrupa certame pai e instrumentos filhos e classifica divergências de portal vs. conformidade interna.',
+      lic: [
+        'Pega erros reais de campo antes de entrar em execução: nº contrato/PA invertido no TCE-PI, marca diferente entre Homologação e Contrato, material divergente do TR e signatário errado na assinatura.',
+        'Em contratos já ativos no M2 que ganham novo aditivo nos portais, cria um Delta de 1 clique em vez de duplicar o contrato.'
+      ],
+      ti: [
+        '4 camadas de matching: (1) exato PNCP/CW; (2) determinístico + detecção de inversão Contrato ↔ PA; (3) probabilístico (±5%, nunca auto-agrupa); (4) match com contrato ativo no M2 (Delta).',
+        'Separa staged_field_conflicts em PORTAL (com flag create_m5_rectification_alert) vs. CONFORMIDADE INTERNA.'
+      ]
+    },
+    {
+      id: 'motor-math',
+      x: 432, y: 562, w: 325, h: 120,
+      code: 'ONDA 1C • RIGOR CONTÁBIL',
+      title: 'Motor Matemático & Regras v2.3',
+      sub: 'DECIMAL(18,4 / 18,2) · Posição Vigente Atual',
+      sub2: 'Art. 125 (25%/50% sem comp.) · Hard Block Mínimo',
+      color: '#F59E0B', wave: '1C', open: false,
+      docRef: 'M1.01 §5 · M1.07 · A03',
+      summary: 'Valida centavo a centavo contra o Valor Vigente Atual, separa acréscimos/supressões (TCU), ignora prorrogação anual Art. 107 no teto de 25% e aplica Hard Block enxuto.',
+      lic: [
+        'Contratos antigos com 3 ou 5 aditivos entram já na Posição Vigente Atual (sem obrigar reconstrução manual aditivo por aditivo). Apostilamentos de dotação/endereço entram recolhidos com zero cliques.',
+        'Hard Block trava só o essencial (conta não fecha, divergência crítica aberta, CNPJ/data inválidos ou segregação Art. 7º) — nunca trava por falta de Portaria PDF ou PDF de aditivo antigo.'
+      ],
+      ti: [
+        'Armazenamento DECIMAL(18,4) p/ qtd/unitário e DECIMAL(18,2) p/ totais; strings decimais no JSON; BCMath (Laravel) e Decimal (Python).',
+        'Tolerância padrão R$ 0,00; resíduo auditável aceito até max(R$ 0,05; R$ 0,01 × itens) limitado a 0,05% do global.'
+      ]
+    },
+    {
+      id: 'inbox-fila',
+      x: 790, y: 562, w: 385, h: 120,
+      code: 'ONDA 1C • NEXT.JS + REVERB/ECHO',
+      title: 'Inbox da Fila (Ações em 1 Clique)',
+      sub: '🟢 Ativar Limpos em Massa  |  🟣 Aplicar Delta 1-Clique',
+      sub2: '🔵 Processando · 🟡 Exceções · 🟠 Falta Doc · 🔴 Erro',
+      color: '#F59E0B', wave: '1C', open: false,
+      docRef: 'M1.06 §2',
+      summary: 'Painel operacional em tempo real onde 80–90% dos contratos limpos e novos aditivos são resolvidos sem sequer abrir uma tela de edição.',
+      lic: [
+        'Contratos 🟢 100% convergentes podem ser ativados em bloco ("Ativar 18 limpos em 1 clique").',
+        'Novos termos de contratos já no M2 (🟣) e novas portarias lidas do DOM-PI entram como cards de 1 clique direto na Fila.'
+      ],
+      ti: [
+        'Progresso em tempo real via WebSocket (Laravel Reverb + Echo) consumindo eventos da fila SQS FIFO.',
+        'Upload complementar inline nos itens 🟠 Falta Documento aciona extração incremental sem reprocessar PDFs já válidos.'
+      ]
+    },
+    {
+      id: 'tela-unica',
+      x: 1208, y: 562, w: 408, h: 120,
+      code: 'ONDA 1C • REVISÃO POR EXCEÇÃO',
+      title: 'Tela Única de Revisão (Só 🟡)',
+      sub: 'Exceções c/ bbox + Memória do Município + Saldo Legado',
+      sub2: 'Pílulas 1:N (086|087|088) · "✓ Ativar e abrir próximo →"',
+      color: '#F59E0B', wave: '1C', open: true,
+      docRef: 'M1.06 §3 · M1.08',
+      summary: 'Aberta apenas para itens com exceções reais. Concentra tudo em 1 tela: divergências com prova visual no PDF, itens, Saldo Legado sob demanda, Portaria temporal e gaveta de auditoria.',
+      lic: [
+        'Padrões repetitivos da minuta da prefeitura (ex.: conflito 5.1×5.10, data-base IGP-M omissa) vêm pré-resolvidos pela Memória Operacional — sem repetir 50 cliques iguais.',
+        'Saldo Legado fica oculto em contratos novos e aparece em 1 clique p/ contratos já em andamento. Em Pregões 1:N, alterna contratos na barra superior.'
+      ],
+      ti: [
+        'Gaveta lateral sob demanda: Capas PNCP × TCE-PI, Arquivos Extraídos (com fonte_origem e imagem pré-assinada do S3) e botão ↻ Reprocessar IA.',
+        'Ao ativar, envia correções via POST /v1/processos/{id}/feedback e dispara o evento de domínio para M2/Core.'
+      ],
+      sprint0: 'Sprint 0: Validar protótipo demo-m1-v2 em campo com 2 gestores reais (Tela Única, corte de Saldo Legado e Substituição em Massa de Portarias) + completar Golden Set (20–50 docs PI).'
+    },
+
+    // ---------- ZONA 5: DESTINOS CONSUMIDORES ----------
+    {
+      id: 'm2',
+      x: 44, y: 756, w: 455, h: 94,
+      code: 'DESTINO PRINCIPAL • M2 CORE',
+      title: 'M2 — Execução, Saldo & Conferência',
+      sub: 'contrato.ingerido · empenho.extraido · termo_delta.aplicado',
+      sub2: 'Contratos, ARPs, Art. 95, Serviços Híbridos (R01) e Saldo',
+      color: '#10B981', wave: '1C', open: true,
+      docRef: 'Macro · A02 · A03 · R01',
+      summary: 'Recebe os instrumentos saneados prontos para gestão de saldo por secretaria, OF/OS, recebimento Art. 140, conferência de NF-e e Caixa Documental da Contabilidade.',
+      lic: [
+        'Contrato já nasce no M2 com valor vigente atual, itens, cotas, saldo legado (se houver), prazos de recebimento do TR e histórico de termos.',
+        'Art. 95 (NE/AC/OS/Carta-Contrato) roda no mesmo motor sem burocracia de OF redundante.'
+      ],
+      ti: [
+        'Consome eventos contrato.ingerido, empenho.extraido e termo_delta.aplicado.',
+        'Suporta contract_regime (FORNECIMENTO | SERVICO_CONTINUO | SERVICO_DEMANDA | HIBRIDO_PECAS_MO | OBRA) e grupos de saldo separados (Peças × Mão de Obra).'
+      ],
+      sprint0: 'Sprint 0 (Alinhar com Licitações — R01): Fechar itens 9–10 do R01 (entregas por marcos e contratos estimativos) e tabela da Seção 4 (checklist trabalhista e glosa vs. devolução).'
+    },
+    {
+      id: 'm4',
+      x: 530, y: 756, w: 335, h: 94,
+      code: 'DESTINO OBRAS • ONDA 2',
+      title: 'M4 — Obras Públicas',
+      sub: 'Evento: planilha_obra.importada',
+      sub2: 'WBS, BDI, SINAPI-PI, Curva S & Medições',
+      color: '#0F766E', wave: '2', open: false,
+      docRef: 'Macro · M1.01 · M1.04 §6',
+      summary: 'Recebe a planilha orçamentária validada pela Onda 2 (.xlsx) pronta para RDO Mobile Offline, Boletim de Medição, Curva S e trava anti-jogo de planilha.',
+      lic: [
+        'Obra entra pronta para fiscalização de campo e prestação de contas Caixa/Transferegov sem redigitar planilha.'
+      ],
+      ti: [
+        'Evento planilha_obra.importada entregue junto ao Marco 1B (Plano Profissional).'
+      ]
+    },
+    {
+      id: 'core-02',
+      x: 896, y: 756, w: 345, h: 94,
+      code: 'TRANSVERSAL • CORE 02 + M1.08',
+      title: 'Portarias Temporais & Massa',
+      sub: 'Linha do tempo por período (TCE-PI)',
+      sub2: 'Escopo Secretaria · Troca em massa 1-clique',
+      color: '#10B981', wave: '1C', open: false,
+      docRef: 'M1.08 · Core 02',
+      summary: 'Gerencia designações com data_inicio/data_fim/revogada_em, herança automática por Secretaria no M1, substituição em massa na virada do ano e regra anti-paralisação no M2.',
+      lic: [
+        'Resolve a virada de 31/12 em 1 clique sobre a Portaria (em vez de editar 50 contratos na mão), preservando quem era o fiscal em cada data para auditorias do TCE-PI.',
+        'Portaria vencida dispara alerta + log WORM sem paralisar pagamentos urgentes (merenda/medicamentos).'
+      ],
+      ti: [
+        'Escopos SECRETARIA | MULTI_CONTRATO | INDIVIDUAL; origem CONTRATO | TCE_PI | DIARIO_OFICIAL | MANUAL; alertas Core 04 (30/15/7d) e extrato pronto no M5.'
+      ]
+    },
+    {
+      id: 'm5-m3',
+      x: 1272, y: 756, w: 344, h: 94,
+      code: 'INTEGRAÇÕES • M3 · M5 · CORE 05',
+      title: 'M3 (Fornecedor), M5 & WORM',
+      sub: 'Contatos M3 · Alertas Retificação M5',
+      sub2: 'Trilha Forense WORM · LGPD',
+      color: '#10B981', wave: '1C', open: false,
+      docRef: 'M1.01 · M1.05 · M1.06',
+      summary: 'Aproveita dados enriquecidos pelo M1 para disparar convite do Portal do Fornecedor (M3), gerar pendência de retificação no PNCP/TCE-PI (M5) e auditar tudo no Core 05 (WORM).',
+      lic: [
+        'E-mail e telefone extraídos do Termo de Homologação alimentam o convite do fornecedor no M3; erros encontrados no PNCP/TCE-PI viram alerta de correção no M5.'
+      ],
+      ti: [
+        'Flag create_m5_rectification_alert aciona fila de retificação no M5; toda decisão humana na Tela Única e troca de portaria grava log imutável WORM (Core 05).'
+      ]
+    }
+  ];
+
+  // =========================================================================
+  // 2. EDGES — CONEXÕES & EVENTOS CLICÁVEIS
+  // =========================================================================
+  const EDGES = [
+    {
+      id: 'e-pncp-hub', from: 'pncp', to: 'data-hub', label: 'Capas + /termos + PDFs',
+      path: 'M 189 126 L 189 190', lx: 189, ly: 158, lw: 138,
+      title: 'PNCP Leitura → data-hub',
+      lic: 'Busca automaticamente contratos, atas, itens homologados, aditivos e PDFs oficiais sem precisar digitar nada.',
+      ti: 'GET /api/consulta/v1 (blocos 30d) + GET /api/pncp/v1 (/itens, /resultados, /termos, /arquivos, /empenhos). Todos os PDFs marcados com fonte_origem = PNCP_API.'
+    },
+    {
+      id: 'e-tce-hub', from: 'tcepi', to: 'data-hub', label: 'MURALIC + MURALCON',
+      path: 'M 514 126 L 514 150 L 310 150 L 310 190', lx: 412, ly: 150, lw: 134,
+      title: 'TCE-PI 100% API REST → data-hub',
+      lic: 'Complementa contratos do Piauí com chaves CW/LW, fiscais, incidentes e PDFs oficiais (edital, homologação e contrato).',
+      ti: 'GET /muralcon/api/contratos?codibge=...&expand=true + /contratos/{id} + /muralic/api/licitacoes/{id} + downloads binários /arquivos/{idarq}. Scraper só fallback.'
+    },
+    {
+      id: 'e-hub-fila', from: 'data-hub', to: 'fila-m1', label: '1..N Processos',
+      path: 'M 394 243 L 426 243', lx: 410, ly: 224, lw: 92,
+      title: 'data-hub → Fila de Importação',
+      lic: 'Servidor seleciona 1 ou dezenas de processos descobertos nos portais e adiciona à Fila em 1 clique.',
+      ti: 'Cria import_queue_items independentes (sem lote), deduplicando por numeroControlePNCP, tce_codigo_cw, tce_codigo_lw e SHA-256.'
+    },
+    {
+      id: 'e-up-fila', from: 'upload-direto', to: 'fila-m1', label: 'UPLOAD_DIRETO',
+      path: 'M 839 126 L 839 150 L 650 150 L 650 190', lx: 745, ly: 150, lw: 106,
+      title: 'Upload Direto de PDFs → Fila',
+      lic: 'Anexa PDFs de contratos locais, legados ou empenhos Art. 95 direto na Fila sem preencher formulários.',
+      ti: 'modo_entrada = UPLOAD_DIRETO, referencia_portais = null (pula VAL-16, valida duplicidade interna VAL-18).'
+    },
+    {
+      id: 'e-dom-fila', from: 'portaria-dom', to: 'fila-m1', label: 'Recorte DOM / Portaria',
+      path: 'M 1161 126 L 1161 142 L 725 142 L 725 190', lx: 990, ly: 142, lw: 134,
+      title: 'Portaria / DOM-PI → Fila',
+      lic: 'Arrasta o PDF da Portaria ou página do Diário Oficial para gerar sugestão de substituição em massa em 1 clique.',
+      ti: 'Envia PDF com tipo_esperado = portaria (schema portaria@1 + filtro por contexto_municipio).'
+    },
+    {
+      id: 'e-xls-parser', from: 'upload-xlsx', to: 'parser-xlsx', label: 'Arquivo .xlsx',
+      path: 'M 1499 126 L 1499 190', lx: 1499, ly: 158, lw: 84,
+      title: 'Planilha de Obras → Parser .xlsx (Onda 2)',
+      lic: 'Sobe a planilha orçamentária da obra em Excel preservando etapas e BDI.',
+      ti: 'POST /v1/planilhas-obra com openpyxl + Decimal (TRUNC_CAIXA / ROUND_HALF_UP), sem passar por OCR/LLM.'
+    },
+    {
+      id: 'e-fila-s3', from: 'fila-m1', to: 's3-puro', label: 'Salva PDFs + fonte',
+      path: 'M 771 243 L 804 243', lx: 787, ly: 224, lw: 112,
+      title: 'Fila (Horizon) → Amazon S3',
+      lic: 'Guarda todos os PDFs originais de forma segura antes de iniciar a leitura pela IA.',
+      ti: 'Grava processos/{cliente_id}/{processo_id}/{documento_id}.pdf com sha256 e fonte_origem explícita (sem trigger S3→SQS).'
+    },
+    {
+      id: 'e-fila-py', from: 'fila-m1', to: 'py-api', label: 'POST /v1/processos',
+      path: 'M 540 296 L 540 318 L 184 318 L 184 368', lx: 362, ly: 318, lw: 122,
+      title: 'Laravel Horizon → Motor Python (Ida REST)',
+      lic: 'Dispara a leitura profunda por IA em segundo plano para todos os PDFs daquele processo.',
+      ti: 'POST /v1/processos com Idempotency-Key, arquivos[1..N com fonte_origem], contexto_municipio e referencia_portais (pncp + tcepi ou null). Responde 202 Accepted.'
+    },
+    {
+      id: 'e-s3-triagem', from: 's3-puro', to: 'py-triagem', label: 'Lê PDFs / Salva PNGs',
+      path: 'M 939 296 L 939 318 L 503 318 L 503 368', lx: 730, ly: 318, lw: 126,
+      title: 'Amazon S3 ↔ Pipeline E1–E5',
+      lic: 'Lê os PDFs com segurança (antivírus) e gera recortes de imagem para mostrar a prova visual na Tela Única.',
+      ti: 'Worker lê processos/, grava versão limpa em sanitizados/ e páginas rasterizadas em paginas/ (para URL pré-assinada do bbox).'
+    },
+    {
+      id: 'e-pyapi-triagem', from: 'py-api', to: 'py-triagem', label: 'Workflow 3 níveis',
+      path: 'M 324 428 L 356 428', lx: 340, ly: 408, lw: 102,
+      title: 'DBOS Transact → Etapas E1–E5',
+      lic: 'Divide o trabalho por documento e página com retomada automática se houver qualquer queda.',
+      ti: 'processar_processo → processar_documento → processar_pagina em filas DBOS (paginas, ocr_glm, ocr_deepseek, ocr_mistral).'
+    },
+    {
+      id: 'e-triagem-ext', from: 'py-triagem', to: 'py-extracao', label: 'Texto + Blocos bbox',
+      path: 'M 651 428 L 682 428', lx: 666, ly: 408, lw: 112,
+      title: 'E1–E5 → Segmentação & Extração (E6–E9)',
+      lic: 'Entrega o texto limpo de cada página com a posição exata de cada bloco para a IA estruturar o contrato.',
+      ti: 'Blocos em JSONB (versao_ocr) + tsvector pt-BR (pagina_texto) alimentam segmentação E6 e extração E7 (Pydantic).'
+    },
+    {
+      id: 'e-ext-llm', from: 'py-extracao', to: 'litellm', label: 'OCR / LLM + Config',
+      path: 'M 1007 428 L 1038 428', lx: 1022, ly: 408, lw: 112,
+      title: 'Pipeline ↔ Gateway LiteLLM',
+      lic: 'Usa os modelos configurados para o município com controle de privacidade e custo.',
+      ti: 'Envia x-litellm-customer-id, respeita config_roteamento fixada no início do processo e grava custo oficial em evento.'
+    },
+    {
+      id: 'e-ext-sqs', from: 'py-extracao', to: 'sqs-volta', label: 'E11 · Consolidação',
+      path: 'M 844 488 L 844 500 L 1477 500 L 1477 488', lx: 1160, ly: 500, lw: 118,
+      title: 'Decisão E9/E11 → Outbox & SQS FIFO',
+      lic: 'Finaliza a leitura do processo e avisa o painel da prefeitura em tempo real.',
+      ti: 'Grava outbox transacional e publica extracao.processo.{pronto|parcial|confirmacao_necessaria|erro} no SQS FIFO.'
+    },
+    {
+      id: 'e-sqs-tri', from: 'sqs-volta', to: 'triangulacao', label: 'SQS FIFO + GET /resultado',
+      path: 'M 1515 488 L 1515 516 L 221 516 L 221 562', lx: 660, ly: 516, lw: 158,
+      title: 'SQS FIFO (Volta) → Staging 1:N & Triangulação',
+      lic: 'Traz os dados lidos dos PDFs para cruzar com PNCP e TCE-PI e apontar qualquer divergência.',
+      ti: 'Laravel consome extracao-eventos, baixa GET /v1/processos/{id}/resultado, grava snapshot PDF_EXTRATOR e roda Diff 3 vias.'
+    },
+    {
+      id: 'e-hub-tri', from: 'data-hub', to: 'triangulacao', label: 'Capas PNCP + TCE',
+      path: 'M 44 243 L 14 243 L 14 622 L 44 622', lx: 84, ly: 516, lw: 108,
+      title: 'data-hub → Triangulação (Snapshots de Portais)',
+      lic: 'Fornece os dados oficiais do PNCP e do TCE-PI para conferir contra o PDF assinado.',
+      ti: 'Grava snapshots imutáveis PNCP e TCE_PI em staged_source_records sem sobrescrever uns aos outros.'
+    },
+    {
+      id: 'e-tri-math', from: 'triangulacao', to: 'motor-math', label: 'Posição Atual + Diff',
+      path: 'M 399 622 L 432 622', lx: 415, ly: 602, lw: 114,
+      title: 'Triangulação → Motor Matemático',
+      lic: 'Confere se a soma dos itens bate ao centavo com o Valor Vigente Atual e calcula percentuais de aditivo (Art. 125).',
+      ti: 'Valida DECIMAL(18,4 / 18,2), separa acréscimo/supressão (25%/50% sem compensação), aplica Hard Block mínimo.'
+    },
+    {
+      id: 'e-math-inbox', from: 'motor-math', to: 'inbox-fila', label: 'Classifica 🟢 / 🟣 / 🟡',
+      path: 'M 757 622 L 790 622', lx: 773, ly: 602, lw: 122,
+      title: 'Motor Matemático → Inbox da Fila',
+      lic: 'Separa o que está 100% pronto (ativa em massa!) do que tem novo termo (1 clique) ou exceção real.',
+      ti: 'Atualiza status do import_queue_items e notifica Next.js em tempo real via Laravel Reverb/Echo.'
+    },
+    {
+      id: 'e-inbox-tela', from: 'inbox-fila', to: 'tela-unica', label: 'Só Exceções 🟡',
+      path: 'M 1175 622 L 1208 622', lx: 1191, ly: 602, lw: 96,
+      title: 'Inbox da Fila → Tela Única de Revisão',
+      lic: 'O servidor só abre a Tela Única nos contratos que realmente precisam de decisão humana (dinheiro, identidade ou risco).',
+      ti: 'Carrega staged_field_conflicts pendentes, Memória Operacional do Município e URL pré-assinada do bbox.'
+    },
+    {
+      id: 'e-inbox-m2', from: 'inbox-fila', to: 'm2', label: '🟢 Massa / 🟣 Delta → M2',
+      path: 'M 910 682 L 910 708 L 270 708 L 270 756', lx: 520, ly: 708, lw: 152,
+      title: 'Inbox da Fila → M2 (Ativação em Massa / Delta 1-Clique)',
+      lic: 'Ativa dezenas de contratos limpos de uma vez ou aplica um novo aditivo/apostilamento em 1 clique direto no M2.',
+      ti: 'Emite contrato.ingerido, empenho.extraido ou termo_delta.aplicado após confirmação humana explícita.'
+    },
+    {
+      id: 'e-tela-m2', from: 'tela-unica', to: 'm2', label: 'contrato.ingerido',
+      path: 'M 1310 682 L 1310 714 L 410 714 L 410 756', lx: 720, ly: 714, lw: 112,
+      title: 'Tela Única → M2 (Ativar e abrir próximo →)',
+      lic: 'Confirma as exceções resolvidas, ativa o contrato no M2 e já carrega o próximo item pendente sem tela morta.',
+      ti: 'Emite contrato.ingerido + envia POST /v1/processos/{id}/feedback com as correções humanas para o Golden Set.'
+    },
+    {
+      id: 'e-xls-m4', from: 'parser-xlsx', to: 'm4', label: 'planilha_obra.importada (Onda 2)',
+      path: 'M 1616 243 L 1644 243 L 1644 872 L 697 872 L 697 850', lx: 1160, ly: 872, lw: 196,
+      title: 'Parser .xlsx → M4 Obras Públicas (Onda 2)',
+      lic: 'Entrega a planilha validada no centavo direto para o módulo de medições e Curva S de Obras.',
+      ti: 'Emite planilha_obra.importada (acoplado ao Marco 1B / M4).'
+    },
+    {
+      id: 'e-tela-core02', from: 'tela-unica', to: 'core-02', label: 'Portaria Temporal / Massa',
+      path: 'M 1412 682 L 1412 732 L 1068 732 L 1068 756', lx: 1210, ly: 732, lw: 154,
+      title: 'Tela Única / Fila → Core 02 (Portarias Temporais)',
+      lic: 'Herda portaria vigente da secretaria ou aplica em massa nova portaria lida do DOM-PI sem apagar o histórico antigo.',
+      ti: 'Grava designação temporal (data_inicio/data_fim/origem) + log WORM e alertas de vencimento (30/15/7d).'
+    },
+    {
+      id: 'e-tela-m5m3', from: 'tela-unica', to: 'm5-m3', label: 'Contatos M3 · Alerta M5 · WORM',
+      path: 'M 1490 682 L 1490 756', lx: 1554, ly: 716, lw: 168,
+      title: 'Tela Única → M3, M5 & Core 05 (WORM)',
+      lic: 'Leva e-mail/telefone do fornecedor para o Portal M3, gera alerta de retificação p/ PNCP/TCE-PI no M5 e registra auditoria.',
+      ti: 'Aciona convite M3, flag create_m5_rectification_alert no M5 e trilha forense imutável no Core 05.'
+    }
+  ];
+
+  // =========================================================================
+  // 3. JORNADAS INTERATIVAS PASSO A PASSO (5 CENÁRIOS REAIS v2.3)
+  // =========================================================================
+  const FLOWS = {
+    portais: {
+      name: '1. Portais — Caminho Feliz (🟢 Ativação em Massa)',
+      steps: [
+        {
+          aud: '🏛️ Licitações + 💻 TI',
+          nodes: ['pncp', 'tcepi', 'data-hub'],
+          edges: ['e-pncp-hub', 'e-tce-hub'],
+          text: 'O data-hub consulta simultaneamente PNCP (www.pncp.gov.br) e TCE-PI (100% API REST: MURALIC + MURALCON), resolvendo CNPJ ↔ IBGE ↔ idug no DB Central.'
+        },
+        {
+          aud: '🏛️ Licitações · Momento 1',
+          nodes: ['data-hub', 'fila-m1', 's3-puro'],
+          edges: ['e-hub-fila', 'e-fila-s3'],
+          text: 'O servidor marca 1..N processos novos e clica em "Adicionar à Fila". O Horizon deduplica, salva todos os PDFs oficiais no S3 com fonte_origem e libera o operador.'
+        },
+        {
+          aud: '💻 TI · Motor Python IA (Background)',
+          nodes: ['fila-m1', 'py-api', 'py-triagem', 'py-extracao', 'litellm'],
+          edges: ['e-fila-py', 'e-s3-triagem', 'e-pyapi-triagem', 'e-triagem-ext', 'e-ext-llm'],
+          text: 'Laravel dispara POST /v1/processos. DBOS processa PDFs em 3 níveis: ClamAV → doc-router (texto nativo grátis ou OCR seletivo via LiteLLM) → extração Pydantic + VAL-01..19.'
+        },
+        {
+          aud: '💻 TI · Consolidação & Matemática',
+          nodes: ['sqs-volta', 'triangulacao', 'motor-math'],
+          edges: ['e-ext-sqs', 'e-sqs-tri', 'e-hub-tri', 'e-tri-math'],
+          text: 'Resultado volta via Outbox → SQS FIFO. O Staging cruza PNCP × TCE-PI × PDF e o Motor Matemático (DECIMAL) confirma fechamento R$ 0,00 sem divergências.'
+        },
+        {
+          aud: '🏛️ Licitações · Momento 2 (1 Clique!)',
+          nodes: ['inbox-fila', 'm2', 'core-02'],
+          edges: ['e-math-inbox', 'e-inbox-m2'],
+          text: 'Processos 100% convergentes aparecem como 🟢 Prontos Limpos na Inbox. O servidor clica em "Ativar N limpos em 1 clique", herdando a Portaria da Secretaria → contrato.ingerido no M2!'
+        }
+      ]
+    },
+    pregao: {
+      name: '2. Pregão 1:N & Exceções Reais (🟡 Tela Única — M1.05)',
+      steps: [
+        {
+          aud: '🏛️ Licitações · Caso Real PE 030/2026',
+          nodes: ['tcepi', 'pncp', 'data-hub', 'fila-m1'],
+          edges: ['e-tce-hub', 'e-pncp-hub', 'e-hub-fila'],
+          text: '1 Pregão (LW) origina 3 Contratos (086, 087, 088) dividindo o mesmo Edital Retificado (52 págs) e Termo de Homologação (4 págs). Tudo entra agrupado no certame pai (1:N).'
+        },
+        {
+          aud: '💻 TI · Extração Inteligente sem Desperdício',
+          nodes: ['py-api', 'py-triagem', 'py-extracao'],
+          edges: ['e-fila-py', 'e-pyapi-triagem', 'e-triagem-ext'],
+          text: 'O Motor Python lê o Edital Retificado e a Homologação apenas 1×, descarta a Minuta em branco (minuta_contrato), rotula preços do TR como ESTIMADO e extrai contatos (e-mail/tel) da Homologação.'
+        },
+        {
+          aud: '🏛️ + 💻 Blindagens de Campo (Triangulação)',
+          nodes: ['sqs-volta', 'triangulacao', 'motor-math'],
+          edges: ['e-ext-sqs', 'e-sqs-tri', 'e-tri-math'],
+          text: 'Triangulação detecta: inversão nº Contrato ↔ PA no TCE-PI (CW-023265/26), marca trocada (petrin → convoy), material trocado (alumínio → plástico) e valida Σ 3 contratos == valor homologado.'
+        },
+        {
+          aud: '🏛️ Licitações · Revisão na Tela Única',
+          nodes: ['inbox-fila', 'tela-unica'],
+          edges: ['e-math-inbox', 'e-inbox-tela'],
+          text: 'Item cai como 🟡 Exceções na Tela Única com pílulas (086 | 087 | 088), prova visual clicável (bbox) e Memória do Município pré-resolvendo erros repetidos da minuta.'
+        },
+        {
+          aud: '🏛️ + 💻 Ativação Completa',
+          nodes: ['tela-unica', 'm2', 'm5-m3', 'core-02'],
+          edges: ['e-tela-m2', 'e-tela-m5m3', 'e-tela-core02'],
+          text: '"✓ Ativar e abrir próximo →" envia contratos ao M2 (com convênio + fontes 500/700), contatos dos 3 fornecedores ao M3, alerta de retificação do TCE-PI ao M5 e auditoria ao WORM.'
+        }
+      ]
+    },
+    aditivos: {
+      name: '3. Aditivos, Apostilamentos & Delta 1-Clique (🟣 — M1.07)',
+      steps: [
+        {
+          aud: '💻 TI · Armadilhas dos Portais',
+          nodes: ['pncp', 'tcepi', 'data-hub'],
+          edges: ['e-pncp-hub', 'e-tce-hub'],
+          text: 'Como a capa do PNCP não atualiza após aditivos, o data-hub lê /termos + PDFs no PNCP (ordenados por dataAssinatura) e incidentes[] no TCE-PI.'
+        },
+        {
+          aud: '💻 TI · Leitura Profunda dos Termos',
+          nodes: ['py-api', 'py-extracao', 'sqs-volta'],
+          edges: ['e-fila-py', 'e-pyapi-triagem', 'e-triagem-ext', 'e-ext-sqs'],
+          text: 'Schemas aditivo@1 e apostilamento@1 distinguem Prorrogação Art. 107 (0% no teto), Acréscimo/Supressão Art. 125 (sem compensação) e Apostilamento administrativo (dotação/endereço).'
+        },
+        {
+          aud: '🏛️ Licitações · Contrato Legado (Posição Atual)',
+          nodes: ['triangulacao', 'motor-math', 'tela-unica'],
+          edges: ['e-sqs-tri', 'e-tri-math', 'e-math-inbox', 'e-inbox-tela'],
+          text: 'Contrato legado entra consolidado no Valor Vigente Atual (sem arqueologia aditivo por aditivo), com histórico recolhido, 2 medidores Art. 125 e apostilamentos de dotação zero-clique.'
+        },
+        {
+          aud: '🏛️ Licitações · Contrato já Ativo no M2 (🟣 Delta)',
+          nodes: ['triangulacao', 'inbox-fila', 'm2'],
+          edges: ['e-math-inbox', 'e-inbox-m2'],
+          text: 'Se o contrato já está ativo no M2 e surge novo termo no portal, nunca duplica: aparece como 🟣 Novo Termo (Delta) na Fila → 1 clique aplica via termo_delta.aplicado no M2!'
+        }
+      ]
+    },
+    direto: {
+      name: '4. Upload Direto & Instrumentos Art. 95 (A02)',
+      steps: [
+        {
+          aud: '🏛️ Licitações · Sem Portal Ainda',
+          nodes: ['upload-direto', 'fila-m1', 's3-puro'],
+          edges: ['e-up-fila', 'e-fila-s3'],
+          text: 'Contrato recém-assinado, legado antigo ou Nota de Empenho / AC / OS / Carta-Contrato (Art. 95): servidor apenas arrasta os PDFs para a Fila (zero digitação).'
+        },
+        {
+          aud: '💻 TI · Extração Sem VAL-16',
+          nodes: ['py-api', 'py-triagem', 'py-extracao', 'sqs-volta'],
+          edges: ['e-fila-py', 'e-s3-triagem', 'e-pyapi-triagem', 'e-triagem-ext', 'e-ext-sqs'],
+          text: 'Motor Python roda com referencia_portais = null (pula VAL-16, checa duplicidade interna VAL-18). Schema empenho@1 extrai credor, dotação, valor e itens se houver.'
+        },
+        {
+          aud: '🏛️ + 💻 Fallback de NE Sintética',
+          nodes: ['triangulacao', 'motor-math', 'inbox-fila'],
+          edges: ['e-sqs-tri', 'e-tri-math', 'e-math-inbox'],
+          text: 'Se a Nota de Empenho do ERP for sintética (sem tabela de itens), o M1 gera automaticamente 1 item consolidado ou puxa os itens da ARP/Dispensa de origem.'
+        },
+        {
+          aud: '🏛️ Licitações · Modo Enxuto no M2',
+          nodes: ['inbox-fila', 'm2', 'm5-m3'],
+          edges: ['e-inbox-m2'],
+          text: 'Ativa no M2 como ART95 (empenho.extraido / contrato.ingerido): entrega única dispensa OF redundante e já habilita alerta de publicação PNCP (10d/20d úteis) no M5.'
+        }
+      ]
+    },
+    portarias: {
+      name: '5. Portarias Temporais, Massa & DOM-PI (M1.08)',
+      steps: [
+        {
+          aud: '🏛️ Licitações · Virada do Ano / Troca de Fiscal',
+          nodes: ['portaria-dom', 'fila-m1', 's3-puro'],
+          edges: ['e-dom-fila', 'e-fila-s3'],
+          text: 'Em vez de editar 40 contratos um a um, o servidor sobe o PDF da Portaria ou da página do DOM-PI/DOP (Fase 1). Na Evolução, o data-hub pesca no DOM automaticamente.'
+        },
+        {
+          aud: '💻 TI · Leitura IA multi-município (portaria@1)',
+          nodes: ['py-api', 'py-triagem', 'py-extracao', 'sqs-volta'],
+          edges: ['e-fila-py', 'e-s3-triagem', 'e-pyapi-triagem', 'e-triagem-ext', 'e-ext-sqs'],
+          text: 'Motor Python filtra estritamente o bloco do município (ignorando outras prefeituras na mesma página do DOP) e extrai nº da portaria, edição DOM, portaria revogada, novo fiscal e contratos/secretaria.'
+        },
+        {
+          aud: '🏛️ Licitações · 1 Clique na Fila → Core 02',
+          nodes: ['inbox-fila', 'core-02', 'm2', 'm5-m3'],
+          edges: ['e-sqs-tri', 'e-math-inbox', 'e-tela-core02', 'e-tela-m5m3'],
+          text: 'Card na Fila: "Portaria 115/2026 revoga 042 e designa Maria p/ 18 contratos → Aplicar em massa". Encerra vigência anterior (preservando histórico TCE-PI no WORM) e ativa o novo fiscal em bloco.'
+        }
+      ]
+    }
+  };
+
+  // =========================================================================
+  // 4. RENDERING & INTERACTIVITY
+  // =========================================================================
+  const svg = document.getElementById('diagramSvg');
+  const viewport = document.getElementById('viewport');
+  const edgesLayer = document.getElementById('edgesLayer');
+  const nodesLayer = document.getElementById('nodesLayer');
+  const inspector = document.getElementById('inspector');
+  const workspace = document.getElementById('workspace');
+  const canvasWrap = document.getElementById('canvasWrap');
+  const btnSidebarHandle = document.getElementById('btnSidebarHandle');
+  const flowStepper = document.getElementById('flowStepper');
+  const stepperBadge = document.getElementById('stepperBadge');
+  const stepperAud = document.getElementById('stepperAud');
+  const stepperText = document.getElementById('stepperText');
+
+  const nodeMap = Object.fromEntries(NODES.map(n => [n.id, n]));
+  const edgeMap = Object.fromEntries(EDGES.map(e => [e.id, e]));
+
+  let activeFlow = 'all';
+  let activeStep = 0;
+  let activeWave = 'all';
+  let activeLens = 'both';
+  let selectedTarget = null; // { type: 'node'|'edge', id }
+
+  function el(tag, attrs = {}) {
+    const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, v));
+    return node;
+  }
+
+  // Render Edges
+  EDGES.forEach(e => {
+    const g = el('g', { class: 'edge-group', 'data-edge': e.id });
+    const hit = el('path', { d: e.path, class: 'edge-hit' });
+    const path = el('path', { d: e.path, class: 'edge-path', 'marker-end': 'url(#arr-def)' });
+    g.appendChild(hit);
+    g.appendChild(path);
+
+    if (e.label) {
+      const bg = el('rect', {
+        x: e.lx - e.lw / 2, y: e.ly - 10, width: e.lw, height: 18,
+        class: 'edge-label-bg'
+      });
+      const txt = el('text', { x: e.lx, y: e.ly + 2, class: 'edge-label' });
+      txt.textContent = e.label;
+      g.appendChild(bg);
+      g.appendChild(txt);
+    }
+
+    g.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      selectEdge(e.id);
+    });
+    edgesLayer.appendChild(g);
+  });
+
+  // Render Nodes
+  NODES.forEach(n => {
+    const g = el('g', { class: 'node-group', 'data-node': n.id });
+
+    const rect = el('rect', {
+      x: n.x, y: n.y, width: n.w, height: n.h, rx: 12,
+      fill: '#101B33',
+      stroke: n.open ? '#F59E0B' : n.color,
+      'stroke-width': n.open ? '2' : '1.6',
+      class: 'node-rect'
+    });
+    g.appendChild(rect);
+
+    // Top accent bar
+    const bar = el('rect', {
+      x: n.x + 1, y: n.y + 1, width: n.w - 2, height: 5, rx: 3,
+      fill: n.color, opacity: '0.9'
+    });
+    g.appendChild(bar);
+
+    const code = el('text', { x: n.x + 14, y: n.y + 23, class: 'node-code', fill: n.open ? '#FCD34D' : n.color });
+    code.textContent = n.code;
+    g.appendChild(code);
+
+    const title = el('text', { x: n.x + 14, y: n.y + 44, class: 'node-title' });
+    title.textContent = n.title;
+    g.appendChild(title);
+
+    const sub = el('text', { x: n.x + 14, y: n.y + 62, class: 'node-sub' });
+    sub.textContent = n.sub;
+    g.appendChild(sub);
+
+    if (n.sub2 && n.h >= 90) {
+      const sub2 = el('text', { x: n.x + 14, y: n.y + 80, class: 'node-sub2' });
+      sub2.textContent = n.sub2;
+      g.appendChild(sub2);
+    } else if (n.sub2) {
+      const sub2 = el('text', { x: n.x + 14, y: n.y + 73, class: 'node-sub2' });
+      sub2.textContent = n.sub2;
+      g.appendChild(sub2);
+    }
+
+    g.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      selectNode(n.id);
+    });
+    nodesLayer.appendChild(g);
+  });
+
+  function resetVisuals() {
+    document.querySelectorAll('.node-group').forEach(g => {
+      g.classList.remove('dimmed', 'selected', 'step-active', 'wave-active', 'open-active');
+    });
+    document.querySelectorAll('.edge-group').forEach(g => {
+      g.classList.remove('dimmed', 'selected', 'step-active', 'highlight-in', 'highlight-out');
+      g.querySelector('.edge-path').setAttribute('marker-end', 'url(#arr-def)');
+    });
+  }
+
+  function openSidebar() {
+    workspace.classList.remove('panel-hidden');
+  }
+
+  function renderDualBlocks(licItems, tiItems, sprint0Text) {
+    let html = '';
+    if ((activeLens === 'both' || activeLens === 'lic') && licItems && licItems.length) {
+      html += `
+        <div class="insp-section">
+          <div class="insp-section-title">🏛️ Visão Licitações &amp; Operação</div>
+          <div class="insp-card lic-box">
+            <ul class="insp-list">
+              ${licItems.map(i => `<li>${i}</li>`).join('')}
+            </ul>
+          </div>
+        </div>`;
+    }
+    if ((activeLens === 'both' || activeLens === 'ti') && tiItems && tiItems.length) {
+      html += `
+        <div class="insp-section">
+          <div class="insp-section-title">💻 Visão TI &amp; Engenharia</div>
+          <div class="insp-card ti-box">
+            <ul class="insp-list">
+              ${tiItems.map(i => `<li>${i}</li>`).join('')}
+            </ul>
+          </div>
+        </div>`;
+    }
+    if (sprint0Text) {
+      html += `
+        <div class="insp-section">
+          <div class="insp-section-title">🟡 Ponto de Atenção / Sprint 0</div>
+          <div class="insp-card open-box">${sprint0Text}</div>
+        </div>`;
+    }
+    return html;
+  }
+
+  function selectNode(id) {
+    const n = nodeMap[id];
+    if (!n) return;
+    selectedTarget = { type: 'node', id };
+    activeFlow = 'all';
+    activeWave = 'all';
+    updateToolbarStates();
+    flowStepper.classList.remove('visible');
+    resetVisuals();
+    openSidebar();
+
+    const incoming = EDGES.filter(e => e.to === id);
+    const outgoing = EDGES.filter(e => e.from === id);
+    const connectedNodes = new Set([id, ...incoming.map(e => e.from), ...outgoing.map(e => e.to)]);
+
+    document.querySelectorAll('.node-group').forEach(g => {
+      const nid = g.dataset.node;
+      if (nid === id) g.classList.add('selected');
+      else if (!connectedNodes.has(nid)) g.classList.add('dimmed');
+    });
+
+    document.querySelectorAll('.edge-group').forEach(g => {
+      const eid = g.dataset.edge;
+      const e = edgeMap[eid];
+      if (e.to === id) {
+        g.classList.add('highlight-in');
+        g.querySelector('.edge-path').setAttribute('marker-end', 'url(#arr-in)');
+      } else if (e.from === id) {
+        g.classList.add('highlight-out');
+        g.querySelector('.edge-path').setAttribute('marker-end', 'url(#arr-out)');
+      } else {
+        g.classList.add('dimmed');
+      }
+    });
+
+    const waveLabel = n.wave === '2' ? 'Onda 2 (Marco 1B)' : `Onda ${n.wave} (MVP)`;
+
+    inspector.innerHTML = `
+      <div class="insp-header">
+        <div class="badge-row">
+          <span class="badge b-blue">${n.code}</span>
+          <span class="badge b-emerald">${waveLabel}</span>
+          <span class="badge b-slate">${n.docRef}</span>
+        </div>
+        <div class="insp-title">${n.title}</div>
+        <div class="insp-sub">${n.summary}</div>
+      </div>
+
+      ${renderDualBlocks(n.lic, n.ti, n.sprint0)}
+
+      <div class="insp-section">
+        <div class="insp-section-title">Conexões no Fluxo (${incoming.length} entradas • ${outgoing.length} saídas)</div>
+        ${incoming.map(e => {
+          const src = nodeMap[e.from];
+          return `<button class="conn-chip" onclick="window.__selectNode('${src.id}')">
+            <div><span class="conn-name">${src.title}</span><span class="conn-label">${e.label}</span></div>
+            <span class="conn-dir dir-in">← Entrada</span>
+          </button>`;
+        }).join('')}
+        ${outgoing.map(e => {
+          const dst = nodeMap[e.to];
+          return `<button class="conn-chip" onclick="window.__selectNode('${dst.id}')">
+            <div><span class="conn-name">${dst.title}</span><span class="conn-label">${e.label}</span></div>
+            <span class="conn-dir dir-out">Saída →</span>
+          </button>`;
+        }).join('')}
+      </div>
+    `;
+  }
+
+  function selectEdge(id) {
+    const e = edgeMap[id];
+    if (!e) return;
+    selectedTarget = { type: 'edge', id };
+    activeFlow = 'all';
+    activeWave = 'all';
+    updateToolbarStates();
+    flowStepper.classList.remove('visible');
+    resetVisuals();
+    openSidebar();
+
+    const fromN = nodeMap[e.from];
+    const toN = nodeMap[e.to];
+
+    document.querySelectorAll('.node-group').forEach(g => {
+      if (g.dataset.node !== e.from && g.dataset.node !== e.to) g.classList.add('dimmed');
+      else g.classList.add('selected');
+    });
+
+    document.querySelectorAll('.edge-group').forEach(g => {
+      if (g.dataset.edge === id) {
+        g.classList.add('selected');
+        g.querySelector('.edge-path').setAttribute('marker-end', 'url(#arr-act)');
+      } else {
+        g.classList.add('dimmed');
+      }
+    });
+
+    inspector.innerHTML = `
+      <div class="insp-header">
+        <div class="badge-row">
+          <span class="badge b-amber">FLUXO / EVENTO</span>
+          <span class="badge b-slate">${e.label}</span>
+        </div>
+        <div class="insp-title">${e.title}</div>
+        <div class="insp-sub">Conexão direta entre <strong>${fromN.title}</strong> e <strong>${toN.title}</strong> na arquitetura M1 v2.3.</div>
+      </div>
+
+      ${renderDualBlocks([e.lic], [e.ti], null)}
+
+      <div class="insp-section">
+        <div class="insp-section-title">Blocos Conectados</div>
+        <button class="conn-chip" onclick="window.__selectNode('${fromN.id}')">
+          <div><span class="conn-name">${fromN.title}</span><span class="conn-label">Origem</span></div>
+          <span class="conn-dir dir-in">Abrir →</span>
+        </button>
+        <button class="conn-chip" onclick="window.__selectNode('${toN.id}')">
+          <div><span class="conn-name">${toN.title}</span><span class="conn-label">Destino</span></div>
+          <span class="conn-dir dir-out">Abrir →</span>
+        </button>
+      </div>
+    `;
+  }
+
+  function startFlow(key) {
+    selectedTarget = null;
+    activeFlow = key;
+    activeStep = 0;
+    activeWave = 'all';
+    updateToolbarStates();
+
+    if (key === 'all') {
+      flowStepper.classList.remove('visible');
+      resetVisuals();
+      renderHomeInspector();
+      return;
+    }
+
+    flowStepper.classList.add('visible');
+    openSidebar();
+    applyStep();
+  }
+
+  function applyStep() {
+    const flow = FLOWS[activeFlow];
+    if (!flow) return;
+    const step = flow.steps[activeStep];
+    resetVisuals();
+
+    const nSet = new Set(step.nodes);
+    const eSet = new Set(step.edges);
+
+    document.querySelectorAll('.node-group').forEach(g => {
+      if (nSet.has(g.dataset.node)) g.classList.add('step-active');
+      else g.classList.add('dimmed');
+    });
+
+    document.querySelectorAll('.edge-group').forEach(g => {
+      if (eSet.has(g.dataset.edge)) {
+        g.classList.add('step-active');
+        g.querySelector('.edge-path').setAttribute('marker-end', 'url(#arr-act)');
+      } else {
+        g.classList.add('dimmed');
+      }
+    });
+
+    stepperBadge.textContent = `PASSO ${activeStep + 1} DE ${flow.steps.length}`;
+    stepperAud.textContent = step.aud;
+    stepperText.textContent = step.text;
+    document.getElementById('btnStepPrev').disabled = activeStep === 0;
+    document.getElementById('btnStepNext').disabled = activeStep === flow.steps.length - 1;
+
+    inspector.innerHTML = `
+      <div class="insp-header">
+        <div class="badge-row">
+          <span class="badge b-amber">SIMULAÇÃO PASSO A PASSO</span>
+          <span class="badge b-cyan">${step.aud}</span>
+        </div>
+        <div class="insp-title">${flow.name}</div>
+        <div class="insp-sub">Passo ${activeStep + 1} de ${flow.steps.length} — use <strong>Anterior / Próximo</strong> na barra flutuante para conduzir a explicação ao vivo.</div>
+      </div>
+
+      <div class="insp-section">
+        <div class="insp-section-title">O que acontece neste passo</div>
+        <div class="insp-card" style="border-left:3px solid var(--amber);">${step.text}</div>
+      </div>
+
+      <div class="insp-section">
+        <div class="insp-section-title">Blocos ativos neste passo (clique p/ detalhar)</div>
+        ${step.nodes.map(nid => {
+          const n = nodeMap[nid];
+          return `<button class="conn-chip" onclick="window.__selectNode('${n.id}')">
+            <div><span class="conn-name">${n.title}</span><span class="conn-label">${n.sub}</span></div>
+            <span class="conn-dir dir-out">Ver detalhes</span>
+          </button>`;
+        }).join('')}
+      </div>
+    `;
+  }
+
+  function applyWave(waveKey) {
+    selectedTarget = null;
+    activeWave = waveKey;
+    activeFlow = 'all';
+    flowStepper.classList.remove('visible');
+    updateToolbarStates();
+    resetVisuals();
+    openSidebar();
+
+    if (waveKey === 'all') {
+      renderHomeInspector();
+      return;
+    }
+
+    const isOpenFilter = waveKey === 'open';
+    const matched = NODES.filter(n => isOpenFilter ? n.open : n.wave === waveKey);
+    const mSet = new Set(matched.map(n => n.id));
+
+    document.querySelectorAll('.node-group').forEach(g => {
+      if (mSet.has(g.dataset.node)) g.classList.add(isOpenFilter ? 'open-active' : 'wave-active');
+      else g.classList.add('dimmed');
+    });
+
+    document.querySelectorAll('.edge-group').forEach(g => {
+      const e = edgeMap[g.dataset.edge];
+      if (mSet.has(e.from) && mSet.has(e.to)) g.classList.add('highlight-out');
+      else g.classList.add('dimmed');
+    });
+
+    const waveMeta = {
+      '1A': {
+        title: 'Onda 1A — Core Mínimo, data-hub & Fila',
+        badge: 'PARALELIZÁVEL COM 1B',
+        desc: 'Cadastro de tenants/secretarias/portarias temporais, ponte CNPJ↔IBGE↔idug, coleta assíncrona PNCP + TCE-PI 100% API REST, Fila de Importação (sem lotes), S3 puro e Sandbox.'
+      },
+      '1B': {
+        title: 'Onda 1B — Motor Universal Python (servico-extracao)',
+        badge: 'PARALELIZÁVEL COM 1A',
+        desc: 'PoC DBOS (200 págs), FastAPI + Postgres dedicado (RLS), ClamAV, doc-router + pypdfium2, escada OCR via LiteLLM, schemas v2.3, VAL-01..19 e volta via Outbox → SQS FIFO.'
+      },
+      '1C': {
+        title: 'Onda 1C — Triangulação 1:N, Matemática & Tela Única',
+        badge: 'CONVERGÊNCIA • M1 MVP',
+        desc: 'Consolidação 1:N, Posição Vigente Atual para aditivos, ativação em massa 🟢, Delta 1-clique 🟣, Memória do Município, Saldo Legado, Portarias em massa + DOM-PI e saída p/ M2/M3/M5.'
+      },
+      '2': {
+        title: 'Onda 2 — Planilhas de Obras .xlsx (Canal D)',
+        badge: 'ACOPLADO AO MARCO 1B (M4)',
+        desc: 'Parser determinístico em Python (POST /v1/planilhas-obra, openpyxl + Decimal, TRUNC_CAIXA / ROUND_HALF_UP) alimentando M4 Obras Públicas.'
+      },
+      'open': {
+        title: 'Pontos em Aberto & Sprint 0 (Foco de Alinhamento)',
+        badge: 'ÚNICOS ITENS ABERTOS NA v2.3',
+        desc: 'A arquitetura v2.3 já está fechada. Abaixo estão apenas os itens técnicos/operacionais pendentes para destravar a execução e abrir o backlog no Linear.'
+      }
+    }[waveKey];
+
+    inspector.innerHTML = `
+      <div class="insp-header">
+        <div class="badge-row"><span class="badge ${isOpenFilter ? 'b-amber' : 'b-emerald'}">${waveMeta.badge}</span></div>
+        <div class="insp-title">${waveMeta.title}</div>
+        <div class="insp-sub">${waveMeta.desc}</div>
+      </div>
+
+      ${isOpenFilter ? `
+        <div class="insp-section">
+          <div class="insp-section-title">Decisões Pontuais de Execução</div>
+          <div class="insp-card open-box">
+            <ul class="insp-list">
+              <li><strong>Stand-by #1 (TI):</strong> Unificar 100% do <code>data-hub</code> em workers Python (recomendado) ou deixar REST em Laravel + Scraper em Python.</li>
+              <li><strong>D14 / P5 (TI):</strong> Região AWS <code>sa-east-1</code>, retenção de PNGs 300 DPI (ex.: 30d), <code>teto_documento_brl</code>, janela Z.ai → vLLM e UI do Painel Admin (1B vs 1C).</li>
+              <li><strong>Fechamento R01 (Licitações):</strong> Fechar entregas por marcos, contratos estimativos, checklist trabalhista opcional e glosa vs. devolução.</li>
+              <li><strong>Sprint 0 (Donos &amp; Datas):</strong> PoC DBOS 200 págs, carga TCE-PI, Z.ai real, Golden Set (20–50 docs PI) e teste do <code>demo-m1-v2</code> c/ 2 gestores.</li>
+            </ul>
+          </div>
+        </div>` : ''}
+
+      <div class="insp-section">
+        <div class="insp-section-title">Componentes destacados (${matched.length})</div>
+        ${matched.map(n => `
+          <button class="conn-chip" onclick="window.__selectNode('${n.id}')">
+            <div><span class="conn-name">${n.title}</span><span class="conn-label">${n.sprint0 && isOpenFilter ? n.sprint0 : n.sub}</span></div>
+            <span class="conn-dir ${isOpenFilter ? 'dir-in' : 'dir-out'}">Abrir</span>
+          </button>`).join('')}
+      </div>
+    `;
+  }
+
+  function renderHomeInspector() {
+    inspector.innerHTML = `
+      <div class="insp-header">
+        <div class="badge-row">
+          <span class="badge b-blue">ARQUITETURA OFICIAL v2.3</span>
+          <span class="badge b-emerald">M1.01 – M1.08</span>
+        </div>
+        <div class="insp-title">Módulo M1 — Visão Executiva</div>
+        <div class="insp-sub">Baseline consolidada do M1 para alinhar <strong>Licitações</strong> e <strong>TI</strong> antes de quebrar o backlog e iniciar a Sprint 0.</div>
+      </div>
+
+      <div class="insp-section">
+        <div class="insp-section-title">Como conduzir a reunião neste mapa</div>
+        <div class="insp-card">
+          <ul class="insp-list">
+            <li><strong>Botões no topo (1 a 5):</strong> simule os 5 fluxos reais passo a passo com toda a equipe.</li>
+            <li><strong>Filtro de Lente (🏛️ / 💻):</strong> alterne a explicação lateral para a linguagem de Licitações, de TI ou de ambos.</li>
+            <li><strong>Filtro de Ondas:</strong> mostre o paralelismo <strong>Onda 1A ↔ Onda 1B → Onda 1C</strong> e clique em <strong>🟡 Pontos em Aberto / Sprint 0</strong> para fechar apenas o que falta.</li>
+            <li><strong>Clique em qualquer bloco ou seta</strong> para inspecionar regras, eventos e contratos técnicos.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="insp-section">
+        <div class="insp-section-title">Atalhos Rápidos</div>
+        <button class="conn-chip" onclick="window.__startFlow('portais')">
+          <div><span class="conn-name">1. Fluxo Completo via Portais (🟢)</span><span class="conn-label">PNCP + TCE-PI → Python IA → Ativação em massa</span></div>
+          <span class="conn-dir dir-out">Simular →</span>
+        </button>
+        <button class="conn-chip" onclick="window.__startFlow('pregao')">
+          <div><span class="conn-name">2. Pregão 1:N &amp; Blindagens Reais (🟡)</span><span class="conn-label">Caso PE 030/2026: 1 Certame → 3 Contratos</span></div>
+          <span class="conn-dir dir-out">Simular →</span>
+        </button>
+        <button class="conn-chip" onclick="window.__startFlow('aditivos')">
+          <div><span class="conn-name">3. Aditivos &amp; Delta 1-Clique (🟣)</span><span class="conn-label">Posição Vigente Atual + 22 contratos reais</span></div>
+          <span class="conn-dir dir-out">Simular →</span>
+        </button>
+        <button class="conn-chip" onclick="window.__applyWave('open')">
+          <div><span class="conn-name">🟡 Ver Pontos em Aberto &amp; Sprint 0</span><span class="conn-label">Stand-by #1, D14/P5, R01 e pendências Sprint 0</span></div>
+          <span class="conn-dir dir-in">Filtrar →</span>
+        </button>
+      </div>
+    `;
+  }
+
+  function updateToolbarStates() {
+    document.querySelectorAll('#flowTabs .pill-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.flow === activeFlow);
+    });
+    document.querySelectorAll('#waveTabs .wave-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.wave === activeWave);
+    });
+  }
+
+  // Expose helpers for inline onclick
+  window.__selectNode = selectNode;
+  window.__startFlow = startFlow;
+  window.__applyWave = applyWave;
+
+  // Bind topbar & subbar
+  document.querySelectorAll('#flowTabs .pill-btn').forEach(btn => {
+    btn.addEventListener('click', () => startFlow(btn.dataset.flow));
+  });
+  document.querySelectorAll('#waveTabs .wave-btn').forEach(btn => {
+    btn.addEventListener('click', () => applyWave(btn.dataset.wave));
+  });
+  document.querySelectorAll('#lensToggle .lens-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeLens = btn.dataset.lens;
+      document.querySelectorAll('#lensToggle .lens-btn').forEach(b => b.classList.toggle('active', b === btn));
+      if (selectedTarget?.type === 'node') selectNode(selectedTarget.id);
+      else if (selectedTarget?.type === 'edge') selectEdge(selectedTarget.id);
+    });
+  });
+
+  document.getElementById('btnStepPrev').addEventListener('click', () => {
+    if (activeStep > 0) { activeStep--; applyStep(); }
+  });
+  document.getElementById('btnStepNext').addEventListener('click', () => {
+    const flow = FLOWS[activeFlow];
+    if (flow && activeStep < flow.steps.length - 1) { activeStep++; applyStep(); }
+  });
+
+  // Pan & Zoom
+  let scale = 1, tx = 0, ty = 0, dragging = false, sx = 0, sy = 0;
+  function applyTransform() {
+    viewport.setAttribute('transform', `translate(${tx}, ${ty}) scale(${scale})`);
+  }
+
+  canvasWrap.addEventListener('mousedown', (e) => {
+    if (e.target.closest('.node-group') || e.target.closest('.edge-group') || e.target.closest('.flow-stepper')) return;
+    dragging = true; sx = e.clientX - tx; sy = e.clientY - ty;
+  });
+  window.addEventListener('mousemove', (e) => {
+    if (!dragging) return;
+    tx = e.clientX - sx; ty = e.clientY - sy;
+    applyTransform();
+  });
+  window.addEventListener('mouseup', () => { dragging = false; });
+
+  canvasWrap.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    const factor = e.deltaY < 0 ? 1.1 : 0.9;
+    scale = Math.min(2.4, Math.max(0.55, scale * factor));
+    applyTransform();
+  }, { passive: false });
+
+  svg.addEventListener('click', () => {
+    if (activeFlow === 'all' && activeWave === 'all') {
+      selectedTarget = null;
+      resetVisuals();
+      renderHomeInspector();
+    }
+  });
+
+  document.getElementById('btnZoomIn').addEventListener('click', () => { scale = Math.min(2.4, scale * 1.15); applyTransform(); });
+  document.getElementById('btnZoomOut').addEventListener('click', () => { scale = Math.max(0.55, scale * 0.87); applyTransform(); });
+  document.getElementById('btnResetView').addEventListener('click', () => { scale = 1; tx = 0; ty = 0; applyTransform(); });
+
+  btnSidebarHandle.addEventListener('click', () => workspace.classList.toggle('panel-hidden'));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key.toLowerCase() === 'p') workspace.classList.toggle('panel-hidden');
+    if (activeFlow !== 'all') {
+      if (e.key === 'ArrowRight') document.getElementById('btnStepNext').click();
+      if (e.key === 'ArrowLeft') document.getElementById('btnStepPrev').click();
+    }
+  });
+
+  renderHomeInspector();
+</script>
+</body>
+</html>

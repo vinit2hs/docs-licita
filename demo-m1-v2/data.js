@@ -763,6 +763,87 @@ window.M1_V2_DATA = {
           evidencias: []
         }
       ]
+    },
+
+    // 7. INSTRUMENTO SUBSTITUTIVO — ART. 95 (Nota de Empenho c/ força de contrato · PNCP tipoContrato.id = 7)
+    {
+      processoId: "proc-ne412",
+      originMode: "PORTAIS",
+      modalidade: "DISPENSA",
+      modalidadeLabel: "Dispensa · Art. 95",
+      ano: "2026",
+      numero: "NE 412/2026",
+      certame: "Nota de Empenho nº 412/2026 — Dispensa nº 028/2026 (Art. 95)",
+      pa: "084/2026",
+      objeto: "Aquisição com entrega imediata de 5 computadores completos para informatização das escolas municipais (sem contrato formal — Art. 95)",
+      pncpControle: "06554885000157-2-000412/2026",
+      tceLw: "PNCP tipoContrato.id = 7",
+      valorEstimado: 23500.00,
+      valorHomologado: 22400.00,
+      convenio: "Recursos Próprios · Educação",
+      fontesRecurso: ["500 — Recursos Próprios", "Dotação 12.361.0004.2015"],
+      queueState: "PRONTO_LIMPO",
+      targetStateAfterDone: "PRONTO_LIMPO",
+      progress: 100,
+      progressLabel: "Pronto · Art. 95 enxuto (sem exceções)",
+      versao: 1,
+      custoIaBrl: "0,09",
+      triagemResumo: "2 págs nativas (schema empenho@1) · 0 págs OCR",
+      capasPortais: {
+        pncp: { chave: "06554885000157-2-000412/2026 (tipoContrato.id=7)", modalidade: "Dispensa Art. 75, II · Empenho Art. 95", valorHomologado: "R$ 22.400,00", publicacao: "18/12/2026" },
+        tcepi: { chave: "Remessa M5 (IN 02/2026)", modalidade: "Empenho c/ Força de Contrato", valorHomologado: "R$ 22.400,00", publicacao: "18/12/2026" }
+      },
+      missingDoc: null,
+      arquivos: [
+        {
+          docId: "doc-ne412",
+          nome: "NE_412_2026_DISPENSA_028_INFORMATICA.pdf",
+          fonte: "PNCP_API",
+          fonteLabel: "PNCP API (tipoContrato.id=7)",
+          tipo: "Instrumento Substitutivo (Art. 95)",
+          paginas: 2,
+          confianca: "99%",
+          resumo: "Nota de Empenho nº 412/2026 extraída via schema empenho@1 (entrega imediata em até 15 dias, sem obrigações futuras).",
+          campos: [
+            { campo: "Nº Empenho / Base Legal", valor: "NE 412/2026 · Art. 95, I e II (Lei 14.133/2021)" },
+            { campo: "Credor", valor: "A Y R DA CRUZ NETO (40.161.071/0001-90)" },
+            { campo: "Dotação / Valor", valor: "12.361.0004.2015 (Fonte 500) · R$ 22.400,00" }
+          ]
+        }
+      ],
+      instrumentos: [
+        {
+          id: "inst-ne412",
+          numero: "NE 412/2026",
+          tipo: "ART95",
+          regime: "Instrumento Substitutivo · Art. 95, I e II",
+          art95: {
+            subtipo: "Nota de Empenho",
+            baseLegal: "Art. 95, I (Dispensa ≤ R$ 65.492,11) + Inc. II (Entrega Imediata ≤ 30d)",
+            modoEntrega: "UNICA_IMEDIATA",
+            prazoEntregaDias: 15,
+            exigeOfExtra: false,
+            recebimentoSimplificado: true,
+            empenhoNumero: "412/2026",
+            neSintetica: false
+          },
+          tceCw: "PNCP tipoContrato.id = 7",
+          fornecedor: "A Y R DA CRUZ NETO",
+          cnpj: "40.161.071/0001-90",
+          email: "licitacao@ayrinformatica.com.br",
+          vigencia: "Entrega imediata (até 15 dias)",
+          valorGlobal: 22400.00,
+          fiscalSugerido: "Edivane de Jesus Silva",
+          portariaId: "port-042",
+          temSaldoLegado: false,
+          status: "PENDENTE",
+          divergencias: [],
+          itens: [
+            { num: 1, desc: "Computador Desktop i5 16GB SSD 512GB + Monitor 24\" Full HD", und: "UND", marca: "Dell", qtd: 5, unit: 4480.00, saldoLegado: 0, nota: "" }
+          ],
+          evidencias: []
+        }
+      ]
     }
   ],
 
@@ -969,6 +1050,79 @@ window.M1_V2_DATA = {
           divergencias: [],
           itens: [
             { num: 1, desc: "Diária de locação de gerador 180 kVA silenciado c/ operador", und: "DIÁRIA", marca: "-", qtd: 12, unit: 3500.00, saldoLegado: 0, nota: "" }
+          ],
+          evidencias: []
+        }
+      ]
+    },
+    {
+      processoId: "proc-ac089",
+      originMode: "PORTAIS",
+      modalidade: "DISPENSA",
+      modalidadeLabel: "Autorização de Compra · Art. 95",
+      ano: "2026",
+      numero: "AC 089/2026",
+      certame: "Autorização de Compra nº 089/2026 — Materiais de Expediente (Art. 95)",
+      pa: "136/2026",
+      objeto: "Compra direta com entrega imediata e integral de papel A4 e insumos de expediente para secretarias municipais",
+      pncpControle: "06554885000157-2-000089/2026",
+      tceLw: "PNCP tipoContrato.id = 7",
+      valorEstimado: 15800.00,
+      valorHomologado: 14950.00,
+      convenio: "Recursos Próprios · Administração",
+      fontesRecurso: ["500 — Recursos Próprios"],
+      targetStateAfterDone: "PRONTO_LIMPO",
+      versao: 1,
+      custoIaBrl: "0,08",
+      triagemResumo: "2 págs nativas (schema empenho@1) · 0 págs OCR",
+      capasPortais: {
+        pncp: { chave: "06554885000157-2-000089/2026 (tipoContrato.id=7)", modalidade: "Dispensa Art. 75, II · Art. 95", valorHomologado: "R$ 14.950,00", publicacao: "19/12/2026" },
+        tcepi: { chave: "Remessa M5 (IN 02/2026)", modalidade: "Autorização de Compra", valorHomologado: "R$ 14.950,00", publicacao: "19/12/2026" }
+      },
+      missingDoc: null,
+      arquivos: [
+        {
+          docId: "doc-ac089",
+          nome: "AUTORIZACAO_COMPRA_089_2026_PAPELARIA.pdf",
+          fonte: "PNCP_API",
+          fonteLabel: "PNCP API (tipoContrato.id=7)",
+          tipo: "Instrumento Substitutivo (Art. 95)",
+          paginas: 2,
+          confianca: "99%",
+          resumo: "Autorização de Compra e Nota de Empenho nº 445/2026 extraídas sem divergências.",
+          campos: [{ campo: "Instrumento / Valor", valor: "AC 089/2026 (NE 445/2026) · R$ 14.950,00" }]
+        }
+      ],
+      instrumentos: [
+        {
+          id: "inst-ac089",
+          numero: "AC 089/2026",
+          tipo: "ART95",
+          regime: "Instrumento Substitutivo · Art. 95, I e II",
+          art95: {
+            subtipo: "Autorização de Compra",
+            baseLegal: "Art. 95, I (Dispensa ≤ R$ 65.492,11) + Inc. II (Entrega Imediata ≤ 30d)",
+            modoEntrega: "UNICA_IMEDIATA",
+            prazoEntregaDias: 10,
+            exigeOfExtra: false,
+            recebimentoSimplificado: true,
+            empenhoNumero: "445/2026",
+            neSintetica: false
+          },
+          tceCw: "PNCP tipoContrato.id = 7",
+          fornecedor: "PAPELARIA CENTRAL PIAUIENSE LTDA",
+          cnpj: "14.882.310/0001-25",
+          email: "vendas@papelariacentralpi.com.br",
+          vigencia: "Entrega imediata (até 10 dias)",
+          valorGlobal: 14950.00,
+          fiscalSugerido: "Genilza Macedo dos Santos",
+          portariaId: "port-019",
+          temSaldoLegado: false,
+          status: "PENDENTE",
+          divergencias: [],
+          itens: [
+            { num: 1, desc: "Caixa de papel sulfite A4 75g/m² c/ 10 resmas (5.000 fls)", und: "CX", marca: "Report", qtd: 50, unit: 245.00, saldoLegado: 0, nota: "" },
+            { num: 2, desc: "Toner compatível laser monocromático 3.000 págs", und: "UND", marca: "Brother", qtd: 30, unit: 90.00, saldoLegado: 0, nota: "" }
           ],
           evidencias: []
         }

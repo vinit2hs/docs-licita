@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reunião de Definição — Módulo M1 (Ingestão Inteligente IA · v2.3) | GovOps Municipal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #070D19;
+      --bg-surface: #0F172A;
+      --bg-card: #131E36;
+      --bg-card-2: #182644;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.30);
+      --text: #F8FAFC;
+      --soft: #CBD5E1;
+      --muted: #94A3B8;
+      --blue: #3B82F6;
+      --cyan: #06B6D4;
+      --emerald: #10B981;
+      --amber: #F59E0B;
+      --rose: #F43F5E;
+      --violet: #8B5CF6;
+      --radius: 14px;
+      --radius-sm: 9px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background: var(--bg-dark);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .deck {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 34px 52px 78px 52px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(32px);
+      transition: opacity 0.32s ease, transform 0.32s ease, visibility 0.32s;
+      overflow-y: auto;
+      background:
+        radial-gradient(circle at 88% 10%, rgba(59, 130, 246, 0.13), transparent 38%),
+        radial-gradient(circle at 8% 92%, rgba(16, 185, 129, 0.08), transparent 34%),
+        var(--bg-dark);
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0);
+      z-index: 2;
+    }
+    .slide.prev { transform: translateX(-32px); }
+
+    /* Header */
+    .slide-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .eyebrow-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--cyan);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .pill.both { color: #93C5FD; background: rgba(59,130,246,0.14); border-color: rgba(59,130,246,0.34); }
+    .pill.lic { color: #6EE7B7; background: rgba(16,185,129,0.14); border-color: rgba(16,185,129,0.34); }
+    .pill.ti { color: #C4B5FD; background: rgba(139,92,246,0.14); border-color: rgba(139,92,246,0.34); }
+    .pill.dec { color: #FCD34D; background: rgba(245,158,11,0.15); border-color: rgba(245,158,11,0.38); }
+    .pill.warn { color: #FDA4AF; background: rgba(244,63,94,0.14); border-color: rgba(244,63,94,0.35); }
+    .pill.cyan { color: #67E8F9; background: rgba(6,182,212,0.14); border-color: rgba(6,182,212,0.34); }
+
+    h1 {
+      font-size: clamp(26px, 3.6vw, 44px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+    }
+
+    h2 {
+      font-size: clamp(21px, 2.3vw, 29px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+    }
+
+    h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--soft);
+      line-height: 1.5;
+      max-width: 880px;
+    }
+
+    /* Grids & Cards */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .grid-1-2 { display: grid; grid-template-columns: 1fr 1.35fr; gap: 16px; }
+    .grid-2-1 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; }
+
+    .card {
+      background: linear-gradient(180deg, rgba(20, 32, 58, 0.92), rgba(13, 21, 40, 0.96));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card.accent-blue { border-top: 3px solid var(--blue); }
+    .card.accent-cyan { border-top: 3px solid var(--cyan); }
+    .card.accent-emerald { border-top: 3px solid var(--emerald); }
+    .card.accent-amber { border-top: 3px solid var(--amber); }
+    .card.accent-violet { border-top: 3px solid var(--violet); }
+    .card.accent-rose { border-top: 3px solid var(--rose); }
+
+    .card p, .card li {
+      font-size: 13px;
+      color: var(--soft);
+      line-height: 1.52;
+    }
+
+    .card ul, .card ol {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .card li strong { color: var(--text); }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .kpi {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .kpi .num {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .kpi .lbl {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: 12px;
+      padding: 13px 16px;
+      border: 1px solid var(--border);
+      background: rgba(59, 130, 246, 0.08);
+      font-size: 13px;
+      color: var(--soft);
+      line-height: 1.5;
+    }
+    .callout.emerald { background: rgba(16, 185, 129, 0.09); border-color: rgba(16, 185, 129, 0.30); }
+    .callout.amber { background: rgba(245, 158, 11, 0.10); border-color: rgba(245, 158, 11, 0.34); }
+    .callout.rose { background: rgba(244, 63, 94, 0.09); border-color: rgba(244, 63, 94, 0.32); }
+    .callout.violet { background: rgba(139, 92, 246, 0.10); border-color: rgba(139, 92, 246, 0.32); }
+    .callout strong { color: var(--text); }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    th, td {
+      text-align: left;
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.45;
+    }
+    th {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      background: rgba(15, 23, 42, 0.65);
+    }
+    td { color: var(--soft); }
+    td strong { color: var(--text); }
+    tr:last-child td { border-bottom: none; }
+
+    .table-wrap {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: rgba(15, 23, 42, 0.65);
+    }
+
+    /* Code / Mono */
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      background: rgba(148, 163, 184, 0.14);
+      color: #E2E8F0;
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+
+    /* Pipeline Diagram */
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      align-items: stretch;
+    }
+    .flow-step {
+      position: relative;
+      background: rgba(19, 30, 54, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .flow-step .step-num {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+    .flow-step .step-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .flow-step p {
+      font-size: 11.8px;
+      color: var(--soft);
+      line-height: 1.42;
+    }
+
+    /* Status chips */
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .status-chip {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .status-chip .st-head { font-size: 12.5px; font-weight: 700; color: var(--text); }
+    .status-chip .st-desc { font-size: 11.8px; color: var(--muted); line-height: 1.4; }
+
+    /* Interactive Decision Cards */
+    .dec-card {
+      background: linear-gradient(180deg, rgba(20, 32, 58, 0.95), rgba(13, 21, 40, 0.98));
+      border: 1px solid var(--border-strong);
+      border-radius: 13px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .dec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .dec-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .opt-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--soft);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: left;
+    }
+    .opt-btn:hover {
+      border-color: var(--blue);
+      color: var(--text);
+      background: rgba(59, 130, 246, 0.14);
+    }
+    .opt-btn.selected {
+      border-color: var(--emerald);
+      background: rgba(16, 185, 129, 0.22);
+      color: #ECFDF5;
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.35);
+    }
+
+    .note-input {
+      width: 100%;
+      background: rgba(7, 13, 25, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      outline: none;
+    }
+    .note-input:focus { border-color: var(--cyan); }
+
+    /* Action buttons */
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 9px;
+      text-decoration: none;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.16);
+      color: #FDE68A;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.15s;
+    }
+    .btn-link:hover { transform: translateY(-1px); background: rgba(245, 158, 11, 0.26); }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 9px;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      background: var(--emerald);
+      color: #04130D;
+      cursor: pointer;
+    }
+    .btn-primary:hover { filter: brightness(1.06); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--soft);
+      cursor: pointer;
+    }
+    .btn-ghost:hover { color: var(--text); border-color: var(--blue); }
+
+    /* Cover special */
+    .cover-hero {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .agenda-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 6px;
+    }
+    .agenda-box {
+      background: rgba(19, 30, 54, 0.86);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .agenda-time {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* Footer Nav */
+    .nav-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 58px;
+      background: rgba(7, 13, 25, 0.94);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      z-index: 20;
+      gap: 14px;
+    }
+    .progress-track {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 58px;
+      height: 3px;
+      background: rgba(148, 163, 184, 0.14);
+      z-index: 21;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue), var(--cyan), var(--emerald));
+      transition: width 0.25s ease;
+    }
+    .nav-left, .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-center {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--soft);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .nav-btn:hover:not(:disabled) { border-color: var(--blue); color: var(--text); }
+    .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .counter {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      min-width: 54px;
+      text-align: center;
+    }
+
+    /* Overview Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 8, 18, 0.92);
+      backdrop-filter: blur(10px);
+      z-index: 50;
+      display: none;
+      flex-direction: column;
+      padding: 32px 44px;
+      overflow-y: auto;
+    }
+    .modal.open { display: flex; }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .ov-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: border-color 0.16s, transform 0.16s;
+    }
+    .ov-item:hover { border-color: var(--cyan); transform: translateY(-2px); }
+    .ov-item.current { border-color: var(--emerald); background: rgba(16, 185, 129, 0.12); }
+    .ov-num { font-size: 10.5px; font-weight: 800; color: var(--cyan); letter-spacing: 0.08em; }
+    .ov-title { font-size: 13px; font-weight: 700; color: var(--text); margin-top: 5px; line-height: 1.35; }
+    .ov-aud { font-size: 11px; color: var(--muted); margin-top: 6px; }
+
+    /* Summary box */
+    .summary-pre {
+      background: rgba(7, 13, 25, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      color: var(--soft);
+      white-space: pre-wrap;
+      line-height: 1.5;
+      max-height: 290px;
+      overflow-y: auto;
+    }
+
+    /* Didactic 6-Step Journey */
+    .journey-6 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 13px;
+    }
+    .j-card {
+      background: linear-gradient(180deg, rgba(20, 32, 58, 0.94), rgba(12, 20, 38, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 15px 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+    }
+    .j-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .j-num {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+    .j-actor {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      color: var(--soft);
+    }
+    .j-card h3 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0;
+    }
+    .j-card p {
+      font-size: 12.6px;
+      color: var(--soft);
+      line-height: 1.48;
+    }
+    .j-example {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 11.6px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .j-example strong { color: #E2E8F0; }
+
+    @media (max-width: 1024px) {
+      .slide { padding: 24px 22px 76px 22px; }
+      .grid-2, .grid-3, .grid-4, .grid-1-2, .grid-2-1, .agenda-row, .kpi-row, .flow, .status-grid, .overview-grid, .journey-6 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Clean PDF / Print export */
+    @media print {
+      @page { size: landscape; margin: 10mm; }
+      html, body { overflow: visible !important; height: auto !important; background: #070D19 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .deck { height: auto !important; overflow: visible !important; }
+      .slide {
+        position: relative !important;
+        inset: auto !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+        page-break-after: always;
+        break-after: page;
+        min-height: 185mm;
+        padding: 16px 20px !important;
+        overflow: visible !important;
+      }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+      .nav-bar, .progress-track, .modal, .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck" id="deck">
+
+    <!-- ==================== SLIDE 1 ==================== -->
+    <section class="slide active" data-title="Capa & Pauta da Reunião" data-audience="🏛️ Licitações + 💻 TI">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow-row">
+            <span class="eyebrow">GovOps Municipal • Alinhamento de Produto &amp; Engenharia</span>
+            <span class="pill both">🏛️ Licitações + 💻 TI</span>
+            <span class="pill cyan">Versão v2.3 • Módulo M1</span>
+          </div>
+          <h1>Definição do Módulo M1 — Ingestão Inteligente (IA)</h1>
+        </div>
+        <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a class="btn-link" href="./fluxograma_m1.html" target="_blank" rel="noopener" style="border-color:rgba(6,182,212,0.5); background:rgba(6,182,212,0.16); color:#A5F3FC;">⬡ Fluxograma M1 v2.3</a>
+          <a class="btn-link" href="./demo-m1-v2/index.html" target="_blank" rel="noopener">▶ Protótipo M1 v2</a>
+        </div>
+      </div>
+
+      <div class="cover-hero">
+        <p class="subtitle">
+          Alinhamento operacional e técnico conduzido pela Gerência de Projeto para apresentar a <strong>arquitetura oficial do M1 (v2.3)</strong> à equipe de <strong>Licitações</strong> e <strong>TI</strong>, validar a matriz de <strong>Documentos × Modalidade/Tipo</strong>, fechar os poucos pontos técnicos/operacionais pendentes e iniciar a <strong>Sprint 0</strong>.
+        </p>
+
+        <div class="kpi-row">
+          <div class="kpi">
+            <div class="num" style="color:var(--cyan);">v2.3 Oficial</div>
+            <div class="lbl">Baseline consolidada em 8 docs (<code>M1.01</code>–<code>M1.08</code> no Linear)</div>
+          </div>
+          <div class="kpi">
+            <div class="num" style="color:var(--emerald);">22 + 2</div>
+            <div class="lbl">Contratos reais c/ aditivos + 2 processos completos (390 arquivos) auditados</div>
+          </div>
+          <div class="kpi">
+            <div class="num" style="color:var(--amber);">5 Perfis</div>
+            <div class="lbl">Matriz proposta de <strong>Documentos × Modalidade + Tipo</strong> p/ eliminar gargalo de upload</div>
+          </div>
+          <div class="kpi">
+            <div class="num" style="color:var(--violet);">Sprint 0</div>
+            <div class="lbl">Fechar pendências pontuais de execução, donos e abrir backlog no Linear</div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:4px;">Roteiro da Reunião (4 Blocos • ~75 min)</h3>
+        <div class="agenda-row">
+          <div class="agenda-box" style="border-top:3px solid var(--emerald);">
+            <span class="agenda-time">Bloco 1 • 15 min</span>
+            <h3>Visão Oficial &amp; UX (v2.3)</h3>
+            <p style="font-size:12.5px; color:var(--soft); line-height:1.48;">Baseline v2.3 definida: <strong>Fila de Importação + Tela Única</strong>, desburocratização e tour na <code>demo-m1-v2</code>.</p>
+          </div>
+          <div class="agenda-box" style="border-top:3px solid var(--amber);">
+            <span class="agenda-time">Bloco 2 • 25 min</span>
+            <h3>Regras Reais &amp; Matriz de Docs</h3>
+            <p style="font-size:12.5px; color:var(--soft); line-height:1.48;">Processos reais, <strong>Documentos × Modalidade + Tipo</strong>, Aditivos, Portarias/DOM-PI, Art. 95 e Serviços.</p>
+          </div>
+          <div class="agenda-box" style="border-top:3px solid var(--violet);">
+            <span class="agenda-time">Bloco 3 • 15 min</span>
+            <h3>Arquitetura &amp; Sprint 0</h3>
+            <p style="font-size:12.5px; color:var(--soft); line-height:1.48;">Fluxograma v2.3 (PNCP + TCE-PI API + Motor Python IA) e provas técnicas da Sprint 0.</p>
+          </div>
+          <div class="agenda-box" style="border-top:3px solid var(--blue);">
+            <span class="agenda-time">Bloco 4 • 20 min</span>
+            <h3>Alinhamentos &amp; Backlog</h3>
+            <p style="font-size:12.5px; color:var(--soft); line-height:1.48;">Fechar pontos pontuais de execução (<code>data-hub</code>, <code>D14/P5</code>, Matriz Docs, <code>R01</code>), donos e datas.</p>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>Como usar este material:</strong> navegue com <code>←</code> <code>→</code>, aperte <code>O</code> para o mapa de slides, <code>F</code> para tela cheia, ou clique em <strong>Exportar PDF</strong> na barra inferior para compartilhar como documento.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2 ==================== -->
+    <section class="slide" data-title="Baseline Oficial v2.3: O Que Já Está Definido" data-audience="🏛️ Licitações + 💻 TI">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow-row">
+            <span class="eyebrow">Bloco 1 • Baseline Oficial Vigente</span>
+            <span class="pill both">🏛️ Licitações + 💻 TI</span>
+          </div>
+          <h2>Baseline Oficial v2.3: Diretrizes Já Definidas para o M1</h2>
+        </div>
+        <span class="pill cyan">Versão Oficial Atual (v2.3)</span>
+      </div>
+
+      <p class="subtitle">
+        A partir dos testes empíricos com processos reais do Piauí (Demerval Lobão, Boa Hora e Teresina), a <strong>versão v2.3 é a referência oficial vigente</strong> que toda a equipe seguirá na implementação:
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:18%;">Tema</th>
+              <th style="width:28%;">Versão anterior (v2.2 — superada)</th>
+              <th style="width:32%;">Definição vigente oficial (v2.3)</th>
+              <th style="width:22%;">Impacto para a equipe</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Fluxo de Importação</strong></td>
+              <td>Wizard de 7 passos (ou "3 passos") com entidade <code>Lote</code> (350–450+ trocas de tela p/ 50 contratos).</td>
+              <td><strong>Sem Lotes — apenas Fila de Importação + Tela Única.</strong> IA roda em background; contratos 🟢 limpos ativam em massa em 1 clique.</td>
+              <td><strong>Licitações:</strong> zero espera e zero clique repetido.<br><strong>TI:</strong> processos isolados (1 falha não trava a fila).</td>
+            </tr>
+            <tr>
+              <td><strong>Demonstração Comercial</strong></td>
+              <td>"Modo Demo ao vivo em 10 min" consultando PNCP/TCE-PI na frente do prefeito.</td>
+              <td><strong>Ambiente Sandbox clonado</strong> com travas de saída (sem disparo real p/ PNCP/WhatsApp) e reset instantâneo.</td>
+              <td><strong>Zero risco</strong> de lentidão do governo derrubar uma reunião comercial.</td>
+            </tr>
+            <tr>
+              <td><strong>Coleta no TCE-PI</strong></td>
+              <td>Dependia de Web Scraping pesado (navegador simulado / JSF ViewState) para baixar anexos.</td>
+              <td><strong>100% API REST oficial</strong> (<code>MURALIC</code> + rota <code>/muralcon/api/contratos/{id}</code> com PDFs). Scraper fica só como fallback.</td>
+              <td><strong>TI:</strong> coleta em 1–2s, mais estável e barata.<br><strong>Licitações:</strong> dados e PDFs mais rápidos.</td>
+            </tr>
+            <tr>
+              <td><strong>Aditivos &amp; Portarias</strong></td>
+              <td>Vínculo estático (1 contrato → 1 fiscal/portaria) e conferência contra valor original.</td>
+              <td><strong>Posição Vigente Atual</strong> (sem arqueologia de aditivos) + <strong>Portaria Temporal por Secretaria</strong> com troca em massa + leitura de DOM-PI.</td>
+              <td><strong>Licitações:</strong> virada do ano em 1 clique.<br><strong>Auditoria:</strong> histórico preservado pro TCE-PI.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <strong>Sincronização documental no Linear:</strong> os 8 documentos do M1 (<code>M1.01</code>–<code>M1.08</code>) já refletem a <strong>v2.3</strong>. Pós-reunião, atualizaremos também a <em>Especificação Macro</em> e a <em>00. Visão Geral</em> (hoje ainda rotuladas como v2.2) para manter 100% do workspace alinhado.
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3 (NOVO: JORNADA DIDÁTICA EM 6 ETAPAS) ==================== -->
+    <section class="slide" data-title="Todas as Etapas do M1 (Linguagem Simples)" data-audience="🏛️ Licitações + 💻 TI">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow-row">
+            <span class="eyebrow">Bloco 1 • Mapa Didático Ponta a Ponta</span>
+            <span class="pill both">🏛️ Licitações + 💻 TI</span>
+            <span class="pill cyan">Sem jargão técnico</span>
+          </div>
+          <h2>Como um Contrato Entra no GovOps: Todas as 6 Etapas do M1</h2>
+        </div>
+        <a class="btn-link no-print" href="./fluxograma_m1.html" target="_blank" rel="noopener" style="border-color:rgba(6,182,212,0.5); background:rgba(6,182,212,0.16); color:#A5F3FC;">⬡ Simular no Fluxograma</a>
+      </div>
+
+      <p class="subtitle">
+        Visão simples do caminho completo que qualquer processo (Contrato, ARP, Empenho Art. 95, Aditivo ou Portaria) percorre desde a entrada até ficar pronto para fiscalização — mostrando <strong>o que o servidor faz</strong> e <strong>o que o sistema faz sozinho</strong>.
+      </p>
+
+      <div class="journey-6">
+        <div class="j-card" style="border-top:3px solid var(--cyan);">
+          <div class="j-top">
+            <span class="j-num">Etapa 1 • Entrada</span>
+            <span class="j-actor">👤 Servidor</span>
+          </div>
+          <h3>Escolhe nos Portais ou faz Upload Guiado</h3>
+          <p>Ou marca os processos já publicados no <strong>PNCP + TCE-PI</strong> em 1 clique, ou usa o <strong>Upload Direto</strong> escolhendo o Perfil (Pregão, Dispensa, ARP, Art. 95 ou Obra) e anexando apenas os PDFs certos.</p>
+          <div class="j-example"><strong>Regra de ouro:</strong> zero digitação manual; arquivos pré-licitatórios (DFD, ETP, cotações, habilitação, <code>.zip</code>) já são barrados aqui.</div>
+        </div>
+
+        <div class="j-card" style="border-top:3px solid var(--blue);">
+          <div class="j-top">
+            <span class="j-num">Etapa 2 • Fila Assíncrona</span>
+            <span class="j-actor">⚙️ Sistema</span>
+          </div>
+          <h3>Organiza na Fila sem Travar a Tela</h3>
+          <p>O sistema checa se o contrato já existe (nunca duplica), baixa só os arquivos úteis dos portais e coloca cada processo para rodar de forma independente em segundo plano.</p>
+          <div class="j-example"><strong>Na prática:</strong> se você enviar 50 contratos e 1 tiver PDF com senha, os outros 49 terminam normalmente enquanto você trabalha.</div>
+        </div>
+
+        <div class="j-card" style="border-top:3px solid var(--violet);">
+          <div class="j-top">
+            <span class="j-num">Etapa 3 • Leitura Inteligente</span>
+            <span class="j-actor">🤖 Motor IA</span>
+          </div>
+          <h3>Lê os PDFs com Segurança e Economia</h3>
+          <p>Passa antivírus, lê direto páginas digitais (sem gastar OCR caro), usa leitura visual só em páginas escaneadas, joga fora minutas em branco e extrai itens, preços, reajuste, convênios, contatos e aditivos.</p>
+          <div class="j-example"><strong>Transparência:</strong> cada dado extraído guarda a marcação exata do trecho no PDF original para conferência com 1 clique.</div>
+        </div>
+
+        <div class="j-card" style="border-top:3px solid var(--amber);">
+          <div class="j-top">
+            <span class="j-num">Etapa 4 • Conferência Cruzada</span>
+            <span class="j-actor">⚙️ Sistema</span>
+          </div>
+          <h3>Cruza as Fontes e Fecha a Conta</h3>
+          <p>Compara <strong>PNCP × TCE-PI × PDF Assinado</strong> (e <strong>TR × Homologação × Contrato</strong>), calcula a <strong>Posição Vigente Atual</strong> dos aditivos e confere se a soma dos itens fecha no centavo.</p>
+          <div class="j-example"><strong>Pega erros reais:</strong> marca trocada no contrato, nº contrato/PA invertido no TCE-PI e valor por extenso divergente.</div>
+        </div>
+
+        <div class="j-card" style="border-top:3px solid var(--emerald);">
+          <div class="j-top">
+            <span class="j-num">Etapa 5 • Revisão por Exceção</span>
+            <span class="j-actor">👤 Servidor</span>
+          </div>
+          <h3>Ativa os Limpos em Massa e Decide só Conflitos</h3>
+          <p>Se tudo bateu (<strong>🟢</strong>), ativa vários contratos juntos em 1 clique. Se chegou aditivo novo (<strong>🟣</strong>), aplica em 1 clique. Só abre a <strong>Tela Única</strong> nos casos com exceção real (<strong>🟡</strong>).</p>
+          <div class="j-example"><strong>Menos cliques:</strong> Portaria vem herdada da secretaria, erros repetidos da minuta vêm pré-resolvidos e Saldo Legado só aparece se já estiver em andamento.</div>
+        </div>
+
+        <div class="j-card" style="border-top:3px solid #34D399;">
+          <div class="j-top">
+            <span class="j-num">Etapa 6 • Ativação &amp; Destino</span>
+            <span class="j-actor">⚙️ Sistema</span>
+          </div>
+          <h3>Distribui Pronto para Toda a Plataforma</h3>
+          <p>Com o clique em <strong>✓ Ativar</strong>, o contrato/ARP/Art. 95 entra vivo no <strong>M2</strong> (saldos e entregas), contatos do fornecedor alimentam o <strong>M3</strong>, erros de portal viram alerta no <strong>M5</strong> e Portarias ficam na linha do tempo (<strong>Core 02</strong>).</p>
+          <div class="j-example"><strong>Obras (Onda 2):</strong> planilhas <code>.xlsx</code> seguem direto para o <strong>M4 Obras</strong> com validação no padrão Caixa.</div>
+        </div>
+      </div>
+
+      <div class="callout emerald">
+        <strong>Resumo para toda a equipe:</strong> o servidor só atua na <strong>Etapa 1</strong> (colocar na fila) e na <strong>Etapa 5</strong> (aprovar limpos em 1 clique ou decidir exceções reais). As <strong>Etapas 2, 3, 4 e 6</strong> rodam automaticamente em segundo plano.
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4 ==================== -->
+    <section class="slide" data-title="Experiência do Servidor: Fila + Tela Única" data-audience="🏛️ Foco Licitações & UX">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow-row">
+            <span class="eyebrow">Bloco 1 • Experiência na Prefeitura (M1.06)</span>
+            <span class="pill lic">🏛️ Foco Licitações &amp; Operação</span>
+            <span class="pill ti">💻 Impacto Frontend/Horizon</span>
+          </div>
+          <h2>Na Prática: Alimentar a Fila → Decidir só Exceções</h2>
+        </div>
+        <a class="btn-link no-print" href="./demo-m1-v2/index.html" target="_blank" rel="noopener">▶ Mostrar Demo M1 v2 ao vivo</a>
+      </div>
+
+      <div class="grid-2">
+        <div class="card accent-cyan">
+          <h3>Momento 1 — Alimentar a Fila (Zero espera)</h3>
+          <ul>
+            <li><strong>Modo 1 · Portais Oficiais (PNCP + TCE-PI juntos):</strong> servidor filtra, marca <code>1..N</code> processos e clica em <em>"Adicionar à Fila"</em>. O sistema busca nos dois portais e baixa apenas os PDFs úteis em segundo plano (com upload complementar se faltar algum).</li>
+            <li><strong>Modo 2 · Upload Direto Guiado (por Modalidade + Tipo):</strong> quando o processo ainda não está nos portais (recém-assinado, legado ou Art. 95). O servidor escolhe o Perfil e anexa só os PDFs permitidos nos slots — <strong>zero digitação</strong> e bloqueio automático de ruído.</li>
+            <li><strong>Deduplicação automática:</strong> processos já ativos no M2 aparecem marcados com <code>✓ Já no GovOps</code> (nunca duplica).</li>
+          </ul>
+        </div>
+
+        <div class="card accent-emerald">
+          <h3>Momento 2 — Tela Única &amp; Desburocratização</h3>
+          <ul>
+            <li><strong>Ativação em massa:</strong> processos 100% convergentes (<code>🟢 Limpos</code>) são ativados em 1 clique direto na Fila — sem abrir um por um.</li>
+            <li><strong>Tela Única (só para <code>🟡 Exceções</code>):</strong> reúne capa, divergências c/ destaque no PDF original, tabela de itens, Saldo Legado (oculto até marcar <em>"contrato em andamento"</em>) e Portaria — com botão <code>✓ Ativar e abrir próximo →</code>.</li>
+            <li><strong>Hard Block estritamente mínimo:</strong> só trava por <em>erro matemático</em>, <em>exceção crítica sem decisão</em>, <em>CNPJ/data inválidos</em> ou <em>segregação Art. 7º</em>. <strong>NÃO trava</strong> por falta de Portaria PDF ou PDF de aditivo antigo.</li>
+            <li><strong>Memória Operacional do Município:</strong> erros repetitivos da minuta padrão da prefeitura são pré-resolvidos automaticamente.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <h3 style="margin-bottom:8px;">Os 7 Estados Visuais da Fila de Importação</h3>
+        <div class="status-grid">
+          <div class="status-chip">
+            <span class="st-head">🔵 Processando</span>
+            <span class="st-desc">Coletando portais, baixando PDFs e extraindo via IA em background. Operador continua livre.</span>
+          </div>
+          <div class="status-chip" style="border-color:rgba(16,185,129,0.4);">
+            <span class="st-head">🟢 Pronto · Sem exceções</span>
+            <span class="st-desc">Matemática fechada (R$ 0,00) e fontes convergentes → <strong>Ativar N limpos em 1 clique</strong>.</span>
+          </div>
+          <div class="status-chip" style="border-color:rgba(139,92,246,0.45);">
+            <span class="st-head">🟣 Novo Termo (Delta)</span>
+            <span class="st-desc">Novo Aditivo/Apostilamento em contrato já ativo no M2 → <strong>Aplicar em 1 clique</strong>.</span>
+          </div>
+          <div class="status-chip" style="border-color:rgba(245,158,11,0.45);">
+            <span class="st-head">🟡 Com Exceções Reais</span>
+            <span class="st-desc">Divergência de valor/item/portal → abre direto a <strong>Tela Única</strong> focada no conflito.</span>
+          </div>
+          <div class="status-chip">
+            <span class="st-head">🟠 Falta Documento</span>
+            <span class="st-desc">Faltou Contrato ou TR nos portais → banner inline p/ anexar PDF ou seguir c/ aviso.</span>
+          </div>
+          <div class="status-chip">
+            <span class="st-head">🔴 Erro / ✓ Ativado no M2</span>
+            <span class="st-desc">Erro técnico permite <code>↻ Tentar novamente</code> individual sem afetar os outros itens.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4 ==================== -->
+    <section class="slide" data-title="Descobertas em Processos Reais (Dispensa & Pregão)" data-audience="🏛️ Licitações ↔ 💻 TI">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow-row">
+            <span class="eyebrow">Bloco 2 • Análise Empírica Real (M1.05 — Demerval Lobão/PI)</span>
+            <span class="pill lic">🏛️ Realidade de Campo</span>
+            <span class="pill ti">💻 Blindagens de Engenharia</span>
+          </div>
+          <h2>O que encontramos em 390 arquivos reais (Dispensa 034 &amp; Pregão 030)</h2>
+        </div>
+      </div>
+
+      <div class="callout emerald">
+        <strong>Descoberta nº 1 (Ruído Documental):</strong> numa pasta de Dispensa (39 arquivos) e de Pregão (351 arquivos), <strong>85% a 95% é pré-licitação e habilitação</strong>. Para fiscalizar todos os 3 contratos do Pregão, o M1 precisa apenas de <strong>5 documentos-chave</strong>: Edital Retificado (TR), Termo de Homologação e os 3 Contratos (+ recibos/DOP opcionais).
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:32%;">🏛️ Problema real encontrado na Prefeitura</th>
+              <th style="width:30%;">Risco se o sistema ignorar</th>
+              <th style="width:38%;">💻 Blindagem definida no M1 / Motor IA</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1 Pregão gerou 3 Contratos</strong> (itens salteados <code>1,6,8</code>; <code>2..18</code>; <code>16</code>) dividindo o mesmo Edital/TR de 52 págs.</td>
+              <td>Rodar OCR 3× no mesmo Edital e perder a conferência do valor total homologado.</td>
+              <td>Arquitetura <code>1:N</code> (<code>Certame Pai → Instrumentos Filhos</code>) + fechamento <code>Σ contratos == homologado</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>E-mail e telefone dos fornecedores não existem nos Contratos</strong> — só no Termo de Homologação (4 págs).</td>
+              <td>Portal do Fornecedor (<code>M3</code>) nasce sem contato p/ disparar convites e OFs.</td>
+              <td><code>termo_homologacao@1</code> vira documento de 1ª classe: extrai contatos e marcas homologadas.</td>
+            </tr>
+            <tr>
+              <td><strong>Operador inverteu nº Contrato e nº PA no TCE-PI</strong> (<code>CW-023265/26</code>: digitou 096/2026 no lugar de 087/2026).</td>
+              <td>Sistema duplica o contrato ou não casa TCE-PI com o PDF assinado.</td>
+              <td>Regra de detecção de inversão <code>Contrato ↔ PA</code> na deduplicação + alerta de retificação p/ <code>M5</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>Troca de marca e material + signatário errado:</strong> Homologação <code>petrin</code> → Contrato <code>convoy</code>; TR <em>alumínio</em> → Contrato <em>plástico</em>; assinatura colada de outra empresa!</td>
+              <td>Fiscal recebe produto inferior ou contrato com vício formal sem perceber.</td>
+              <td>Triangulação <code>TR × Homologação × Contrato</code> + checagem interna <code>Capa × Assinatura</code> + <code>VAL-08</code> (nº × extenso).</td>
+            </tr>
+            <tr>
+              <td><strong>Pegadinhas de PDF:</strong> Edital contém <em>Minuta em branco</em>; TR tem <em>preço estimado</em>; contrato sem coluna <code>Unidade</code>; DOP tem 3 municípios na mesma página; CND RFB na Matriz × Contrato na Filial.</td>
+              <td>IA importa minuta vazia, sobrescreve preço contratado com estimado ou bloqueia CND válida.</td>
+              <td>Descarte de <code>minuta_contrato</code>; rótulo <code>ESTIMADO | CONTRATADO</code>; filtro por município no DOP; CND Federal validada pela raiz (8 dígitos); <code>dotacoes[]</code> com Convênio + múltiplas fontes.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5 (NOVO: DOCUMENTOS x MODALIDADES + TIPO) ==================== -->
+    <section class="slide" data-title="Política de Upload: Documentos × Modalidade + Tipo" data-audience="🏛️ Licitações + 💻 TI">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow-row">
+            <span class="eyebrow">Bloco 2 • Controle de Gargalo no Upload &amp; Portais</span>
+            <span class="pill lic">🏛️ UX p/ Licitações</span>
+            <span class="pill ti">💻 Custo &amp; Precisão IA</span>
+            <span class="pill dec">Validar Lista Hoje</span>
+          </div>
+          <h2>Documentos Permitidos × Modalidade + Tipo de Instrumento</h2>
+        </div>
+      </div>
+
+      <p class="subtitle">
+        Upload livre ("jogue qualquer PDF") gera gargalo de <strong>custo de IA, lentidão na fila e poluição de contexto</strong> (85–95% das pastas é pré-licitação). Solução: agrupar em <strong>5 Perfis Práticos</strong> (Modalidade + Tipo) com <strong>slots tipados</strong> no Upload e <strong>whitelist automática</strong> nos Portais (PNCP/TCE-PI).
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:22%;">Perfil (Modalidade + Tipo)</th>
+              <th style="width:20%;">Obrigatório (único gate)</th>
+              <th style="width:22%;">Recomendados (máx. 1 cada)</th>
+              <th style="width:20%;">Opcionais permitidos</th>
+              <th style="width:16%;">Bloqueados</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Pregão / Concorrência → Contrato(s) (<code>1:N</code>)</strong></td>
+              <td><strong>Contrato(s) Assinado(s)</strong> *(1..N PDFs)*</td>
+              <td>• Edital Retificado / TR<br>• Termo de Homologação *(e-mail/tel M3 + marcas)*</td>
+              <td>• Aditivo(s) / Apostilamento(s)<br>• Anexo de Itens / Proposta<br>• Recibos TCE (<code>LW/CW</code>) / DOP</td>
+              <td rowspan="5" style="background:rgba(244,63,94,0.08); border-left:1px solid rgba(244,63,94,0.28); color:#FECDD3;">
+                <strong>Fora do M1:</strong><br>
+                • DFD e ETP avulso<br>
+                • Cotações / propostas perdedoras<br>
+                • Atas de lances / disputa<br>
+                • Pasta de habilitação / empresas<br>
+                • Diligências e parecer jurídico<br>
+                • <code>.zip</code>, <code>.rar</code>, <code>.doc</code>, <code>.docx</code>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>2. Dispensa / Inexigibilidade → Contrato (<code>1:1</code>)</strong></td>
+              <td><strong>Contrato Assinado</strong> *(1 PDF)*</td>
+              <td>• Termo de Referência / Aviso *(unidades + prazos de recebimento)*</td>
+              <td>• Aditivo(s) / Apostilamento(s)<br>• Recibo TCE (<code>CW</code>) / DOP<br>*(sem slot de Homologação)*</td>
+            </tr>
+            <tr>
+              <td><strong>3. Ata de Registro de Preços (SRP / ARP Própria)</strong></td>
+              <td><strong>Ata (ARP) Assinada</strong> *(1..N PDFs)*</td>
+              <td>• Edital Retificado / TR<br>• Termo de Homologação *(cadastro reserva + contatos)*</td>
+              <td>• Termo de Prorrogação / Aditivo da ARP</td>
+            </tr>
+            <tr>
+              <td><strong>4. Instrumento Substitutivo — Art. 95 (<code>A02</code>)</strong></td>
+              <td><strong>NE / Autorização de Compra / OS / Carta-Contrato</strong> *(1 PDF)*</td>
+              <td><em>(Nenhum — fluxo enxuto)</em></td>
+              <td>• Proposta ou TR *(só se NE for sintética e quiser detalhar itens)*</td>
+            </tr>
+            <tr>
+              <td><strong>5. Obras e Engenharia</strong> *(Onda 1 + Onda 2)*</td>
+              <td><strong>Contrato de Obra (PDF)</strong> + *(Onda 2)* <strong>Planilha (<code>.xlsx</code>)</strong></td>
+              <td>• Memorial / TR *(se aplicável)*</td>
+              <td>• Aditivo(s) / Planilha Readequada / ART</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2" style="gap:12px;">
+        <div class="callout emerald">
+          <strong>Proteção em 3 Camadas (sem engessar o servidor):</strong> (1) <strong>Upload Direto</strong> com slots nomeados + só instrumento principal obrigatório; (2) <strong>Upload Complementar</strong> (<code>🟠</code>) pede só o arquivo que faltou; (3) <strong>Whitelist no <code>data-hub</code></strong> filtra anexos do PNCP/TCE-PI antes da IA — e a etapa <code>E6</code> atua como rede de segurança se o usuário trocar o slot.
+        </div>
+        <div class="callout amber">
+          <strong>Fluxo separado (<code>M1.08</code>):</strong> <strong>Portarias &amp; Recortes DOM-PI/DOP</strong> ficam na aba própria (<code>📜 Portarias &amp; DOM</code>), fora do upload de contrato.<br>
+          <strong>Validar c/ Licitações hoje:</strong> falta algum PDF essencial nessa tabela? Os nomes dos 5 perfis estão claros p/ o servidor?
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6 ==================== -->
+    <section class="slide" data-title="Aditivos, Apostilamentos & Posição Vigente" data-audience="🏛️ Licitações ↔ 💻 TI">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow-row">
+            <span class="eyebrow">Bloco 2 • Contratos em Andamento (M1.07 + A03)</span>
+            <span class="pill lic">🏛️ Lei 14.133 (Arts. 107, 125, 136)</span>
+            <span class="pill ti">💻 Regras de Consolidação</span>
+          </div>
+          <h2>Contratos com Aditivos e Apostilamentos: foco no HOJE, sem "arqueologia"</h2>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card accent-rose">
+          <h3>4 Armadilhas Comprovadas nos Portais (22 contratos reais)</h3>
+          <ul>
+            <li><strong>Capa do PNCP congelada:</strong> mesmo após 5 aditivos (ex.: VOX Ambiental em Teresina), o endpoint <code>/v1/contratos</code> continua mostrando o valor e a vigência iniciais. É obrigatório buscar <code>/termos</code>.</li>
+            <li><strong>Termos fora de ordem cronológica:</strong> no contrato 1ª Classe Viagens (12 termos), os sequenciais <code>#2</code> e <code>#3</code> são de 2026 e <code>#4</code>/<code>#5</code> de 2025. Ordenar sempre por <code>dataAssinatura</code>.</li>
+            <li><strong>Flags e somas traiçoeiras:</strong> no TCE-PI, prorrogação anual de serviço contínuo (Art. 107) <strong>dobra</strong> <code>valorContratadoAtualizado</code> (sem ser acréscimo de 25%), e um apostilamento só de dotação/emenda somou <strong>+R$ 2M</strong> artificialmente (<code>CW-021611/26</code>). No PNCP, <code>valorAcrescido</code> omitiu supressão simultânea ou veio preenchido com o valor global inteiro.</li>
+            <li><strong>Onde estão os PDFs dos aditivos:</strong> quase sempre disponíveis no <strong>PNCP</strong> (<code>/termos/{seq}/arquivos</code>), mas raramente no <strong>TCE-PI</strong> (que traz só o PDF do contrato original).</li>
+          </ul>
+        </div>
+
+        <div class="card accent-emerald">
+          <h3>Como o M1 Resolve de Forma Desburocratizada</h3>
+          <ul>
+            <li><strong>Foco no HOJE (Posição Vigente Atual):</strong> o contrato legado entra no M1 com a capa e os itens já consolidados no <strong>Valor Vigente Atual</strong> e <strong>Vigência Atual</strong> — o motor matemático nunca trava o contrato comparando com o valor antigo.</li>
+            <li><strong>Histórico recolhido + 2 medidores Art. 125:</strong> fica numa barra recolhível mostrando <code>Acréscimos X% / 25%</code> e <code>Supressões Y% / 25%</code> <strong>separados (sem compensação — TCU)</strong>. Prorrogação anual Art. 107 = <strong>0% no teto</strong>.</li>
+            <li><strong>Apostilamentos administrativos Zero-Clique:</strong> mudança de dotação orçamentária (houve 10 num único contrato!), fonte, endereço ou razão social são <strong>auto-registrados no histórico</strong> sem pedir revisão manual.</li>
+            <li><strong>Contrato já ativo no M2 recebe novo termo:</strong> nunca duplica — cai na Fila como <code>🟣 Novo Termo (Delta)</code> para aplicar em <strong>1 clique</strong> (emite <code>termo_delta.aplicado</code>).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Separação Jurídica (Artigo A03):</strong> <strong>Termo Aditivo</strong> = alteração bilateral solene (prazo, 25%/50%, escopo, reequilíbrio — exige parecer jurídico Art. 53 §4º). <strong>Apostilamento</strong> = registro unilateral simples (reajuste previsto em índice, dotação, razão social — não consome teto de 25% e atualiza a base).
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6 ==================== -->
+    <section class="slide" data-title="Portarias Temporais, Massa & Diários Oficiais" data-audience="🏛️ Licitações ↔ 💻 TI">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow-row">
+            <span class="eyebrow">Bloco 2 • Gestão de Fiscais sem Burocracia (M1.08 + Core 02)</span>
+            <span class="pill lic">🏛️ Rotina de Prefeitura</span>
+            <span class="pill ti">💻 Modelo Temporal + IA DOM</span>
+          </div>
+          <h2>Portarias de Fiscalização: 1 clique na virada do ano + trilha p/ TCE-PI</h2>
+        </div>
+      </div>
+
+      <div class="callout amber">
+        <strong>O gargalo real:</strong> modelo simples (<em>"1 contrato → 1 fiscal"</em>) quebra porque (1) em contratos de 2023–2025 o fiscal da capa já saiu, (2) em <strong>31/12 vencem 30–80 portarias de uma vez</strong>, (3) o TCE-PI audita quem respondeu em cada data de atesto, e (4) trocas saem no <strong>DOM-PI / DOP</strong> (não no PNCP).
+      </div>
+
+      <div class="grid-4">
+        <div class="card accent-blue">
+          <h3>1. Linha do Tempo + Escopo</h3>
+          <p>Portarias com escopo <strong>Secretaria</strong>, <strong>Multi-Contrato</strong> ou <strong>Individual</strong>. Ao cadastrar 3–5 portarias por secretaria, todos os contratos importados no M1 já <strong>herdam o fiscal atual automaticamente</strong>.</p>
+          <p style="margin-top:auto;"><em>Auditoria:</em> mantém histórico por período (<code>data_inicio → data_fim</code>).</p>
+        </div>
+
+        <div class="card accent-emerald">
+          <h3>2. Troca em Massa (1 Clique)</h3>
+          <p>Servidor saiu ou virou o ano? O gestor clica em <strong>"Substituir / Renovar Portaria"</strong> uma única vez.</p>
+          <p>O sistema encerra a vigência antiga em 40 contratos de uma vez (preservando histórico WORM) e ativa o novo fiscal em bloco.</p>
+        </div>
+
+        <div class="card accent-amber">
+          <h3>3. Zero Arqueologia &amp; Anti-Paralisação</h3>
+          <p><strong>No M1:</strong> nome antigo da capa fica só como referência histórica; falta de Portaria PDF <strong>não bloqueia</strong> ativação.</p>
+          <p><strong>No M2:</strong> portaria vencida em 02/jan gera alerta forte + log WORM, mas <strong>não trava</strong> pagamento urgente (merenda/remédios).</p>
+        </div>
+
+        <div class="card accent-violet">
+          <h3>4. DOM-PI / DOP em 2 Velocidades</h3>
+          <p><strong>Velocidade 1 (Fase 1):</strong> arrasta o PDF da Portaria ou página do Diário → IA (<code>portaria@1</code>) lê e sugere <em>"Aplicar em massa"</em> + Radar 30/15/7d.</p>
+          <p><strong>Velocidade 2 (Evolução):</strong> coletor diário no <code>data-hub</code> varre DOM-PI/DOP (222 municípios do PI) automaticamente.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7 ==================== -->
+    <section class="slide" data-title="Art. 95 (Empenhos) & Contratos de Serviços" data-audience="🏛️ Licitações ↔ 💻 TI">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow-row">
+            <span class="eyebrow">Bloco 2 • Expansão de Instrumentos (A02 + R01)</span>
+            <span class="pill lic">🏛️ Validação Jurídica/Campo</span>
+            <span class="pill dec">Pontos p/ fechar do R01</span>
+          </div>
+          <h2>Instrumentos Substitutivos (Art. 95) e Contratos de Serviços</h2>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card accent-cyan">
+          <h3>Instrumentos Substitutivos — Art. 95 (Artigo A02)</h3>
+          <p><strong>Nota de Empenho (NE)</strong>, <strong>Autorização de Compra (AC/OF)</strong>, <strong>Ordem de Serviço (OS)</strong> e <strong>Carta-Contrato</strong> — dispensa por valor (até R$ 65,4k serviços/compras ou R$ 130,9k obras/frota em 2026) ou entrega imediata ≤30 dias.</p>
+          <ul>
+            <li><strong>Mesmo motor do M2, modo enxuto:</strong> mesma tabela <code>instruments</code> (<code>ART95</code>), mas sem obrigar emitir OF redundante quando a entrega é única e com recebimento direto em 1 clique.</li>
+            <li><strong>Impacto direto no M1:</strong> entra via PNCP (<code>tipoContrato.id = 7</code>) ou PDF (<code>empenho@1</code>). Como NEs de ERP muitas vezes são <strong>sintéticas</strong> (sem tabela de itens), o M1 cria automaticamente <strong>1 item consolidado</strong> ou vincula os itens da ARP/Dispensa.</li>
+          </ul>
+        </div>
+
+        <div class="card accent-amber">
+          <h3>Discovery de Serviços — Roteiro R01 (O que já saiu vs. o que falta)</h3>
+          <ul>
+            <li><strong>Já confirmado em campo:</strong> serviços críticos (transporte escolar, limpeza, ar-condicionado); controle atual em Excel/pasta física; contratos híbridos têm <strong>2 saldos separados (Peças × Mão de Obra)</strong> com lista fechada de peças e até 2 notas (NF-e + NFS-e) por OS; contínuos mensais vão <strong>sem OS mensal</strong>; fiscal só checa CNDs (retenções ficam 100% na Contabilidade).</li>
+            <li><strong>Alerta técnico p/ Motor IA:</strong> <strong>NFS-e chega quase sempre só em PDF (sem XML)</strong> → já mapeamos <code>nfse@1</code> como expansão do motor Python para o <code>M3</code>.</li>
+            <li><strong>⚠️ Ainda em aberto no R01 (fechar hoje):</strong> entregas por marcos (item 9), contratos estimativos (item 10), e a tabela final da Seção 4 (regimes no MVP, checklist trabalhista opcional/obrigatório e glosa vs. devolução).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 8 ==================== -->
+    <section class="slide" data-title="Arquitetura Técnica Simplificada" data-audience="💻 Foco TI (traduzido p/ 🏛️ Licitações)">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow-row">
+            <span class="eyebrow">Bloco 3 • Desenho de Engenharia (M1.01, M1.02, M1.03, M1.04)</span>
+            <span class="pill ti">💻 Foco TI &amp; Arquitetura</span>
+            <span class="pill lic">🏛️ Tradução de Valor</span>
+          </div>
+          <h2>Como a Arquitetura do M1 Funciona de Ponta a Ponta</h2>
+        </div>
+      </div>
+
+      <div class="flow">
+        <div class="flow-step" style="border-top:3px solid var(--cyan);">
+          <span class="step-num">1 • Coleta (data-hub)</span>
+          <span class="step-title">PNCP + TCE-PI 100% API</span>
+          <p><code>www.pncp.gov.br</code> (janelas 30d) + TCE-PI <code>MURALIC</code> &amp; <code>MURALCON /contratos/{id}</code>. Ponte <code>CNPJ ↔ IBGE ↔ idug</code> no DB Central. Scraper só fallback.</p>
+        </div>
+        <div class="flow-step" style="border-top:3px solid var(--blue);">
+          <span class="step-num">2 • Orquestração</span>
+          <span class="step-title">Fila Laravel + S3 Puro</span>
+          <p>Horizon enfileira 1 item por processo (sem lotes), grava <code>1..N</code> PDFs no S3 com <code>fonte_origem</code> e dispara <code>POST /v1/processos</code> (<code>Idempotency-Key</code>).</p>
+        </div>
+        <div class="flow-step" style="border-top:3px solid var(--violet);">
+          <span class="step-num">3 • Motor Python IA</span>
+          <span class="step-title">servico-extracao</span>
+          <p>FastAPI + <strong>DBOS Transact</strong> (3 níveis) + ClamAV + <code>pypdfium2/pikepdf</code> + <code>doc-router</code>. Só usa OCR onde precisa (escada LiteLLM: <code>GLM → DeepSeek → Mistral</code>).</p>
+        </div>
+        <div class="flow-step" style="border-top:3px solid var(--amber);">
+          <span class="step-num">4 • Consolidação</span>
+          <span class="step-title">Triangulação &amp; Matemática</span>
+          <p>Volta via <code>Outbox → SQS FIFO</code>. Cruza <code>PNCP × TCE × PDF</code>, consolida Posição Vigente Atual e valida centavos (<code>DECIMAL 18,4 / 18,2</code>, nunca <code>float</code>).</p>
+        </div>
+        <div class="flow-step" style="border-top:3px solid var(--emerald);">
+          <span class="step-num">5 • Operação &amp; Saída</span>
+          <span class="step-title">Next.js → M2 / M4 / Core</span>
+          <p>Atualização live (Reverb/Echo). Ativação em massa 🟢, Delta 🟣 ou Tela Única 🟡 com <code>bbox</code> clicável. Emite <code>contrato.ingerido</code> / <code>termo_delta.aplicado</code>.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card accent-violet">
+          <h3>💻 Pilares Técnicos Definidos (TI)</h3>
+          <ul>
+            <li><strong>Isolamento total:</strong> Postgres dedicado p/ Python (RLS + UUIDv7), DB Central (<code>data-hub</code>) e 1 DB por município/tenant no Laravel.</li>
+            <li><strong>Licença &amp; segurança:</strong> <code>pypdfium2</code> + <code>pikepdf</code> (sem PyMuPDF AGPL), antivírus <code>clamd</code>, sanitização de PDF e suporte nativo a <strong>CNPJ alfanumérico</strong> (jul/2026).</li>
+            <li><strong>Painel Admin de Modelos:</strong> equipe troca modelos por etapa, ordem da escada OCR e fallbacks técnicos sem deploy, com <code>config_roteamento</code> versionada e rollback em 1 clique.</li>
+          </ul>
+        </div>
+        <div class="card accent-emerald">
+          <h3>🏛️ O que isso garante para Licitações</h3>
+          <ul>
+            <li><strong>Zero perda de trabalho:</strong> se um PDF tiver senha ou o portal do TCE cair, o resto da fila continua e o motor retoma de onde parou sem refazer tudo.</li>
+            <li><strong>Confiança auditável:</strong> cada valor extraído aponta para o trecho exato no PDF (<code>bbox</code>) + qual portal originou o arquivo.</li>
+            <li><strong>Custo controlado &amp; precisão contábil:</strong> PDFs digitais não gastam OCR caro; matemática fechada no centavo elimina glosa de medição/nota.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 9 ==================== -->
+    <section class="slide" data-title="Validado em Produção vs. Sprint 0" data-audience="💻 TI + 🏛️ Licitações">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow-row">
+            <span class="eyebrow">Bloco 3 • Mitigação de Riscos Antes de Escalar</span>
+            <span class="pill both">💻 TI + 🏛️ Licitações</span>
+          </div>
+          <h2>O que já foi provado em produção vs. o que precisa entrar na Sprint 0</h2>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card accent-emerald">
+          <h3>✅ Já Validado Empiricamente (17–19/12/2026)</h3>
+          <ul>
+            <li><strong>PNCP ao vivo (<code>www.pncp.gov.br</code>):</strong> confirmado erro TLS sem <code>www</code>, teto de 365 dias (<code>422</code> → janelas de 30d), diferença entre <code>/api/consulta/v1</code> e <code>/api/pncp/v1</code>, <code>204</code> sem corpo, ausência de fornecedor em <code>/v1/atas</code> e 15 contratos reais com aditivos/apostilamentos.</li>
+            <li><strong>TCE-PI ao vivo (21 testes):</strong> Swaggers 2.0 (<code>muralcon</code> v3.0.1 e <code>muralic</code> v3.0.0), <code>codibge</code>/<code>idug</code> em 1–2s (case-sensitive silencioso!), CNPJ com ponto antes do DV em <code>/ugs/{idug}</code>, <code>404</code> HTML para vazio, timeout com <code>limit &gt; 100</code>, e <strong>download binário real de PDFs</strong> via API REST (MURALIC + MURALCON).</li>
+            <li><strong>Processos completos de Prefeitura:</strong> Dispensa <code>034/2026</code> (39 arqs) e Pregão <code>030/2026</code> (351 arqs, 1:3) mapeados campo a campo.</li>
+          </ul>
+        </div>
+
+        <div class="card accent-amber">
+          <h3>🧪 Pendências Críticas da Sprint 0 (Definir Dono &amp; Prazo)</h3>
+          <ol>
+            <li><strong>Estabilidade do TCE-PI <code>/muralcon/api/contratos/{id}</code>:</strong> testar concorrência (3–5 paralelas c/ retry/backoff) e definir regra exata de fallback para o scraper.</li>
+            <li><strong>PoC do DBOS Transact (200 páginas):</strong> validar queda de worker, retomada sem re-OCR, pausa humana (<code>E6</code>) e reprocessamento parcial (<code>versao + 1</code>).</li>
+            <li><strong>LiteLLM + GLM-OCR:</strong> testar <code>zai_glm_ocr.py</code> contra Z.ai real e <code>/customer/new</code> no banco do LiteLLM.</li>
+            <li><strong>PNCP:</strong> testar CNPJ alfanumérico na consulta + <strong>iniciar credenciamento integrador SERPRO</strong> (lead time longo p/ o <code>M5</code>).</li>
+            <li><strong>Hardening OCR de tabelas:</strong> texto vertical 90°, header vazio, tabela quebrada entre páginas e página só com papel timbrado.</li>
+            <li><strong>Golden Set (20–50 docs reais do PI) + 2 Gestores:</strong> <em>(Licitações)</em> conseguir amostras reais que ainda faltam — <strong>ARP/SRP, serviços híbridos/sob demanda, Art. 95, recortes DOM-PI e scans ruins</strong> — e validar <code>demo-m1-v2</code> em campo.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 11 ==================== -->
+    <section class="slide" data-title="Alinhamentos Técnicos (TI)" data-audience="💻 TI & Infra">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow-row">
+            <span class="eyebrow">Bloco 4 • Pontos Técnicos de Execução</span>
+            <span class="pill ti">💻 Foco TI &amp; Infra</span>
+          </div>
+          <h2>Pontos Técnicos para Fechar com a TI</h2>
+        </div>
+      </div>
+
+      <div class="grid-3" style="align-items:stretch;">
+        <div class="card accent-amber">
+          <div class="dec-head">
+            <h3>1. Coletores do <code>data-hub</code></h3>
+            <span class="pill warn">Stand-by #1</span>
+          </div>
+          <p>Hoje <code>M1.01</code> recomenda tudo em Python, enquanto <code>M1.03</code> ainda deixa aberto Laravel Horizon ou Python. Definir 1 padrão único:</p>
+          <ul>
+            <li><strong>Opção B (Recomendada):</strong> 100% do <code>data-hub</code> em workers Python gravando no DB Central (PNCP + TCE-PI + fallback Scraper + futuro DOM/SINAPI).</li>
+            <li><strong>Opção A:</strong> REST (PNCP + TCE-PI) em Laravel Horizon + apenas Scraper fallback em Python.</li>
+          </ul>
+        </div>
+
+        <div class="card accent-violet">
+          <div class="dec-head">
+            <h3>2. Infra, Retenção &amp; Custo IA (<code>D14 / P5</code>)</h3>
+            <span class="pill dec">Em aberto</span>
+          </div>
+          <p>Fechar os parâmetros operacionais do serviço Python e AWS:</p>
+          <ul>
+            <li><strong>Região AWS:</strong> confirmar <code>sa-east-1</code> (LGPD);</li>
+            <li><strong>Retenção PNGs 300 DPI:</strong> ex. Lifecycle Rule 30 dias pós-ativação no M2 (mantendo PDF sanitizado imutável);</li>
+            <li><strong>Custo IA:</strong> calibrar <code>teto_documento_brl</code> por faixa IBGE e gatilho de migração Z.ai → GPU própria (vLLM).</li>
+          </ul>
+        </div>
+
+        <div class="card accent-blue">
+          <div class="dec-head">
+            <h3>3. Painel Admin de Modelos de IA</h3>
+            <span class="pill ti">Onda 1B vs 1C</span>
+          </div>
+          <p>A tabela versionada <code>config_roteamento</code> e as rotas <code>/v1/config</code> já nascem na Onda 1B. Alinhar o momento da tela no Frontend:</p>
+          <ul>
+            <li><strong>Caminho sugerido:</strong> API/YAML na <strong>Onda 1B</strong> + interface visual (UI Next.js) na <strong>Onda 1C</strong> para não atrasar o núcleo de extração;</li>
+            <li><strong>Alternativa:</strong> entregar UI completa já na Onda 1B.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout violet">
+        <strong>Impacto direto:</strong> o item #1 define qual stack assume a Onda 1A do <code>data-hub</code>; o #2 garante previsibilidade de custo AWS/IA no primeiro piloto; o #3 protege o prazo do motor de extração.
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 12 ==================== -->
+    <section class="slide" data-title="Alinhamentos de Produto & Licitações" data-audience="🏛️ Licitações + 💻 TI">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow-row">
+            <span class="eyebrow">Bloco 4 • Pontos Operacionais &amp; Escopo</span>
+            <span class="pill lic">🏛️ Produto &amp; Licitações</span>
+          </div>
+          <h2>Alinhamentos Finais de Upload, Escopo MVP &amp; Serviços</h2>
+        </div>
+      </div>
+
+      <div class="grid-3" style="align-items:stretch;">
+        <div class="card accent-cyan">
+          <div class="dec-head">
+            <h3>4. Política de Upload &amp; Whitelist</h3>
+            <span class="pill lic">Docs × Modalidade</span>
+          </div>
+          <p>Validar com Licitações a matriz de <strong>5 Perfis Práticos</strong> (Slide 06) + whitelist no <code>data-hub</code>:</p>
+          <ul>
+            <li>Falta algum PDF essencial para fiscalização fora da matriz? (ex.: Proposta separada, Ordem de Início, CNDs);</li>
+            <li>Os nomes dos 5 perfis ficam 100% claros para o servidor?</li>
+          </ul>
+        </div>
+
+        <div class="card accent-emerald">
+          <div class="dec-head">
+            <h3>5. Recorte Onda 1 vs. Evoluções</h3>
+            <span class="pill lic">Priorização</span>
+          </div>
+          <p>Confirmar o escalonamento das entregas:</p>
+          <ul>
+            <li><strong>DOM-PI:</strong> Fase 1 na Velocidade 1 (upload PDF <code>portaria@1</code> + radar 30/15/7d); coletor automático depois;</li>
+            <li><strong>Art. 95 (NE sintética) &amp; Híbrido:</strong> entram na Onda 1C;</li>
+            <li><strong>Obras <code>.xlsx</code>:</strong> Onda 2 (acoplado ao Marco 1B / M4).</li>
+          </ul>
+        </div>
+
+        <div class="card accent-amber">
+          <div class="dec-head">
+            <h3>6. Fechamento do Discovery <code>R01</code></h3>
+            <span class="pill warn">Tabela em aberto</span>
+          </div>
+          <p>Completar os pontos ainda sem resposta do roteiro de serviços:</p>
+          <ul>
+            <li>Regimes no MVP (Contínuo, Híbrido Peças×MO, Demanda, Marcos, Estimativo);</li>
+            <li>Checklist trabalhista (opcional configurável por contrato?);</li>
+            <li>Fluxo de glosa vs. devolução da NF para reemissão.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout emerald">
+        <strong>Compromisso de Licitações para a Sprint 0:</strong> reunir as amostras faltantes do <strong>Golden Set</strong> (1 ARP/SRP, 1 serviço contínuo/híbrido, 1 sob demanda, 1 NE Art. 95 e recortes reais de Portaria no DOM-PI) + agendar validação de 30 min do <code>demo-m1-v2</code> com 2 gestores reais.
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 13 ==================== -->
+    <section class="slide" data-title="Roadmap em Ondas & Governança no Linear" data-audience="🏛️ Licitações + 💻 TI">
+      <div class="slide-header">
+        <div>
+          <div class="eyebrow-row">
+            <span class="eyebrow">Bloco 4 • Execução e Cronograma</span>
+            <span class="pill both">🏛️ Licitações + 💻 TI</span>
+          </div>
+          <h2>Sequência de Construção do M1 &amp; Organização do Linear</h2>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="card accent-amber">
+          <span class="pill dec" style="width:fit-content;">Semana 1–2</span>
+          <h3>Sprint 0 · Desrisco</h3>
+          <ul>
+            <li>PoC DBOS (200 págs)</li>
+            <li>Teste carga TCE-PI + Z.ai + PNCP alfanum.</li>
+            <li>Montar Golden Set (20–50 docs PI)</li>
+            <li>Validar <code>demo-m1-v2</code> c/ 2 gestores</li>
+            <li>Iniciar credenc. SERPRO (M5)</li>
+          </ul>
+        </div>
+
+        <div class="card accent-cyan">
+          <span class="pill cyan" style="width:fit-content;">Paralelo • Frente A</span>
+          <h3>Onda 1A · Coleta &amp; Fila</h3>
+          <ul>
+            <li>Core mínimo (tenants, secretarias, portarias temporais)</li>
+            <li><code>data-hub</code> PNCP + TCE-PI API + ponte CNPJ/IBGE/idug</li>
+            <li>Fila de Importação + S3 + Sandbox</li>
+          </ul>
+        </div>
+
+        <div class="card accent-violet">
+          <span class="pill ti" style="width:fit-content;">Paralelo • Frente B</span>
+          <h3>Onda 1B · Motor IA</h3>
+          <ul>
+            <li>Repo <code>servico-extracao</code> + DB dedicado (RLS)</li>
+            <li><code>POST /v1/processos</code> + <code>SQS FIFO</code> + ClamAV</li>
+            <li>Triagem <code>doc-router</code> + Escada OCR LiteLLM</li>
+            <li>Schemas v2.3 + <code>VAL-01..19</code> + <code>bbox</code></li>
+          </ul>
+        </div>
+
+        <div class="card accent-emerald">
+          <span class="pill lic" style="width:fit-content;">Convergência • MVP</span>
+          <h3>Onda 1C · Tela Única</h3>
+          <ul>
+            <li>Deduplicação <code>1:N</code> + Triangulação 3 vias</li>
+            <li>Motor Matemático (Posição Vigente)</li>
+            <li>Ativação massa 🟢 + Delta 🟣 + Tela Única 🟡</li>
+            <li>Portarias em massa + Memória + Saldo Legado</li>
+            <li><em>(Onda 2: <code>.xlsx</code> Obras junto ao M4)</em></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>📋 Próximos Passos no Linear (Pós-Reunião)</h3>
+        <div class="grid-3" style="margin-top:4px;">
+          <div>
+            <strong style="font-size:13px; color:var(--cyan);">1. Atualizar Docs do M1 &amp; R01</strong>
+            <p style="margin-top:4px;">Consolidar direto nos docs: definição do <code>data-hub</code>, <code>D14/P5</code>, matriz de Upload/Whitelist (<code>M1.01</code>/<code>M1.04</code>/<code>M1.06</code>) e Seção 4 do <code>R01</code>.</p>
+          </div>
+          <div>
+            <strong style="font-size:13px; color:var(--emerald);">2. Sincronizar Macro → v2.3</strong>
+            <p style="margin-top:4px;">Alinhar <em>00. Visão Geral</em> e <em>Especificação Macro</em> para v2.3 (Fila + Tela Única + Sandbox + <code>termo_delta.aplicado</code> + <code>A02</code>).</p>
+          </div>
+          <div>
+            <strong style="font-size:13px; color:var(--amber);">3. Abrir Milestones &amp; Backlog</strong>
+            <p style="margin-top:4px;">Criar Milestones (Sprint 0, 1A, 1B, 1C, Onda 2), Issues detalhadas com taxonomia oficial (<code>Core</code>, <code>M1</code>) e donos no <code>P-SAA-6</code>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Progress & Navigation -->
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <nav class="nav-bar">
+    <div class="nav-left">
+      <button class="nav-btn" id="btnOverview" title="Mapa de slides (O)">☰ Slides</button>
+      <button class="nav-btn" id="btnPrint" title="Imprimir ou salvar como PDF">🖨️ Exportar PDF</button>
+      <button class="nav-btn" id="btnFullscreen" title="Tela cheia (F)">⛶ Tela Cheia</button>
+    </div>
+    <div class="nav-center" id="slideTitleBar">Capa &amp; Pauta da Reunião</div>
+    <div class="nav-right">
+      <button class="nav-btn" id="btnPrev">← Anterior</button>
+      <span class="counter" id="slideCounter">1 / 14</span>
+      <button class="nav-btn" id="btnNext">Próximo →</button>
+    </div>
+  </nav>
+
+  <!-- Overview Modal -->
+  <div class="modal" id="overviewModal">
+    <div class="modal-head">
+      <h2>Mapa da Apresentação — Módulo M1 (v2.3)</h2>
+      <button class="nav-btn" id="btnCloseOverview">✕ Fechar (Esc)</button>
+    </div>
+    <div class="overview-grid" id="overviewGrid"></div>
+  </div>
+
+  <script>
+    (() => {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const total = slides.length;
+      let current = 0;
+
+      const progressFill = document.getElementById('progressFill');
+      const slideCounter = document.getElementById('slideCounter');
+      const slideTitleBar = document.getElementById('slideTitleBar');
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const btnOverview = document.getElementById('btnOverview');
+      const btnCloseOverview = document.getElementById('btnCloseOverview');
+      const btnFullscreen = document.getElementById('btnFullscreen');
+      const btnPrint = document.getElementById('btnPrint');
+      const overviewModal = document.getElementById('overviewModal');
+      const overviewGrid = document.getElementById('overviewGrid');
+
+      function buildOverview() {
+        overviewGrid.innerHTML = '';
+        slides.forEach((s, idx) => {
+          const item = document.createElement('div');
+          item.className = 'ov-item' + (idx === current ? ' current' : '');
+          item.innerHTML = `
+            <div class="ov-num">SLIDE ${String(idx + 1).padStart(2, '0')}</div>
+            <div class="ov-title">${s.dataset.title || 'Slide ' + (idx + 1)}</div>
+            <div class="ov-aud">${s.dataset.audience || ''}</div>
+          `;
+          item.addEventListener('click', () => {
+            goTo(idx);
+            overviewModal.classList.remove('open');
+          });
+          overviewGrid.appendChild(item);
+        });
+      }
+
+      function goTo(index) {
+        if (index < 0 || index >= total) return;
+        slides.forEach((s, i) => {
+          s.classList.remove('active', 'prev');
+          if (i < index) s.classList.add('prev');
+        });
+        current = index;
+        slides[current].classList.add('active');
+        slides[current].scrollTop = 0;
+
+        progressFill.style.width = (((current + 1) / total) * 100) + '%';
+        slideCounter.textContent = `${current + 1} / ${total}`;
+        slideTitleBar.textContent = `${slides[current].dataset.title || ''}  •  ${slides[current].dataset.audience || ''}`;
+        btnPrev.disabled = current === 0;
+        btnNext.disabled = current === total - 1;
+        history.replaceState(null, '', '#slide-' + (current + 1));
+      }
+
+      btnNext.addEventListener('click', () => goTo(current + 1));
+      btnPrev.addEventListener('click', () => goTo(current - 1));
+      btnOverview.addEventListener('click', () => { buildOverview(); overviewModal.classList.toggle('open'); });
+      btnCloseOverview.addEventListener('click', () => overviewModal.classList.remove('open'));
+      btnPrint.addEventListener('click', () => window.print());
+      btnFullscreen.addEventListener('click', () => {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+        else document.exitFullscreen().catch(() => {});
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && overviewModal.classList.contains('open')) {
+          overviewModal.classList.remove('open');
+          return;
+        }
+        if (overviewModal.classList.contains('open')) return;
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); goTo(current + 1); }
+        else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); goTo(current - 1); }
+        else if (e.key === 'Home') { e.preventDefault(); goTo(0); }
+        else if (e.key === 'End') { e.preventDefault(); goTo(total - 1); }
+        else if (e.key.toLowerCase() === 'o') { buildOverview(); overviewModal.classList.toggle('open'); }
+        else if (e.key.toLowerCase() === 'f') { btnFullscreen.click(); }
+      });
+
+      let touchStartX = 0;
+      document.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+      document.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(dx) > 50) { if (dx < 0) goTo(current + 1); else goTo(current - 1); }
+      }, { passive: true });
+
+      const match = window.location.hash.match(/^#slide-(\d+)$/);
+      if (match) {
+        const idx = parseInt(match[1], 10) - 1;
+        if (idx >= 0 && idx < total) current = idx;
+      }
+
+      goTo(current);
+    })();
+  </script>
+</body>
+</html>
